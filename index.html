@@ -115,6 +115,33 @@ td:last-child,th:last-child{text-align:right}
    <tr><td>Вода охлаждения</td><td>GPIO16</td><td>открыт</td><td>—</td><td><button class="cmd">Закрыть</button></td></tr>
   </table>
  </div>
+ <div class="panel"><h2>Старт-стоп (отбор тела)</h2>
+  <div class="row">
+   <label>Режим <select id="ssMode">
+    <option value="off">Выключен</option>
+    <option value="delta">По дельте</option>
+    <option value="jump">По залёту</option>
+   </select></label>
+   <button class="cmd" id="ssSave">Сохранить</button>
+   <span class="badge" id="ssState">—</span>
+  </div>
+  <div class="row" id="ssRowDelta" style="margin-top:8px" hidden>
+   <label>Дельта Царга1 − Царга2, °C <input id="ssDelta" type="number" value="0.8" step="0.1" style="width:70px"></label>
+   <label>Гистерезис, °C <input id="ssHys" type="number" value="0.2" step="0.1" style="width:70px"></label>
+   <span style="font-size:.85rem;opacity:.7">Сейчас Δ: <b id="ssCurDelta">—</b> °C</span>
+  </div>
+  <div class="row" id="ssRowJump" style="margin-top:8px" hidden>
+   <label>Датчик <select id="ssSensor">
+    <option value="tsarga">Царга 1 (вверх)</option>
+    <option value="steam">Царга 2 (низ)</option>
+    <option value="tca">ТСА</option>
+   </select></label>
+   <label>Уставка, °C <input id="ssThr" type="number" value="88.5" step="0.1" style="width:70px"></label>
+   <label>Превышение, °C <input id="ssExc" type="number" value="0.5" step="0.1" style="width:70px"></label>
+   <span style="font-size:.85rem;opacity:.7">Сейчас: <b id="ssCurT">—</b> °C</span>
+  </div>
+  <p style="font-size:.8rem;opacity:.7;margin-top:8px">По дельте: при разнице Царга1 − Царга2 больше дельты питание клапана тела отключается (СТОП); повторное открытие — когда разница упадёт ниже дельты минус гистерезис. По залёту: СТОП при превышении уставки датчика на величину превышения; СТАРТ — когда температура опустится ниже уставки минус гистерезис. Гистерезис защищает клапан от дребезга у границы.</p>
+ </div>
  <div class="panel"><h2>Настройки дозирования</h2>
   <div class="row">
    <label>Период, с <input id="dPer" type="number" value="10" min="2" max="60" style="width:60px"></label>
@@ -173,6 +200,11 @@ td:last-child,th:last-child{text-align:right}
 const S={cube:23.5,tsarga:22.8,tca:21.5,steam:22.0,w1:19.5,w2:19.8,flow:2.4,press:0,
  pow:0,en:12.6,phase:-1,raz:false,pause:false,sel:"OFF",v1:false,v2:false,
  hRate:250,bRate:2500,volH:0,volB:0,duty1:0,duty2:0,manual1:false,manual2:false};
+// старт-стоп отбора тела
+const SSMODES={off:"Выключен",delta:"По дельте",jump:"По залёту"};
+const SSDEF={mode:"off",delta:0.8,hys:0.2,sensor:"tsarga",thr:88.5,exc:0.5};
+const SS=Object.assign({},SSDEF,JSON.parse(localStorage.getItem("startstop")||"{}"));
+S.ssMode=SS.mode;S.ssDelta=SS.delta;S.ssHys=SS.hys;S.ssSensor=SS.sensor;S.ssThr=SS.thr;S.ssExc=SS.exc;S.ssStop=false;
 const $=id=>document.getElementById(id);
 const f1=x=>x.toFixed(1);
 
@@ -190,7 +222,7 @@ setInterval(()=>{
  S.cube+=on?(S.cube<95?(Math.random()*0.06):0):-0.02;
  S.tsarga+=on?(rectPhase>=1?((88-S.tsarga)*0.01+ (Math.random()-.5)*0.02):(S.tsarga<S.cube-3?0.15:0)):-0.01;
  S.tca+=on?(S.tca<55?0.03:-0.05):-0.01;
- S.steam+=on?((88-S.steam)*0.02+(Math.random()-.5)*0.1):-0.02;
+ S.steam+=on?((88-S.steam)*0.02+Math.sin(Date.now()/15000)*0.4+(Math.random()-.5)*0.1):-0.02;
  S.w1=19.5+S.pow/3500*8+(Math.random()-.5)*0.1;
  S.w2=19.8+(S.tca-20)/4+(Math.random()-.5)*0.1;
  S.flow=2.4+Math.sin(Date.now()/9000)*0.15+(Math.random()-.5)*0.05;
@@ -206,6 +238,17 @@ setInterval(()=>{
  S.duty1=S.sel=="HEADS"?duty(S.hRate):0;S.duty2=S.sel=="BODY"?duty(S.bRate):0;
  S.v1=S.manual1||!!S.duty1;S.v2=S.manual2||!!S.duty2;
  if(S.manual1)S.volH+=S.hRate/3600;if(S.manual2)S.volB+=S.bRate/3600;
+ // старт-стоп отбора тела
+ if(S.ssMode=="delta"){
+  const d=S.tsarga-S.steam;
+  if(!S.ssStop&&d>S.ssDelta){S.ssStop=true;logAdd("Старт-стоп: СТОП по дельте ("+f1(d)+" °C)");}
+  else if(S.ssStop&&d<S.ssDelta-S.ssHys){S.ssStop=false;logAdd("Старт-стоп: СТАРТ по дельте ("+f1(d)+" °C)");}
+ }else if(S.ssMode=="jump"){
+  const t=S[S.ssSensor];
+  if(!S.ssStop&&t>S.ssThr+S.ssExc){S.ssStop=true;logAdd("Старт-стоп: СТОП по залёту ("+f1(t)+" °C)");}
+  else if(S.ssStop&&t<S.ssThr-S.ssHys){S.ssStop=false;logAdd("Старт-стоп: СТАРТ по залёту ("+f1(t)+" °C)");}
+ }else S.ssStop=false;
+ if(S.ssStop){S.duty2=0;S.v2=false;} // питание клапана тела отключено
  render();
 },1000);
 
@@ -225,7 +268,14 @@ function render(){
  $("rStab").textContent=Math.floor(Math.min(stabT,900)/60)+":"+String(Math.min(stabT,900)%60).padStart(2,"0");
  $("rStabBar").style.width=(Math.min(stabT,900)/900*100)+"%";
  $("rhRate").textContent=S.hRate;$("rbRate").textContent=S.bRate;
- $("rhValve").textContent=S.v1?"ОТКРЫТ":"закрыт";$("rbValve").textContent=S.v2?"ОТКРЫТ":"закрыт";
+ $("rhValve").textContent=S.v1?"ОТКРЫТ":"закрыт";
+ $("rbValve").textContent=S.ssStop?"СТОП (старт-стоп)":S.v2?"ОТКРЫТ":"закрыт";
+ // старт-стоп
+ const ssEl=$("ssState");
+ ssEl.textContent=S.ssMode=="off"?"—":(S.ssStop?"СТОП":"СТАРТ");
+ ssEl.className="badge"+(S.ssMode=="off"?"":S.ssStop?" al":" ok");
+ $("ssCurDelta").textContent=f1(Math.max(0,S.tsarga-S.steam));
+ $("ssCurT").textContent=f1(S[S.ssSensor]);
  $("rhVol").textContent=Math.round(S.volH)+" мл";$("rbVol").textContent=Math.round(S.volB)+" мл";
  // клапаны
  $("cl1").textContent=S.v1?"ОТКРЫТ":"закрыт";$("cl2").textContent=S.v2?"ОТКРЫТ":"закрыт";
@@ -254,6 +304,20 @@ $("qStop").onclick=()=>{run=false;S.v1=S.v2=false;S.manual1=S.manual2=false;cmdL
 $("m1").onclick=()=>{S.manual1=!S.manual1;cmdLog("Клапан №1 вручную: "+(S.manual1?"ВКЛ":"ВЫКЛ"));};
 $("m2").onclick=()=>{S.manual2=!S.manual2;cmdLog("Клапан №2 вручную: "+(S.manual2?"ВКЛ":"ВЫКЛ"));};
 $("dSave").onclick=()=>{S.hRate=+$("dH").value;S.bRate=+$("dB").value;cmdLog("Дозирование сохранено");};
+// старт-стоп
+const ssVis=()=>{
+ $("ssRowDelta").hidden=S.ssMode!="delta";
+ $("ssRowJump").hidden=S.ssMode!="jump";
+};
+$("ssMode").value=S.ssMode;$("ssDelta").value=S.ssDelta;$("ssHys").value=S.ssHys;
+$("ssSensor").value=S.ssSensor;$("ssThr").value=S.ssThr;$("ssExc").value=S.ssExc;
+ssVis();
+$("ssMode").onchange=()=>{S.ssMode=$("ssMode").value;ssVis();cmdLog("Режим старт-стоп: "+SSMODES[S.ssMode]);};
+$("ssSave").onclick=()=>{
+ S.ssMode=$("ssMode").value;S.ssDelta=+$("ssDelta").value;S.ssHys=+$("ssHys").value;
+ S.ssSensor=$("ssSensor").value;S.ssThr=+$("ssThr").value;S.ssExc=+$("ssExc").value;
+ localStorage.setItem("startstop",JSON.stringify({mode:S.ssMode,delta:S.ssDelta,hys:S.ssHys,sensor:S.ssSensor,thr:S.ssThr,exc:S.ssExc}));
+ cmdLog("Настройки старт-стоп сохранены ("+SSMODES[S.ssMode]+")");};
 $("calEnRst").onclick=()=>{S.en=0;cmdLog("Счётчик кВт·ч сброшен");};
 $("logClr").onclick=()=>{LOG.length=0;logAdd("Журнал очищен");};
 $("calStore").onclick=()=>{
