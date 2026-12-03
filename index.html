@@ -74,41 +74,6 @@ canvas{width:100%;height:150px;display:block}
   <div class="card"><div class="v" id="vPow">—</div><div class="l">Мощность, Вт</div></div>
   <div class="card"><div class="v" id="vEn">—</div><div class="l">Электр., кВт·ч</div></div>
  </div>
- <div class="panel"><h2>Схема процесса</h2>
-  <svg viewBox="0 0 320 300" style="max-width:340px;width:100%;height:auto;display:block;margin:0 auto">
-   <defs><marker id="ar" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0L6,3L0,6z" fill="#4fc3f7"/></marker></defs>
-   <!-- колонна -->
-   <rect x="140" y="30" width="40" height="180" rx="6" fill="none" stroke="#8fa3bd" stroke-width="2"/>
-   <text x="186" y="45" fill="#e8edf4" font-size="9">ТСА</text>
-   <circle cx="160" cy="40" r="4" fill="#4fc3f7"/>
-   <text x="186" y="90" fill="#e8edf4" font-size="9">Димрот</text>
-   <path d="M145,75 q15,6 30,0 q-15,6 -30,0" fill="none" stroke="#4fc3f7"/>
-   <rect x="150" y="100" width="6" height="14" fill="#ef5350" id="vz2"><title>Узел №2 (тело)</title></rect>
-   <text x="200" y="112" fill="#e8edf4" font-size="8">Узел №2 — тело</text>
-   <text x="186" y="140" fill="#e8edf4" font-size="8">Осн. царга</text>
-   <rect x="150" y="150" width="6" height="14" fill="#ef5350" id="vz1"><title>Узел №1 (головы)</title></rect>
-   <text x="200" y="162" fill="#e8edf4" font-size="8">Узел №1 — головы</text>
-   <text x="186" y="185" fill="#e8edf4" font-size="8">Ц. пастеризации</text>
-   <rect x="130" y="215" width="60" height="40" rx="6" fill="none" stroke="#8fa3bd" stroke-width="2"/>
-   <text x="138" y="240" fill="#e8edf4" font-size="9">Куб</text>
-   <!-- вода -->
-   <path d="M60,60 C90,60 110,55 138,55" fill="none" stroke="#4fc3f7" stroke-width="1.6" marker-end="url(#ar)" class="water"/>
-   <path d="M182,55 C220,55 250,62 250,90 L250,120" fill="none" stroke="#4fc3f7" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ar)"/>
-   <text x="20" y="50" fill="#4fc3f7" font-size="8">вода вх.</text>
-   <path d="M60,120 C90,120 110,80 138,80" fill="none" stroke="#4fc3f7" stroke-width="1.2" stroke-dasharray="3 3"/>
-   <text x="14" y="130" fill="#4fc3f7" font-size="8">вода вх.2</text>
-   <!-- отборы -->
-   <path d="M156,107 C110,107 90,130 70,150" fill="none" stroke="#66bb6a" stroke-width="1.8" id="flowBody"/>
-   <text x="20" y="158" fill="#66bb6a" font-size="8">тело</text>
-   <path d="M156,157 C110,157 90,190 70,205" fill="none" stroke="#ffb74d" stroke-width="1.8" id="flowHead"/>
-   <text x="20" y="212" fill="#ffb74d" font-size="8">головы</text>
-   <text id="svgPow" x="255" y="250" fill="#e8edf4" font-size="9">0 Вт</text>
-   <path d="M245,255 l30,0" stroke="#8fa3bd" stroke-width="2" marker-end="url(#ar)"/>
-   <text x="245" y="272" fill="#8fa3bd" font-size="8">РМ2м → ТЭН</text>
-  </svg>
- </div>
- <div class="panel"><h2>Температуры (тренд, последние ~5 мин)</h2><canvas id="chTemp"></canvas></div>
- <div class="panel"><h2>Мощность, Вт</h2><canvas id="chPow"></canvas></div>
 </section>
 
 <!-- ===== РЕКТИФИКАЦИЯ ===== -->
@@ -260,8 +225,6 @@ function chart(cv,series,mins,maxs,colors){
 }
 window.addEventListener("resize",()=>drawCharts());
 function drawCharts(){
- chart($("chTemp"),[hist.t[0],hist.t[1],hist.t[2],hist.t[3]],0,110,["#ef5350","#4fc3f7","#66bb6a","#ffb74d"]);
- chart($("chPow"),[hist.p],0,3500,["#4fc3f7"]);
  chart($("chRect"),[hist.r],70,90,["#4fc3f7"]);
  chart($("chNbk"),[hist.n],70,100,["#ffb74d"]);
 }
@@ -304,11 +267,6 @@ function render(){
  $("cW1").className="card"+(S.w1>55?" warn":"");$("cW2").className="card"+(S.w2>55?" warn":"");
  $("vFlow").textContent=f1(S.flow);$("vPress").textContent=f1(S.press);
  $("vPow").textContent=Math.round(S.pow);$("vEn").textContent=S.en.toFixed(2);
- $("svgPow").textContent=Math.round(S.pow)+" Вт";
- $("flowHead").style.opacity=(S.v1||S.sel=="HEADS")?1:.15;
- $("flowBody").style.opacity=(S.v2||S.sel=="BODY")?1:.15;
- $("vz1").setAttribute("fill",S.v1?"#66bb6a":"#ef5350");
- $("vz2").setAttribute("fill",S.v2?"#66bb6a":"#ef5350");
  // ректификация
  const names=["Разгон","Стабилизация","Головы (узел №1)","Тело (узел №2)"];
  for(let i=0;i<4;i++){const el=$("st"+i);
