@@ -40,11 +40,10 @@ td:last-child,th:last-child{text-align:right}
 .step.act{opacity:1;border-color:var(--acc);color:var(--acc);font-weight:700}
 .step.done{opacity:.9;border-color:var(--ok);color:var(--ok)}
 .log{font-size:.75rem;white-space:pre-wrap;max-height:160px;overflow-y:auto}
-canvas{width:100%;height:150px;display:block}
 @media(max-width:480px){.card .v{font-size:1.1rem} h1{font-size:1rem}}
 </style></head><body>
 <header>
- <h1>⚗️ Автоматика — ректификация / НБК</h1>
+ <h1>⚗️ Автоматика — ректификация</h1>
  <div style="display:flex;gap:6px;flex-wrap:wrap">
   <span class="badge ok" id="conn">● демо-данные</span>
   <span class="badge" id="hMode">Ректификация</span>
@@ -52,9 +51,7 @@ canvas{width:100%;height:150px;display:block}
  </div>
 </header>
 <nav id="tabs">
- <button data-t="ov" class="act">Обзор</button>
- <button data-t="rect">Ректификация</button>
- <button data-t="nbk">НБК</button>
+ <button data-t="ov" class="act">Процесс</button>
  <button data-t="valves">Отбор и клапаны</button>
  <button data-t="cal">Калибровка</button>
  <button data-t="log">Журнал</button>
@@ -104,32 +101,6 @@ canvas{width:100%;height:150px;display:block}
    <tr><td>№2 тело (над осн. царгой)</td><td id="rbRate">2500</td><td id="rbValve">закрыт</td><td id="rbVol">0 мл</td></tr>
   </table>
  </div>
-</section>
-
-<!-- ===== РЕКТИФИКАЦИЯ ===== -->
-<section id="t-rect" hidden>
- <div class="panel"><h2>Т царги, °C</h2><canvas id="chRect"></canvas></div>
-</section>
-
-<!-- ===== НБК ===== -->
-<section id="t-nbk" hidden>
- <div class="panel"><h2>Уставка Т пара</h2>
-  <div class="row">
-   <label>Уставка, °C <input id="nSet" type="number" value="88" step="0.5" style="width:80px"></label>
-   <label>Допуск, °C <input id="nTol" type="number" value="1.5" step="0.1" style="width:70px"></label>
-   <button class="cmd" id="nApply">Применить</button>
-  </div>
-  <div class="gauge" style="margin-top:10px">
-   <div class="gbar"><div>Т пара: <b id="nSteam">—</b> °C</div>
-    <div class="bar"><div class="fill" id="nBar" style="width:0%"></div></div></div>
-  </div>
- </div>
- <div class="panel"><h2>Отбор тела (узел №2, непрерывный)</h2>
-  <div class="row"><label>Скорость тела, мл/ч <input id="nRate" type="number" value="2500" style="width:90px"></label>
-  <button class="cmd" id="nRateSet">Сохранить</button>
-  <span style="font-size:.85rem;opacity:.7">Клапан: <b id="nValve">закрыт</b></span></div>
- </div>
- <div class="panel"><h2>Т пара, °C</h2><canvas id="chNbk"></canvas></div>
 </section>
 
 <!-- ===== КЛАПАНЫ ===== -->
@@ -201,8 +172,7 @@ canvas{width:100%;height:150px;display:block}
 // ---------- Демо-данные (имитация опроса датчиков) ----------
 const S={cube:23.5,tsarga:22.8,tca:21.5,steam:22.0,w1:19.5,w2:19.8,flow:2.4,press:0,
  pow:0,en:12.6,phase:-1,raz:false,pause:false,sel:"OFF",v1:false,v2:false,
- hRate:250,bRate:2500,volH:0,volB:0,duty1:0,duty2:0,nSet:88,nTol:1.5,manual1:false,manual2:false};
-const hist={t:[[],[],[],[]],p:[],r:[],n:[],max:150};
+ hRate:250,bRate:2500,volH:0,volB:0,duty1:0,duty2:0,manual1:false,manual2:false};
 const $=id=>document.getElementById(id);
 const f1=x=>x.toFixed(1);
 
@@ -213,22 +183,6 @@ const calDs=$("calDs");
 DSN.forEach((n,i)=>{const l=document.createElement("label");l.innerHTML=n+
  ` <input type="number" step="0.1" value="${CAL.ds[i]}" data-i="${i}" class="dsOff" style="width:65px">`;calDs.appendChild(l);});
 
-// ---------- Графики ----------
-function chart(cv,series,mins,maxs,colors){
- const c=cv.getContext("2d"),W=cv.width=cv.clientWidth*2,H=cv.height=300;
- c.clearRect(0,0,W,H);c.strokeStyle="#2a3442";c.lineWidth=1;
- for(let i=1;i<4;i++){c.beginPath();c.moveTo(0,H*i/4);c.lineTo(W,H*i/4);c.stroke();}
- const n=Math.max(...series.map(s=>s.length),1);
- series.forEach((s,si)=>{if(!s.length)return;c.strokeStyle=colors[si];c.lineWidth=2.5;c.beginPath();
-  s.forEach((v,i)=>{const x=i/(n-1||1)*W,y=H-(Math.min(Math.max(v,mins),maxs)-mins)/(maxs-mins)*H;
-   i?c.lineTo(x,y):c.moveTo(x,y);});c.stroke();});
-}
-window.addEventListener("resize",()=>drawCharts());
-function drawCharts(){
- chart($("chRect"),[hist.r],70,90,["#4fc3f7"]);
- chart($("chNbk"),[hist.n],70,100,["#ffb74d"]);
-}
-
 // ---------- Симуляция ----------
 let rectPhase=0,stabT=0,run=false;
 setInterval(()=>{
@@ -236,7 +190,7 @@ setInterval(()=>{
  S.cube+=on?(S.cube<95?(Math.random()*0.06):0):-0.02;
  S.tsarga+=on?(rectPhase>=1?((88-S.tsarga)*0.01+ (Math.random()-.5)*0.02):(S.tsarga<S.cube-3?0.15:0)):-0.01;
  S.tca+=on?(S.tca<55?0.03:-0.05):-0.01;
- S.steam+=on?((S.nSet-S.steam)*0.02+(Math.random()-.5)*0.1):-0.02;
+ S.steam+=on?((88-S.steam)*0.02+(Math.random()-.5)*0.1):-0.02;
  S.w1=19.5+S.pow/3500*8+(Math.random()-.5)*0.1;
  S.w2=19.8+(S.tca-20)/4+(Math.random()-.5)*0.1;
  S.flow=2.4+Math.sin(Date.now()/9000)*0.15+(Math.random()-.5)*0.05;
@@ -252,12 +206,7 @@ setInterval(()=>{
  S.duty1=S.sel=="HEADS"?duty(S.hRate):0;S.duty2=S.sel=="BODY"?duty(S.bRate):0;
  S.v1=S.manual1||!!S.duty1;S.v2=S.manual2||!!S.duty2;
  if(S.manual1)S.volH+=S.hRate/3600;if(S.manual2)S.volB+=S.bRate/3600;
- // история
- const t=Date.now();
- if(hist.t[0].length>=hist.max){hist.t.forEach(a=>a.shift());hist.p.shift();hist.r.shift();hist.n.shift();}
- hist.t[0].push(S.cube);hist.t[1].push(S.tsarga);hist.t[2].push(S.tca);hist.t[3].push(S.steam);
- hist.p.push(S.pow);hist.r.push(S.tsarga);hist.n.push(S.steam);
- render();drawCharts();
+ render();
 },1000);
 
 // ---------- Отрисовка ----------
@@ -278,12 +227,6 @@ function render(){
  $("rhRate").textContent=S.hRate;$("rbRate").textContent=S.bRate;
  $("rhValve").textContent=S.v1?"ОТКРЫТ":"закрыт";$("rbValve").textContent=S.v2?"ОТКРЫТ":"закрыт";
  $("rhVol").textContent=Math.round(S.volH)+" мл";$("rbVol").textContent=Math.round(S.volB)+" мл";
- // НБК
- $("nSteam").textContent=f1(S.steam);
- const err=S.steam-S.nSet;
- $("nBar").style.width=Math.max(0,Math.min(100,(S.steam-70)/30*100))+"%";
- $("nBar").className="fill"+(Math.abs(err)>S.nTol?" w":"");
- $("nValve").textContent=S.v2?"ОТКРЫТ":"закрыт";
  // клапаны
  $("cl1").textContent=S.v1?"ОТКРЫТ":"закрыт";$("cl2").textContent=S.v2?"ОТКРЫТ":"закрыт";
  $("cd1").textContent=Math.round(S.duty1*100)+"%";$("cd2").textContent=Math.round(S.duty2*100)+"%";
@@ -308,8 +251,6 @@ $("qPause").onclick=()=>cmdLog("Пауза отбора");
 $("qHeads").onclick=()=>{rectPhase=2;run=true;cmdLog("Головы (узел №1)");};
 $("qBody").onclick=()=>{rectPhase=3;run=true;cmdLog("Тело (узел №2)");};
 $("qStop").onclick=()=>{run=false;S.v1=S.v2=false;S.manual1=S.manual2=false;cmdLog("АВАРИЙНЫЙ СТОП");};
-$("nApply").onclick=()=>{S.nSet=+$("nSet").value;S.nTol=+$("nTol").value;cmdLog("Уставка НБК: "+S.nSet+"°C");};
-$("nRateSet").onclick=()=>{S.bRate=+$("nRate").value;cmdLog("Скорость тела: "+S.bRate);};
 $("m1").onclick=()=>{S.manual1=!S.manual1;cmdLog("Клапан №1 вручную: "+(S.manual1?"ВКЛ":"ВЫКЛ"));};
 $("m2").onclick=()=>{S.manual2=!S.manual2;cmdLog("Клапан №2 вручную: "+(S.manual2?"ВКЛ":"ВЫКЛ"));};
 $("dSave").onclick=()=>{S.hRate=+$("dH").value;S.bRate=+$("dB").value;cmdLog("Дозирование сохранено");};
@@ -327,7 +268,7 @@ $("alSave").onclick=()=>{localStorage.setItem("alarms",JSON.stringify({c:$("alC"
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("act"));
  b.classList.add("act");
- ["ov","rect","nbk","valves","cal","log"].forEach(t=>$("t-"+t).hidden=t!==b.dataset.t);
- drawCharts();});
+ ["ov","valves","cal","log"].forEach(t=>$("t-"+t).hidden=t!==b.dataset.t);
+ });
 render();
 </script></body></html>
