@@ -15,6 +15,15 @@ h1{font-size:1.15rem}
 nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 nav button{background:var(--card);color:var(--fg);border:1px solid var(--brd);border-radius:8px;padding:8px 14px;cursor:pointer;font-size:.9rem}
 nav button.act{background:var(--acc);color:#04202e;border-color:var(--acc);font-weight:700}
+/* тройной переключатель (сегментированный контрол, радиогруппа) */
+.seg{display:inline-flex;border:1px solid var(--brd);border-radius:8px;overflow:hidden}
+.seg button{padding:9px 14px;font-size:.85rem;background:var(--card);color:var(--fg);border:0;cursor:pointer}
+.seg button+button{border-left:1px solid var(--brd)}
+.seg button:hover{filter:brightness(1.15)}
+.seg button[aria-checked="true"]{font-weight:700}
+.seg button[aria-checked="true"][data-w="auto"]{background:var(--acc);color:#04202e}
+.seg button[aria-checked="true"][data-w="off"]{background:var(--warn);color:#fff}
+.seg button[aria-checked="true"][data-w="on"]{background:var(--ok);color:#06220a}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
 .card{background:var(--card);border-radius:10px;padding:8px 10px}
 .card .v{font-size:1.35rem;font-weight:700;color:var(--acc)}
@@ -93,7 +102,12 @@ td:last-child,th:last-child{text-align:right}
    <button class="cmd" id="qHeads">Головы</button>
    <button class="cmd" id="qBody">Тело</button>
    <button class="cmd stop" id="qStop">Аварийный стоп</button>
-   <button class="cmd" id="qWater">Вода вкл/выкл</button>
+   <div class="seg" id="waterSeg" role="radiogroup" aria-label="Клапан воды: АВТО / ВЫКЛ / ВКЛ">
+    <button data-w="auto" aria-checked="true">АВТО</button>
+    <button data-w="off" aria-checked="false">ВЫКЛ</button>
+    <button data-w="on" aria-checked="false">ВКЛ</button>
+   </div>
+   <span style="font-size:.85rem;opacity:.7">Клапан воды (АВТО — ручной режим имеет приоритет)</span>
   </div>
  </div>
  <div class="panel"><h2>Отбор (мл/ч)</h2>
@@ -114,7 +128,7 @@ td:last-child,th:last-child{text-align:right}
     <td><button class="cmd" id="m1">Вкл вручную</button></td></tr>
    <tr><td>Узел №2 — тело</td><td>GPIO11</td><td id="cl2">закрыт</td><td id="cd2">0%</td>
     <td><button class="cmd" id="m2">Вкл вручную</button></td></tr>
-   <tr><td>Вода охлаждения</td><td>GPIO16</td><td id="clW">открыт</td><td>—</td><td><button class="cmd" id="mW">Вкл вручную</button></td></tr>
+   <tr><td>Вода охлаждения</td><td>GPIO16</td><td id="clW">открыт (авто)</td><td>—</td><td><button class="cmd" id="mW">Вернуть в АВТО</button></td></tr>
   </table>
  </div>
  <div class="panel"><h2>Старт-стоп (отбор тела)</h2>
@@ -203,7 +217,7 @@ td:last-child,th:last-child{text-align:right}
 // ---------- Демо-данные (имитация опроса датчиков) ----------
 const S={cube:23.5,tsarga:22.8,tca:21.5,steam:22.0,w1:19.5,w2:19.8,flow:2.4,press:0,
  pow:0,en:0,phase:-1,raz:false,pause:false,sel:"OFF",v1:false,v2:false,
- hRate:250,bRate:2500,volH:0,volB:0,volW:0,duty1:0,duty2:0,manual1:false,manual2:false,wManual:false,wOn:true};
+ hRate:250,bRate:2500,volH:0,volB:0,volW:0,duty1:0,duty2:0,manual1:false,manual2:false,wMode:"auto"};
 // старт-стоп отбора тела
 const SSMODES={off:"Выключен",delta:"По дельте",jump:"По залёту"};
 const SSDEF={mode:"off",delta:0.8,hys:0.2,sensor:"tsarga",thr:88.5,exc:0.5};
@@ -287,10 +301,12 @@ function render(){
  $("cl1").textContent=S.v1?"ОТКРЫТ":"закрыт";$("cl2").textContent=S.v2?"ОТКРЫТ":"закрыт";
  $("cd1").textContent=Math.round(S.duty1*100)+"%";$("cd2").textContent=Math.round(S.duty2*100)+"%";
  $("m1").className="cmd"+(S.manual1?" on":"");$("m2").className="cmd"+(S.manual2?" on":"");
- // вода: ручной режим имеет приоритет
- $("clW").textContent=S.wManual?(S.wOn?"ОТКРЫТ (вручную)":"ЗАКРЫТ (вручную)"):"открыт";
- $("qWater").className="cmd"+(S.wManual?(S.wOn?" on":" stop"):"");
- $("mW").className="cmd"+(S.wManual?" on":"");
+ // вода: тройной переключатель АВТО/ВЫКЛ/ВКЛ, ручной имеет приоритет
+ const wAuto=S.wMode=="auto";
+ $("clW").textContent=S.wMode=="on"?"ОТКРЫТ (вручную)":S.wMode=="off"?"ЗАКРЫТ (вручную)":"открыт (авто)";
+ document.querySelectorAll("#waterSeg button").forEach(b=>{
+  b.setAttribute("aria-checked",b.dataset.w===S.wMode?"true":"false");});
+ $("mW").className="cmd"+(wAuto?"":" on");
  // калибровка — живые значения
  $("calFlowV").textContent=f1(S.flow);$("calPv").textContent=f1(S.press);
  $("calPwV").textContent=Math.round(S.pow);$("calEnV").textContent=S.en.toFixed(2);
@@ -319,9 +335,12 @@ $("qStop").onclick=()=>{
  run=false;S.v1=S.v2=false;S.manual1=S.manual2=false;cmdLog("АВАРИЙНЫЙ СТОП");};
 $("m1").onclick=()=>{S.manual1=!S.manual1;cmdLog("Клапан №1 вручную: "+(S.manual1?"ВКЛ":"ВЫКЛ"));};
 $("m2").onclick=()=>{S.manual2=!S.manual2;cmdLog("Клапан №2 вручную: "+(S.manual2?"ВКЛ":"ВЫКЛ"));};
-// вода: ручное вкл/выкл имеет приоритет над автоматикой клапана
-$("qWater").onclick=()=>{S.wManual=true;S.wOn=!S.wOn;cmdLog("Вода вручную: "+(S.wOn?"ВКЛ":"ВЫКЛ")+" (приоритет над автоматикой)");};
-$("mW").onclick=()=>{S.wManual=!S.wManual;if(!S.wManual)S.wOn=true;cmdLog("Вода: ручной режим "+(S.wManual?"ВКЛ":"ВЫКЛ (возврат к автоматике)"));};
+// вода: тройной переключатель АВТО/ВЫКЛ/ВКЛ (ручной режим имеет приоритет над автоматикой)
+const WNAMES={auto:"АВТО",off:"ВЫКЛ",on:"ВКЛ"};
+document.querySelectorAll("#waterSeg button").forEach(b=>b.onclick=()=>{
+ if(S.wMode!==b.dataset.w){S.wMode=b.dataset.w;
+  cmdLog("Клапан воды: "+WNAMES[S.wMode]+(S.wMode=="auto"?" (управление автоматикой)":" (ручной приоритет)"));}});
+$("mW").onclick=()=>{if(S.wMode!="auto"){S.wMode="auto";cmdLog("Клапан воды: возврат в АВТО");}};
 $("dSave").onclick=()=>{S.hRate=+$("dH").value;S.bRate=+$("dB").value;cmdLog("Дозирование сохранено");};
 // старт-стоп
 const ssVis=()=>{
