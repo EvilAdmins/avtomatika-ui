@@ -219,9 +219,10 @@ DSN.forEach((n,i)=>{const l=document.createElement("label");l.innerHTML=n+
  ` <input type="number" step="0.1" value="${CAL.ds[i]}" data-i="${i}" class="dsOff" style="width:65px">`;calDs.appendChild(l);});
 
 // ---------- Симуляция ----------
-let rectPhase=0,stabT=0,run=false;
+let rectPhase=0,stabT=0,run=false,procSec=0;
 setInterval(()=>{
  const on=run;
+ if(on)procSec++;
  S.cube+=on?(S.cube<95?(Math.random()*0.06):0):-0.02;
  S.tsarga+=on?(rectPhase>=1?((88-S.tsarga)*0.01+ (Math.random()-.5)*0.02):(S.tsarga<S.cube-3?0.15:0)):-0.01;
  S.tca+=on?(S.tca<55?0.03:-0.05):-0.01;
@@ -298,12 +299,18 @@ logAdd("Страница загружена");
 
 // ---------- Управление ----------
 const cmdLog=c=>{logAdd("Команда: "+c);};
-$("qStart").onclick=()=>{if(!run)S.en=0;run=true;cmdLog("Старт — счётчик электроэнергии обнулён");};
-$("qRaz").onclick=()=>{if(!run)S.en=0;run=true;rectPhase=0;cmdLog("Разгон — счётчик электроэнергии обнулён");};
+$("qStart").onclick=()=>{if(!run){S.en=0;procSec=0;}run=true;cmdLog("Старт — счётчик электроэнергии обнулён");};
+$("qRaz").onclick=()=>{if(!run){S.en=0;procSec=0;}run=true;rectPhase=0;cmdLog("Разгон — счётчик электроэнергии обнулён");};
 $("qPause").onclick=()=>cmdLog("Пауза отбора");
 $("qHeads").onclick=()=>{rectPhase=2;run=true;cmdLog("Головы (узел №1)");};
 $("qBody").onclick=()=>{rectPhase=3;run=true;cmdLog("Тело (узел №2)");};
-$("qStop").onclick=()=>{run=false;S.v1=S.v2=false;S.manual1=S.manual2=false;cmdLog("АВАРИЙНЫЙ СТОП");};
+$("qStop").onclick=()=>{
+ if(run){
+  const h=Math.floor(procSec/3600),m=Math.floor(procSec/60)%60,s=procSec%60;
+  const tm=h+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  logAdd("Процесс остановлен. Время работы: "+tm+", израсходовано: "+S.en.toFixed(3)+" кВт");
+ }
+ run=false;S.v1=S.v2=false;S.manual1=S.manual2=false;cmdLog("АВАРИЙНЫЙ СТОП");};
 $("m1").onclick=()=>{S.manual1=!S.manual1;cmdLog("Клапан №1 вручную: "+(S.manual1?"ВКЛ":"ВЫКЛ"));};
 $("m2").onclick=()=>{S.manual2=!S.manual2;cmdLog("Клапан №2 вручную: "+(S.manual2?"ВКЛ":"ВЫКЛ"));};
 $("dSave").onclick=()=>{S.hRate=+$("dH").value;S.bRate=+$("dB").value;cmdLog("Дозирование сохранено");};
