@@ -93,6 +93,7 @@ td:last-child,th:last-child{text-align:right}
    <button class="cmd" id="qHeads">Головы</button>
    <button class="cmd" id="qBody">Тело</button>
    <button class="cmd stop" id="qStop">Аварийный стоп</button>
+   <button class="cmd" id="qWater">Вода вкл/выкл</button>
   </div>
  </div>
  <div class="panel"><h2>Отбор (мл/ч)</h2>
@@ -113,7 +114,7 @@ td:last-child,th:last-child{text-align:right}
     <td><button class="cmd" id="m1">Вкл вручную</button></td></tr>
    <tr><td>Узел №2 — тело</td><td>GPIO11</td><td id="cl2">закрыт</td><td id="cd2">0%</td>
     <td><button class="cmd" id="m2">Вкл вручную</button></td></tr>
-   <tr><td>Вода охлаждения</td><td>GPIO16</td><td>открыт</td><td>—</td><td><button class="cmd">Закрыть</button></td></tr>
+   <tr><td>Вода охлаждения</td><td>GPIO16</td><td id="clW">открыт</td><td>—</td><td><button class="cmd" id="mW">Вкл вручную</button></td></tr>
   </table>
  </div>
  <div class="panel"><h2>Старт-стоп (отбор тела)</h2>
@@ -202,7 +203,7 @@ td:last-child,th:last-child{text-align:right}
 // ---------- Демо-данные (имитация опроса датчиков) ----------
 const S={cube:23.5,tsarga:22.8,tca:21.5,steam:22.0,w1:19.5,w2:19.8,flow:2.4,press:0,
  pow:0,en:0,phase:-1,raz:false,pause:false,sel:"OFF",v1:false,v2:false,
- hRate:250,bRate:2500,volH:0,volB:0,volW:0,duty1:0,duty2:0,manual1:false,manual2:false};
+ hRate:250,bRate:2500,volH:0,volB:0,volW:0,duty1:0,duty2:0,manual1:false,manual2:false,wManual:false,wOn:true};
 // старт-стоп отбора тела
 const SSMODES={off:"Выключен",delta:"По дельте",jump:"По залёту"};
 const SSDEF={mode:"off",delta:0.8,hys:0.2,sensor:"tsarga",thr:88.5,exc:0.5};
@@ -286,6 +287,10 @@ function render(){
  $("cl1").textContent=S.v1?"ОТКРЫТ":"закрыт";$("cl2").textContent=S.v2?"ОТКРЫТ":"закрыт";
  $("cd1").textContent=Math.round(S.duty1*100)+"%";$("cd2").textContent=Math.round(S.duty2*100)+"%";
  $("m1").className="cmd"+(S.manual1?" on":"");$("m2").className="cmd"+(S.manual2?" on":"");
+ // вода: ручной режим имеет приоритет
+ $("clW").textContent=S.wManual?(S.wOn?"ОТКРЫТ (вручную)":"ЗАКРЫТ (вручную)"):"открыт";
+ $("qWater").className="cmd"+(S.wManual?(S.wOn?" on":" stop"):"");
+ $("mW").className="cmd"+(S.wManual?" on":"");
  // калибровка — живые значения
  $("calFlowV").textContent=f1(S.flow);$("calPv").textContent=f1(S.press);
  $("calPwV").textContent=Math.round(S.pow);$("calEnV").textContent=S.en.toFixed(2);
@@ -314,6 +319,9 @@ $("qStop").onclick=()=>{
  run=false;S.v1=S.v2=false;S.manual1=S.manual2=false;cmdLog("АВАРИЙНЫЙ СТОП");};
 $("m1").onclick=()=>{S.manual1=!S.manual1;cmdLog("Клапан №1 вручную: "+(S.manual1?"ВКЛ":"ВЫКЛ"));};
 $("m2").onclick=()=>{S.manual2=!S.manual2;cmdLog("Клапан №2 вручную: "+(S.manual2?"ВКЛ":"ВЫКЛ"));};
+// вода: ручное вкл/выкл имеет приоритет над автоматикой клапана
+$("qWater").onclick=()=>{S.wManual=true;S.wOn=!S.wOn;cmdLog("Вода вручную: "+(S.wOn?"ВКЛ":"ВЫКЛ")+" (приоритет над автоматикой)");};
+$("mW").onclick=()=>{S.wManual=!S.wManual;if(!S.wManual)S.wOn=true;cmdLog("Вода: ручной режим "+(S.wManual?"ВКЛ":"ВЫКЛ (возврат к автоматике)"));};
 $("dSave").onclick=()=>{S.hRate=+$("dH").value;S.bRate=+$("dB").value;cmdLog("Дозирование сохранено");};
 // старт-стоп
 const ssVis=()=>{
