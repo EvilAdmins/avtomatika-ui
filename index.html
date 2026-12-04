@@ -68,7 +68,7 @@ td:last-child,th:last-child{text-align:right}
   <div class="card" id="cW1"><div class="v" id="vW1">—</div><div class="l">Вода вых.1, °C</div></div>
   <div class="card" id="cW2"><div class="v" id="vW2">—</div><div class="l">Вода вых.2, °C</div></div>
   <div class="card"><div class="v" id="vPow">—</div><div class="l">Мощность, Вт</div></div>
-  <div class="card"><div class="v" id="vEn">—</div><div class="l">Электр., кВт·ч</div></div>
+  <div class="card"><div class="v" id="vEn">—</div><div class="l">Электр. кВт</div></div>
   <div class="card"><div class="v" id="vFlow">—</div><div class="l">Вода, л/мин</div></div>
   <div class="card"><div class="v" id="vPress">—</div><div class="l">Куб, кПа</div></div>
  </div>
@@ -201,7 +201,7 @@ td:last-child,th:last-child{text-align:right}
 "use strict";
 // ---------- Демо-данные (имитация опроса датчиков) ----------
 const S={cube:23.5,tsarga:22.8,tca:21.5,steam:22.0,w1:19.5,w2:19.8,flow:2.4,press:0,
- pow:0,en:12.6,phase:-1,raz:false,pause:false,sel:"OFF",v1:false,v2:false,
+ pow:0,en:0,phase:-1,raz:false,pause:false,sel:"OFF",v1:false,v2:false,
  hRate:250,bRate:2500,volH:0,volB:0,duty1:0,duty2:0,manual1:false,manual2:false};
 // старт-стоп отбора тела
 const SSMODES={off:"Выключен",delta:"По дельте",jump:"По залёту"};
@@ -261,7 +261,7 @@ function render(){
  $("vSteam").textContent=f1(S.steam);$("vW1").textContent=f1(S.w1);$("vW2").textContent=f1(S.w2);
  $("cW1").className="card"+(S.w1>55?" warn":"");$("cW2").className="card"+(S.w2>55?" warn":"");
  $("vFlow").textContent=f1(S.flow);$("vPress").textContent=f1(S.press);
- $("vPow").textContent=Math.round(S.pow);$("vEn").textContent=S.en.toFixed(2);
+ $("vPow").textContent=Math.round(S.pow);$("vEn").textContent=S.en.toFixed(3);
  // ректификация
  const names=["Разгон","Стабилизация","Головы (узел №1)","Тело (узел №2)"];
  for(let i=0;i<4;i++){const el=$("st"+i);
@@ -298,8 +298,8 @@ logAdd("Страница загружена");
 
 // ---------- Управление ----------
 const cmdLog=c=>{logAdd("Команда: "+c);};
-$("qStart").onclick=()=>{run=true;cmdLog("Старт");};
-$("qRaz").onclick=()=>{run=true;rectPhase=0;cmdLog("Разгон");};
+$("qStart").onclick=()=>{if(!run)S.en=0;run=true;cmdLog("Старт — счётчик электроэнергии обнулён");};
+$("qRaz").onclick=()=>{if(!run)S.en=0;run=true;rectPhase=0;cmdLog("Разгон — счётчик электроэнергии обнулён");};
 $("qPause").onclick=()=>cmdLog("Пауза отбора");
 $("qHeads").onclick=()=>{rectPhase=2;run=true;cmdLog("Головы (узел №1)");};
 $("qBody").onclick=()=>{rectPhase=3;run=true;cmdLog("Тело (узел №2)");};
