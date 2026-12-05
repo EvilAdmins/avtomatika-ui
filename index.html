@@ -187,6 +187,13 @@ td:last-child,th:last-child{text-align:right}
    <button class="cmd" id="dMaxSave">Сохранить</button>
    <span style="font-size:.85rem;opacity:.7">Пропускная способность клапана отбора при 100% открытия; используется для расчёта доли открытия в дозировании.</span>
   </div>
+  <div class="row" style="margin-top:8px">
+   <label>Макс, °C <input id="wTMax" type="number" value="26" step="0.1" style="width:70px"></label>
+   <label>Мин, °C <input id="wTMin" type="number" value="24" step="0.1" style="width:70px"></label>
+   <button class="cmd" id="wTCtlSave">Сохранить</button>
+   <span style="font-size:.85rem;opacity:.7">Текущая: <b id="wCtlT">—</b> °C (макс. из вых.1 и вых.2), клапан: <b id="wCtlState">—</b></span>
+  </div>
+  <p style="font-size:.8rem;opacity:.7;margin-top:8px">Управление нормально открытым клапаном воды в режиме АВТО: температура берётся с датчиков «Вода вых.1» и «Вода вых.2» (контролируется максимальная из них). При достижении Макс клапан выключается (закрывается), при снижении до Мин — включается (открывается). Между порогами клапан держит прежнее состояние (гистерезис). Ручные положения ВЫКЛ/ВКЛ переключателя клапана имеют приоритет. Задача — поддерживать температуру воды на выходе в заданном диапазоне.</p>
  </div>
 </section>
 
@@ -235,7 +242,7 @@ td:last-child,th:last-child{text-align:right}
 // ---------- Демо-данные (имитация опроса датчиков) ----------
 const S={cube:23.5,tsarga:22.8,tca:21.5,steam:22.0,w1:19.5,w2:19.8,flow:2.4,press:0,
  pow:0,en:0,phase:-1,raz:false,pause:false,sel:"OFF",v1:false,v2:false,
- hRate:250,hpRate:50,past:false,bRate:2500,maxRate:6000,volH:0,volB:0,volW:0,duty1:0,duty2:0,manual1:false,manual2:false,wMode:"auto"};
+ hRate:250,hpRate:50,past:false,bRate:2500,maxRate:6000,volH:0,volB:0,volW:0,duty1:0,duty2:0,manual1:false,manual2:false,wMode:"auto",wMax:26,wMin:24,wAutoOn:true};
 // старт-стоп отбора тела
 const SSMODES={off:"Выключен",delta:"По дельте",jump:"По залёту"};
 const SSDEF={mode:"off",delta:0.8,hys:0.2,sensor:"tsarga",thr:88.5,exc:0.5};
@@ -244,6 +251,8 @@ S.ssMode=SS.mode;S.ssDelta=SS.delta;S.ssHys=SS.hys;S.ssSensor=SS.sensor;S.ssThr=
 // целевые объёмы отбора голов/тела (localStorage)
 const DOS=Object.assign({hTarget:60,bTarget:5000,hpRate:50,past:false},JSON.parse(localStorage.getItem("dosing")||"{}"));
 S.maxRate=Math.max(100,+localStorage.getItem("waterFlow")||6000);
+try{const WC=JSON.parse(localStorage.getItem("waterCtl")||"{}");S.wMax=WC.wMax??26;S.wMin=WC.wMin??24;
+ if(S.wMin>=S.wMax)S.wMin=S.wMax-0.5;}catch(e){}
 S.hTarget=DOS.hTarget;S.bTarget=DOS.bTarget;S.hpRate=DOS.hpRate;S.past=DOS.past;
 const $=id=>document.getElementById(id);
 const f1=x=>x.toFixed(1);
@@ -271,6 +280,10 @@ setInterval(()=>{
  S.pow=on?(rectPhase==0?3300:2200)+(Math.random()-.5)*60:0;
  S.press=on?S.pow/3500*12+(Math.random()-.5)*0.4:0;
  S.en+=S.pow/3600e3;
+ // вода: термостат в АВТО — при T>=Макс клапан выключается, при T<=Мин включается (макс. из вых.1/вых.2)
+ const wT=Math.max(S.w1,S.w2);
+ if(wT>=S.wMax)S.wAutoOn=false;
+ else if(wT<=S.wMin)S.wAutoOn=true;
  // фазы ректификации
  if(on&&rectPhase==0){stabT++;if(S.tsarga>87.2){rectPhase=1;stabT=0;logAdd("Стабилизация начата");}}
  else if(on&&rectPhase==1){stabT++;if(stabT>15){rectPhase=2;logAdd("Стабилизация завершена → головы");}}
@@ -326,9 +339,13 @@ function render(){
  $("cl1").textContent=S.v1?"ОТКРЫТ":"закрыт";$("cl2").textContent=S.v2?"ОТКРЫТ":"закрыт";
  $("cd1").textContent=Math.round(S.duty1*100)+"%";$("cd2").textContent=Math.round(S.duty2*100)+"%";
  $("m1").className="cmd"+(S.manual1?" on":"");$("m2").className="cmd"+(S.manual2?" on":"");
- // вода: тройной переключатель АВТО/ВЫКЛ/ВКЛ, ручной имеет приоритет
+ // вода: тройной переключатель АВТО/ВЫКЛ/ВКЛ; в АВТО клапаном управляет термостат по вых.1/вых.2
  const wAuto=S.wMode=="auto";
- $("clW").textContent=S.wMode=="on"?"ОТКРЫТ (вручную)":S.wMode=="off"?"ЗАКРЫТ (вручную)":"открыт (авто)";
+ const wOpen=S.wMode=="on"||(wAuto&&S.wAutoOn);
+ $("clW").textContent=S.wMode=="on"?"ОТКРЫТ (вручную)":S.wMode=="off"?"ЗАКРЫТ (вручную)":(S.wAutoOn?"ОТКРЫТ (авто)":"ЗАКРЫТ (авто)");
+ $("wCtlT").textContent=f1(Math.max(S.w1,S.w2));
+ $("wCtlState").textContent=wOpen?"ВКЛ":"ВЫКЛ";
+ $("wCtlState").style.color=wOpen?"var(--ok)":"var(--warn)";
  document.querySelectorAll("#waterSeg button").forEach(b=>{
   b.setAttribute("aria-checked",b.dataset.w===S.wMode?"true":"false");});
  $("mW").className="cmd"+(wAuto?"":" on");
@@ -380,6 +397,16 @@ document.querySelectorAll("#pasSeg button").forEach(b=>b.onclick=()=>{
 $("dMax").value=S.maxRate;
 $("dMaxSave").onclick=()=>{S.maxRate=Math.max(100,+$("dMax").value||6000);$("dMax").value=S.maxRate;
  localStorage.setItem("waterFlow",String(S.maxRate));cmdLog("Поток клапана 100% сохранён: "+S.maxRate+" мл/ч");};
+// вода: пороги термостата Макс/Мин
+$("wTMax").value=S.wMax;$("wTMin").value=S.wMin;
+$("wTCtlSave").onclick=()=>{
+ const mx=+$("wTMax").value||26;let mn=+$("wTMin").value||24;
+ if(mn>=mx)mn=mx-0.5;
+ S.wMax=mx;S.wMin=mn;
+ $("wTMin").value=mn;
+ localStorage.setItem("waterCtl",JSON.stringify({wMax:S.wMax,wMin:S.wMin}));
+ cmdLog("Вода: пороги сохранены (Макс "+f1(S.wMax)+" °C, Мин "+f1(S.wMin)+" °C)");};
+
 // старт-стоп
 const ssVis=()=>{
  $("ssRowDelta").hidden=S.ssMode!="delta";
