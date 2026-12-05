@@ -177,10 +177,16 @@ td:last-child,th:last-child{text-align:right}
    <label>Скорость тела, мл/ч <input id="dB" type="number" value="2500" style="width:80px"></label>
    <label>Объём голов, мл <input id="dVH" type="number" value="60" min="0" style="width:75px"></label>
    <label>Объём тела, мл <input id="dVB" type="number" value="5000" min="0" style="width:80px"></label>
-   <label>Поток клапана 100%, мл/ч <input id="dMax" type="number" value="6000" style="width:80px"></label>
    <button class="cmd" id="dSave">Сохранить</button>
   </div>
-  <p style="font-size:.8rem;opacity:.7;margin-top:8px">Доля открытия = скорость ÷ поток при 100%. Внутри периода клапан открыт эту долю времени. Аварии и «стоп» закрывают все НЗ-клапаны принудительно. При достижении целевого объёма голов происходит переход к телу; при достижении целевого объёма тела процесс завершается.</p>
+  <p style="font-size:.8rem;opacity:.7;margin-top:8px">Доля открытия = скорость ÷ поток при 100% (модуль «Вода»). Внутри периода клапан открыт эту долю времени. Аварии и «стоп» закрывают все НЗ-клапаны принудительно. При достижении целевого объёма голов происходит переход к телу; при достижении целевого объёма тела процесс завершается.</p>
+ </div>
+ <div class="panel"><h2>Вода</h2>
+  <div class="row">
+   <label>Поток клапана 100%, мл/ч <input id="dMax" type="number" value="6000" min="100" style="width:80px"></label>
+   <button class="cmd" id="dMaxSave">Сохранить</button>
+   <span style="font-size:.85rem;opacity:.7">Пропускная способность клапана отбора при 100% открытия; используется для расчёта доли открытия в дозировании.</span>
+  </div>
  </div>
 </section>
 
@@ -229,7 +235,7 @@ td:last-child,th:last-child{text-align:right}
 // ---------- Демо-данные (имитация опроса датчиков) ----------
 const S={cube:23.5,tsarga:22.8,tca:21.5,steam:22.0,w1:19.5,w2:19.8,flow:2.4,press:0,
  pow:0,en:0,phase:-1,raz:false,pause:false,sel:"OFF",v1:false,v2:false,
- hRate:250,hpRate:50,past:false,bRate:2500,volH:0,volB:0,volW:0,duty1:0,duty2:0,manual1:false,manual2:false,wMode:"auto"};
+ hRate:250,hpRate:50,past:false,bRate:2500,maxRate:6000,volH:0,volB:0,volW:0,duty1:0,duty2:0,manual1:false,manual2:false,wMode:"auto"};
 // старт-стоп отбора тела
 const SSMODES={off:"Выключен",delta:"По дельте",jump:"По залёту"};
 const SSDEF={mode:"off",delta:0.8,hys:0.2,sensor:"tsarga",thr:88.5,exc:0.5};
@@ -237,6 +243,7 @@ const SS=Object.assign({},SSDEF,JSON.parse(localStorage.getItem("startstop")||"{
 S.ssMode=SS.mode;S.ssDelta=SS.delta;S.ssHys=SS.hys;S.ssSensor=SS.sensor;S.ssThr=SS.thr;S.ssExc=SS.exc;S.ssStop=false;
 // целевые объёмы отбора голов/тела (localStorage)
 const DOS=Object.assign({hTarget:60,bTarget:5000,hpRate:50,past:false},JSON.parse(localStorage.getItem("dosing")||"{}"));
+S.maxRate=Math.max(100,+localStorage.getItem("waterFlow")||6000);
 S.hTarget=DOS.hTarget;S.bTarget=DOS.bTarget;S.hpRate=DOS.hpRate;S.past=DOS.past;
 const $=id=>document.getElementById(id);
 const f1=x=>x.toFixed(1);
@@ -272,7 +279,7 @@ setInterval(()=>{
   if(S.past)S.volH+=S.hpRate/3600; // пастеризация: головы идут параллельно с телом, без цели по объёму
   if(S.volB>=S.bTarget){run=false;logAdd("Тело отобрано ("+Math.round(S.volB)+" мл) — целевой объём достигнут, процесс завершён");}}
  S.sel=on?(rectPhase==2?"HEADS":rectPhase==3?"BODY":"OFF"):"OFF";
- const duty=r=>Math.min(1,r/6000);
+ const duty=r=>Math.min(1,r/S.maxRate);
  S.duty1=S.sel=="HEADS"?duty(S.hRate):(S.sel=="BODY"&&S.past?duty(S.hpRate):0);S.duty2=S.sel=="BODY"?duty(S.bRate):0;
  S.v1=S.manual1||!!S.duty1;S.v2=S.manual2||!!S.duty2;
  if(S.manual1)S.volH+=S.hRate/3600;if(S.manual2)S.volB+=S.bRate/3600;
@@ -369,6 +376,10 @@ const pasVis=()=>document.querySelectorAll("#pasSeg button").forEach(b=>b.setAtt
 document.querySelectorAll("#pasSeg button").forEach(b=>b.onclick=()=>{
  const v=b.dataset.p=="on";
  if(S.past!==v){S.past=v;pasVis();cmdLog("Отбор голов в пастеризации: "+(v?"ВКЛ":"ВЫКЛ"));}});
+// модуль «Вода»: поток клапана 100%
+$("dMax").value=S.maxRate;
+$("dMaxSave").onclick=()=>{S.maxRate=Math.max(100,+$("dMax").value||6000);$("dMax").value=S.maxRate;
+ localStorage.setItem("waterFlow",String(S.maxRate));cmdLog("Поток клапана 100% сохранён: "+S.maxRate+" мл/ч");};
 // старт-стоп
 const ssVis=()=>{
  $("ssRowDelta").hidden=S.ssMode!="delta";
