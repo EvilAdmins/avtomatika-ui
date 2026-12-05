@@ -24,6 +24,8 @@ nav button.act{background:var(--acc);color:#04202e;border-color:var(--acc);font-
 .seg button[aria-checked="true"][data-w="auto"]{background:var(--acc);color:#04202e}
 .seg button[aria-checked="true"][data-w="off"]{background:var(--warn);color:#fff}
 .seg button[aria-checked="true"][data-w="on"]{background:var(--ok);color:#06220a}
+.seg button[aria-checked="true"][data-p="on"]{background:var(--ok);color:#06220a}
+.seg button[aria-checked="true"][data-p="off"]{background:var(--warn);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
 .card{background:var(--card);border-radius:10px;padding:8px 10px}
 .card .v{font-size:1.35rem;font-weight:700;color:var(--acc)}
@@ -165,7 +167,13 @@ td:last-child,th:last-child{text-align:right}
    <label>Период, с <input id="dPer" type="number" value="10" min="2" max="60" style="width:60px"></label>
    <label>Скорость голов, мл/ч <input id="dH" type="number" value="250" style="width:80px"></label>
    <label>Скорость голов в пастеризации, мл/ч <input id="dHP" type="number" value="50" min="0" style="width:70px"></label>
-   <label><input id="dPas" type="checkbox"> Режим пастеризации (головы параллельно с телом)</label>
+   <div style="display:inline-flex;align-items:center;gap:8px">
+    <div class="seg" id="pasSeg" role="radiogroup" aria-label="Отбор голов в пастеризации: ВКЛ / ВЫКЛ">
+     <button data-p="on" aria-checked="false">ВКЛ</button>
+     <button data-p="off" aria-checked="true">ВЫКЛ</button>
+    </div>
+    <span style="font-size:.85rem;opacity:.7">Отбор голов в пастеризации (параллельно с телом)</span>
+   </div>
    <label>Скорость тела, мл/ч <input id="dB" type="number" value="2500" style="width:80px"></label>
    <label>Объём голов, мл <input id="dVH" type="number" value="60" min="0" style="width:75px"></label>
    <label>Объём тела, мл <input id="dVB" type="number" value="5000" min="0" style="width:80px"></label>
@@ -353,9 +361,14 @@ document.querySelectorAll("#waterSeg button").forEach(b=>b.onclick=()=>{
 $("mW").onclick=()=>{if(S.wMode!="auto"){S.wMode="auto";cmdLog("Клапан воды: возврат в АВТО");}};
 $("dSave").onclick=()=>{S.hRate=+$("dH").value;S.bRate=+$("dB").value;
  S.hTarget=Math.max(0,+$("dVH").value);S.bTarget=Math.max(0,+$("dVB").value);
- S.hpRate=Math.max(0,+$("dHP").value);S.past=$("dPas").checked;
+ S.hpRate=Math.max(0,+$("dHP").value);
  localStorage.setItem("dosing",JSON.stringify({hTarget:S.hTarget,bTarget:S.bTarget,hpRate:S.hpRate,past:S.past}));
  cmdLog("Дозирование сохранено (головы: "+S.hTarget+" мл, тело: "+S.bTarget+" мл, пастеризация: "+S.hpRate+" мл/ч"+(S.past?", вкл":", выкл")+")");};
+// отбор голов в пастеризации: явное включение/выключение оператором
+const pasVis=()=>document.querySelectorAll("#pasSeg button").forEach(b=>b.setAttribute("aria-checked",b.dataset.p===(S.past?"on":"off")?"true":"false"));
+document.querySelectorAll("#pasSeg button").forEach(b=>b.onclick=()=>{
+ const v=b.dataset.p=="on";
+ if(S.past!==v){S.past=v;pasVis();cmdLog("Отбор голов в пастеризации: "+(v?"ВКЛ":"ВЫКЛ"));}});
 // старт-стоп
 const ssVis=()=>{
  $("ssRowDelta").hidden=S.ssMode!="delta";
@@ -363,7 +376,7 @@ const ssVis=()=>{
  $("ssRowOff").hidden=S.ssMode!="off";
 };
 $("ssMode").value=S.ssMode;$("ssDelta").value=S.ssDelta;$("ssHys").value=S.ssHys;
-$("dVH").value=S.hTarget;$("dVB").value=S.bTarget;$("dHP").value=S.hpRate;$("dPas").checked=S.past;
+$("dVH").value=S.hTarget;$("dVB").value=S.bTarget;$("dHP").value=S.hpRate;pasVis();
 $("ssSensor").value=S.ssSensor;$("ssThr").value=S.ssThr;$("ssExc").value=S.ssExc;
 ssVis();
 $("ssMode").onchange=()=>{S.ssMode=$("ssMode").value;ssVis();cmdLog("Режим старт-стоп: "+SSMODES[S.ssMode]);};
