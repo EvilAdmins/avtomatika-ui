@@ -115,8 +115,9 @@ td:last-child,th:last-child{text-align:right}
  <div class="panel"><h2>Отбор (мл/ч)</h2>
   <table>
    <tr><th>Узел</th><th>Скорость</th><th>Клапан</th><th>Отобрано</th></tr>
-   <tr><td>№1 головы (ц. пастеризации)</td><td id="rhRate">250</td><td id="rhValve">закрыт</td><td id="rhVol">0 мл</td></tr>
-   <tr><td>№2 тело (над осн. царгой)</td><td id="rbRate">2500</td><td id="rbValve">закрыт</td><td id="rbVol">0 мл</td></tr>
+   <tr><td>№1 головы основные</td><td id="rhRate">250</td><td id="rhValve">закрыт</td><td id="rhVol">0 мл</td></tr>
+   <tr><td>№1 головы (ц. пастеризации)</td><td id="rpRate">—</td><td id="rpValve">закрыт</td><td id="rpVol">—</td></tr>
+   <tr><td>№2 тело</td><td id="rbRate">2500</td><td id="rbValve">закрыт</td><td id="rbVol">0 мл</td></tr>
   </table>
  </div>
 </section>
@@ -244,7 +245,7 @@ td:last-child,th:last-child{text-align:right}
 // ---------- Демо-данные (имитация опроса датчиков) ----------
 const S={cube:23.5,tsarga:22.8,tca:21.5,steam:22.0,w1:19.5,w2:19.8,flow:2.4,press:0,
  pow:0,en:0,phase:-1,raz:false,pause:false,sel:"OFF",v1:false,v2:false,
- hRate:250,hpRate:50,past:false,bRate:2500,maxRate:6000,volH:0,volB:0,volW:0,duty1:0,duty2:0,manual1:false,manual2:false,wMode:"auto",wMax:26,wMin:24,wAutoOn:true};
+ hRate:250,hpRate:50,past:false,bRate:2500,maxRate:6000,volH:0,volHP:0,volB:0,volW:0,duty1:0,duty2:0,manual1:false,manual2:false,wMode:"auto",wMax:26,wMin:24,wAutoOn:true};
 // старт-стоп отбора тела
 const SSMODES={off:"Выключен",delta:"По дельте",jump:"По залёту"};
 const SSDEF={mode:"off",delta:0.8,hys:0.2,sensor:"tsarga",thr:88.5,exc:0.5};
@@ -292,7 +293,7 @@ setInterval(()=>{
  else if(on&&rectPhase==1){stabT++;if(stabT>15){rectPhase=2;logAdd("Стабилизация завершена → головы");}}
  else if(on&&rectPhase==2){S.volH+=S.hRate/3600;if(S.volH>=S.hTarget){rectPhase=3;logAdd("Головы отобраны ("+Math.round(S.volH)+" мл) → переход к телу");}}
  else if(on&&rectPhase==3){S.volB+=S.bRate/3600;
-  if(S.past)S.volH+=S.hpRate/3600; // пастеризация: головы идут параллельно с телом, без цели по объёму
+  if(S.past)S.volHP+=S.hpRate/3600; // пастеризация: головы идут параллельно с телом, без цели по объёму
   if(S.volB>=S.bTarget){run=false;logAdd("Тело отобрано ("+Math.round(S.volB)+" мл) — целевой объём достигнут, процесс завершён");}}
  S.sel=on?(rectPhase==2?"HEADS":rectPhase==3?"BODY":"OFF"):"OFF";
  const duty=r=>Math.min(1,r/S.maxRate);
@@ -329,6 +330,7 @@ function render(){
  $("rStab").textContent=Math.floor(Math.min(stabT,900)/60)+":"+String(Math.min(stabT,900)%60).padStart(2,"0");
  $("rStabBar").style.width=(Math.min(stabT,900)/900*100)+"%";
  $("rhRate").textContent=S.hRate;$("rbRate").textContent=S.bRate;
+ $("rpRate").textContent=S.past?S.hpRate:"—";
  $("rhValve").textContent=S.v1?"ОТКРЫТ":"закрыт";
  $("rbValve").textContent=S.ssStop?"СТОП (старт-стоп)":S.v2?"ОТКРЫТ":"закрыт";
  // старт-стоп
@@ -337,7 +339,10 @@ function render(){
  ssEl.className="badge"+(S.ssMode=="off"?"":S.ssStop?" al":" ok");
  $("ssCurDelta").textContent=f1(Math.max(0,S.tsarga-S.steam));
  $("ssCurT").textContent=f1(S[S.ssSensor]);
- $("rhVol").textContent=S.past&&S.sel=="BODY"?Math.round(S.volH)+" мл (паст.)":Math.round(S.volH)+" / "+S.hTarget+" мл";$("rbVol").textContent=Math.round(S.volB)+" / "+S.bTarget+" мл";
+ $("rhVol").textContent=Math.round(S.volH)+" / "+S.hTarget+" мл";
+ $("rpValve").textContent=(S.past&&S.sel=="BODY")?"ОТКРЫТ":"закрыт";
+ $("rpVol").textContent=S.past?Math.round(S.volHP)+" мл (паст.)":"—";
+ $("rbVol").textContent=Math.round(S.volB)+" / "+S.bTarget+" мл";
  // клапаны
  $("cl1").textContent=S.v1?"ОТКРЫТ":"закрыт";$("cl2").textContent=S.v2?"ОТКРЫТ":"закрыт";
  $("cd1").textContent=Math.round(S.duty1*100)+"%";$("cd2").textContent=Math.round(S.duty2*100)+"%";
