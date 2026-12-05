@@ -166,6 +166,7 @@ td:last-child,th:last-child{text-align:right}
   <div class="row">
    <label>Период, с <input id="dPer" type="number" value="10" min="2" max="60" style="width:60px"></label>
    <label>Скорость голов, мл/ч <input id="dH" type="number" value="250" style="width:80px"></label>
+   <label>Объём голов, мл <input id="dVH" type="number" value="60" min="0" style="width:75px"></label>
    <label>Скорость голов в пастеризации, мл/ч <input id="dHP" type="number" value="50" min="0" style="width:70px"></label>
    <div style="display:inline-flex;align-items:center;gap:8px">
     <div class="seg" id="pasSeg" role="radiogroup" aria-label="Отбор голов в пастеризации: ВКЛ / ВЫКЛ">
@@ -175,7 +176,6 @@ td:last-child,th:last-child{text-align:right}
     <span style="font-size:.85rem;opacity:.7">Отбор голов в пастеризации (параллельно с телом)</span>
    </div>
    <label>Скорость тела, мл/ч <input id="dB" type="number" value="2500" style="width:80px"></label>
-   <label>Объём голов, мл <input id="dVH" type="number" value="60" min="0" style="width:75px"></label>
    <label>Объём тела, мл <input id="dVB" type="number" value="5000" min="0" style="width:80px"></label>
    <button class="cmd" id="dSave">Сохранить</button>
   </div>
