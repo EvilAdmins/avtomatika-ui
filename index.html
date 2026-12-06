@@ -151,9 +151,8 @@ td:last-child,th:last-child{text-align:right}
   </div>
   <div class="row" id="ssRowJump" style="margin-top:8px" hidden>
    <label>Датчик <select id="ssSensor">
-    <option value="tsarga">Царга 1 (вверх)</option>
     <option value="steam">Царга 2 (низ)</option>
-    <option value="tca">ТСА</option>
+    <option value="tsarga">Царга 1 (верх)</option>
    </select></label>
    <label>Уставка, °C <input id="ssThr" type="number" value="88.5" step="0.1" style="width:70px"></label>
    <label>Превышение, °C <input id="ssExc" type="number" value="0.5" step="0.1" style="width:70px"></label>
@@ -259,6 +258,7 @@ const SSMODES={off:"Выключен",delta:"По дельте",jump:"По за�
 const SSDEF={mode:"off",delta:0.8,hys:0.2,sensor:"tsarga",thr:88.5,exc:0.5};
 const SS=Object.assign({},SSDEF,JSON.parse(localStorage.getItem("startstop")||"{}"));
 S.ssMode=SS.mode;S.ssDelta=SS.delta;S.ssHys=SS.hys;S.ssSensor=SS.sensor;S.ssThr=SS.thr;S.ssExc=SS.exc;S.ssStop=false;
+if(S.ssSensor=="tca")S.ssSensor="steam"; // миграция: датчик ТСА убран из «По залёту» — заменяем на Царгу 2 (низ)
 // целевые объёмы отбора голов/тела (localStorage)
 const DOS=Object.assign({hTarget:60,bTarget:5000,hpRate:50,past:false},JSON.parse(localStorage.getItem("dosing")||"{}"));
 S.maxRate=Math.max(100,+localStorage.getItem("waterFlow")||6000);
@@ -444,7 +444,10 @@ $("ssMode").value=S.ssMode;$("ssDelta").value=S.ssDelta;$("ssHys").value=S.ssHys
 $("dVH").value=S.hTarget;$("dVB").value=S.bTarget;$("dHP").value=S.hpRate;pasVis();
 $("ssSensor").value=S.ssSensor;$("ssThr").value=S.ssThr;$("ssExc").value=S.ssExc;
 ssVis();
-$("ssMode").onchange=()=>{S.ssMode=$("ssMode").value;ssVis();cmdLog("Режим старт-стоп: "+SSMODES[S.ssMode]);};
+$("ssMode").onchange=()=>{S.ssMode=$("ssMode").value;
+ // «По залёту»: по умолчанию контролируется Царга 2 (низ); оператор может переключить на Царгу 1 (верх)
+ if(S.ssMode=="jump"){S.ssSensor="steam";$("ssSensor").value="steam";}
+ ssVis();cmdLog("Режим старт-стоп: "+SSMODES[S.ssMode]);};
 $("ssSave").onclick=()=>{
  S.ssMode=$("ssMode").value;S.ssDelta=+$("ssDelta").value;S.ssHys=+$("ssHys").value;
  S.ssSensor=$("ssSensor").value;S.ssThr=+$("ssThr").value;S.ssExc=+$("ssExc").value;
