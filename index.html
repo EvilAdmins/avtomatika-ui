@@ -180,7 +180,7 @@ td:last-child,th:last-child{text-align:right}
    <label>Объём тела, мл <input id="dVB" type="number" value="5000" min="0" style="width:80px"></label>
    <button class="cmd" id="dSave">Сохранить</button>
   </div>
-  <p style="font-size:.8rem;opacity:.7;margin-top:8px">Доля открытия = скорость ÷ поток при 100% (настройка «Счетчик воды» на вкладке «Калибровка»). Внутри периода клапан открыт эту долю времени. Аварии и «стоп» закрывают все НЗ-клапаны принудительно. При достижении целевого объёма голов происходит переход к телу; при достижении целевого объёма тела процесс завершается.</p>
+  <p style="font-size:.8rem;opacity:.7;margin-top:8px">Доля открытия = скорость ÷ поток при 100% («Счетчик воды» и «Счетчик отбора» на вкладке «Калибровка»). Внутри периода клапан открыт эту долю времени. Аварии и «стоп» закрывают все НЗ-клапаны принудительно. При достижении целевого объёма голов происходит переход к телу; при достижении целевого объёма тела процесс завершается.</p>
  </div>
  <div class="panel"><h2>Вода</h2>
   <div class="row" style="margin-top:0">
@@ -208,6 +208,14 @@ td:last-child,th:last-child{text-align:right}
    <label>Поток клапана 100%, мл/ч <input id="dMax" type="number" value="6000" min="100" style="width:80px"></label>
    <button class="cmd" id="dMaxSave">Сохранить</button>
    <span style="font-size:.85rem;opacity:.7">Пропускная способность клапана отбора при 100% открытия; используется для расчёта доли открытия в дозировании (вкладка «Отбор и клапаны»).</span>
+  </div>
+ </div>
+ <div class="panel"><h2>Счетчик отбора</h2>
+  <div class="row">
+   <label>Поток клапана голов, мл/ч <input id="dHMax" type="number" value="6000" min="100" style="width:80px"></label>
+   <label>Поток клапана тела, мл/ч <input id="dBMax" type="number" value="6000" min="100" style="width:80px"></label>
+   <button class="cmd" id="dTOSave">Сохранить</button>
+   <span style="font-size:.85rem;opacity:.7">Пропускная способность клапанов отбора (узлы №1 и №2) при 100% открытия; используется для расчёта доли открытия в дозировании (вкладка «Отбор и клапаны»).</span>
   </div>
  </div>
  <div class="panel"><h2>Давление в кубе</h2>
@@ -245,7 +253,7 @@ td:last-child,th:last-child{text-align:right}
 // ---------- Демо-данные (имитация опроса датчиков) ----------
 const S={cube:23.5,tsarga:22.8,tca:21.5,steam:22.0,w1:19.5,w2:19.8,flow:2.4,press:0,
  pow:0,en:0,phase:-1,raz:false,pause:false,sel:"OFF",v1:false,v2:false,
- hRate:250,hpRate:50,past:false,bRate:2500,maxRate:6000,volH:0,volHP:0,volB:0,volW:0,duty1:0,duty2:0,manual1:false,manual2:false,wMode:"auto",wMax:26,wMin:24,wAutoOn:true};
+ hRate:250,hpRate:50,past:false,bRate:2500,maxRate:6000,hMaxRate:6000,bMaxRate:6000,volH:0,volHP:0,volB:0,volW:0,duty1:0,duty2:0,manual1:false,manual2:false,wMode:"auto",wMax:26,wMin:24,wAutoOn:true};
 // старт-стоп отбора тела
 const SSMODES={off:"Выключен",delta:"По дельте",jump:"По залёту"};
 const SSDEF={mode:"off",delta:0.8,hys:0.2,sensor:"tsarga",thr:88.5,exc:0.5};
@@ -254,6 +262,8 @@ S.ssMode=SS.mode;S.ssDelta=SS.delta;S.ssHys=SS.hys;S.ssSensor=SS.sensor;S.ssThr=
 // целевые объёмы отбора голов/тела (localStorage)
 const DOS=Object.assign({hTarget:60,bTarget:5000,hpRate:50,past:false},JSON.parse(localStorage.getItem("dosing")||"{}"));
 S.maxRate=Math.max(100,+localStorage.getItem("waterFlow")||6000);
+// калибровки клапанов отбора (Счетчик отбора): пропускная способность узлов №1 и №2 при 100%
+try{const TO=JSON.parse(localStorage.getItem("takeoffFlow")||"{}");S.hMaxRate=TO.h??6000;S.bMaxRate=TO.b??6000;}catch(e){}
 try{const WC=JSON.parse(localStorage.getItem("waterCtl")||"{}");S.wMax=WC.wMax??26;S.wMin=WC.wMin??24;
  if(S.wMin>=S.wMax)S.wMin=S.wMax-0.5;}catch(e){}
 S.hTarget=DOS.hTarget;S.bTarget=DOS.bTarget;S.hpRate=DOS.hpRate;S.past=DOS.past;
@@ -296,8 +306,9 @@ setInterval(()=>{
   if(S.past)S.volHP+=S.hpRate/3600; // пастеризация: головы идут параллельно с телом, без цели по объёму
   if(S.volB>=S.bTarget){run=false;logAdd("Тело отобрано ("+Math.round(S.volB)+" мл) — целевой объём достигнут, процесс завершён");}}
  S.sel=on?(rectPhase==2?"HEADS":rectPhase==3?"BODY":"OFF"):"OFF";
- const duty=r=>Math.min(1,r/S.maxRate);
- S.duty1=S.sel=="HEADS"?duty(S.hRate):(S.sel=="BODY"&&S.past?duty(S.hpRate):0);S.duty2=S.sel=="BODY"?duty(S.bRate):0;
+ const duty1c=r=>Math.min(1,r/S.hMaxRate); // доля открытия клапана голов (узел №1) от его пропускной способности
+ const duty2c=r=>Math.min(1,r/S.bMaxRate); // доля открытия клапана тела (узел №2)
+ S.duty1=S.sel=="HEADS"?duty1c(S.hRate):(S.sel=="BODY"&&S.past?duty1c(S.hpRate):0);S.duty2=S.sel=="BODY"?duty2c(S.bRate):0;
  S.v1=S.manual1||!!S.duty1;S.v2=S.manual2||!!S.duty2;
  if(S.manual1)S.volH+=S.hRate/3600;if(S.manual2)S.volB+=S.bRate/3600;
  // старт-стоп отбора тела
@@ -406,6 +417,13 @@ document.querySelectorAll("#pasSeg button").forEach(b=>b.onclick=()=>{
 $("dMax").value=S.maxRate;
 $("dMaxSave").onclick=()=>{S.maxRate=Math.max(100,+$("dMax").value||6000);$("dMax").value=S.maxRate;
  localStorage.setItem("waterFlow",String(S.maxRate));cmdLog("Поток клапана 100% сохранён: "+S.maxRate+" мл/ч");};
+// Счетчик отбора: пропускная способность клапанов голов и тела
+$("dHMax").value=S.hMaxRate;$("dBMax").value=S.bMaxRate;
+$("dTOSave").onclick=()=>{
+ S.hMaxRate=Math.max(100,+$("dHMax").value||6000);S.bMaxRate=Math.max(100,+$("dBMax").value||6000);
+ $("dHMax").value=S.hMaxRate;$("dBMax").value=S.bMaxRate;
+ localStorage.setItem("takeoffFlow",JSON.stringify({h:S.hMaxRate,b:S.bMaxRate}));
+ cmdLog("Счетчик отбора сохранён: клапан голов "+S.hMaxRate+" мл/ч, клапан тела "+S.bMaxRate+" мл/ч");};
 // вода: пороги термостата Макс/Мин
 $("wTMax").value=S.wMax;$("wTMin").value=S.wMin;
 $("wTCtlSave").onclick=()=>{
