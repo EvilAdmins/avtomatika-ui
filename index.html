@@ -179,7 +179,7 @@ td:last-child,th:last-child{text-align:right}
    <label>Объём тела, мл <input id="dVB" type="number" value="5000" min="0" style="width:80px"></label>
    <button class="cmd" id="dSave">Сохранить</button>
   </div>
-  <p style="font-size:.8rem;opacity:.7;margin-top:8px">Доля открытия = скорость ÷ поток при 100% («Счетчик воды» и «Счетчик отбора» на вкладке «Калибровка»). Внутри периода клапан открыт эту долю времени. Аварии и «стоп» закрывают все НЗ-клапаны принудительно. При достижении целевого объёма голов происходит переход к телу; при достижении целевого объёма тела процесс завершается.</p>
+  <p style="font-size:.8rem;opacity:.7;margin-top:8px">Доля открытия = скорость ÷ поток при 100% («Счетчик расхода воды» и «Счетчик отбора» на вкладке «Калибровка»). Внутри периода клапан открыт эту долю времени. Аварии и «стоп» закрывают все НЗ-клапаны принудительно. При достижении целевого объёма голов происходит переход к телу; при достижении целевого объёма тела процесс завершается.</p>
  </div>
  <div class="panel"><h2>Вода</h2>
   <div class="row" style="margin-top:0">
@@ -198,12 +198,10 @@ td:last-child,th:last-child{text-align:right}
   <div class="row" id="calDs"></div>
   <p style="font-size:.8rem;opacity:.7;margin-top:6px">Сравни с эталонным термометром и введи поправку (−5…+5).</p>
  </div>
- <div class="panel"><h2>Расход воды (YF-S201)</h2>
-  <div class="row"><label>Импульсов на литр <input id="calFlow" type="number" value="450" style="width:80px"></label>
+ <div class="panel"><h2>Счетчик расхода воды</h2>
+  <div class="row"><label>Импульсов на литр (YF-S201) <input id="calFlow" type="number" value="450" style="width:80px"></label>
   <span style="font-size:.85rem;opacity:.7">Текущий расчётный расход: <b id="calFlowV">—</b> л/мин</span></div>
- </div>
- <div class="panel"><h2>Счетчик воды</h2>
-  <div class="row">
+  <div class="row" style="margin-top:8px">
    <label>Поток клапана 100%, мл/ч <input id="dMax" type="number" value="6000" min="100" style="width:80px"></label>
    <button class="cmd" id="dMaxSave">Сохранить</button>
    <button class="cmd" id="dMaxCal">Калибровать по датчику</button>
