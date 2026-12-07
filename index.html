@@ -206,8 +206,10 @@ td:last-child,th:last-child{text-align:right}
   <div class="row">
    <label>Поток клапана 100%, мл/ч <input id="dMax" type="number" value="6000" min="100" style="width:80px"></label>
    <button class="cmd" id="dMaxSave">Сохранить</button>
-   <span style="font-size:.85rem;opacity:.7">Пропускная способность клапана отбора при 100% открытия; используется для расчёта доли открытия в дозировании (вкладка «Отбор и клапаны»).</span>
+   <button class="cmd" id="dMaxCal">Калибровать по датчику</button>
+   <span style="font-size:.85rem;opacity:.7">Пропускная способность клапана подачи воды при 100% открытия; используется для расчёта доли открытия в дозировании (вкладка «Отбор и клапаны»).</span>
   </div>
+  <p style="font-size:.8rem;opacity:.7;margin-top:8px">Калибровка по датчику: при полностью открытом клапане воды и стабильном напоре снимает текущий расход YF-S201 (л/мин), переводит в мл/ч (×60) и подставляет в поле выше. Замер делайте вдали от момента включения насоса/изменения напора.</p>
  </div>
  <div class="panel"><h2>Счетчик отбора</h2>
   <div class="row">
@@ -417,6 +419,13 @@ document.querySelectorAll("#pasSeg button").forEach(b=>b.onclick=()=>{
 $("dMax").value=S.maxRate;
 $("dMaxSave").onclick=()=>{S.maxRate=Math.max(100,+$("dMax").value||6000);$("dMax").value=S.maxRate;
  localStorage.setItem("waterFlow",String(S.maxRate));cmdLog("Поток клапана 100% сохранён: "+S.maxRate+" мл/ч");};
+// калибровка «Счетчика воды» по датчику YF-S201: текущий расход (л/мин) → мл/ч (л/мин × 60 000)
+$("dMaxCal").onclick=()=>{
+ const mlh=Math.round(S.flow*60000); // 1 л/мин = 60000 мл/ч
+ if(mlh<100){cmdLog("Калибровка не выполнена: расход датчика слишком мал ("+f1(S.flow)+" л/мин)");return;}
+ S.maxRate=mlh;$("dMax").value=mlh;
+ localStorage.setItem("waterFlow",String(mlh));
+ cmdLog("Счетчик воды откалиброван по датчику: "+f1(S.flow)+" л/мин → "+mlh+" мл/ч при 100%");};
 // Счетчик отбора: пропускная способность клапанов голов и тела
 $("dHMax").value=S.hMaxRate;$("dBMax").value=S.bMaxRate;
 $("dTOSave").onclick=()=>{
