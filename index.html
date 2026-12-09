@@ -259,8 +259,8 @@ td:last-child,th:last-child{text-align:right}
  </div>
  <div class="panel"><h2>Облако (MQTT-брокер)</h2>
   <div class="row">
-   <label>Брокер <input id="mqHost" style="width:170px" placeholder="xxx.s1.eu.hivemq.cloud"></label>
-   <label>Порт (wss) <input id="mqPort" type="number" style="width:70px" value="8883"></label>
+   <label>Брокер <input id="mqHost" style="width:170px" placeholder="srv2.clusterfly.ru"></label>
+   <label>Порт (wss) <input id="mqPort" type="number" style="width:70px" value="9994"></label>
    <label>ID устройства <input id="mqDev" style="width:100px" value="kolonna1"></label>
   </div>
   <div class="row" style="margin-top:6px">
@@ -270,9 +270,10 @@ td:last-child,th:last-child{text-align:right}
    <button class="cmd" id="mqDisc">Отключить</button>
    <span style="font-size:.85rem;opacity:.7">Состояние: <b id="mqNow">не подключено</b></span>
   </div>
-  <p style="font-size:.8rem;opacity:.7;margin-top:8px">Тот же брокер, логин и ID устройства, что
-  заданы во вкладке «Сеть» на устройстве (HiveMQ Cloud / EMQX Cloud, TLS). Темы:
-  avtomatika/&lt;id&gt;/telemetry (данные) и avtomatika/&lt;id&gt;/cmd/estop, /cmd/water_on|off|auto
+  <p style="font-size:.8rem;opacity:.7;margin-top:8px">Брокер Clusterfly: та же учётная запись, что
+  на устройстве (логин/пароль — из личного кабинета clusterfly.ru; устройство — SSL 9992,
+  эта страница — wss 9994). Темы начинаются с логина (правило сервиса):
+  user_XXXX/avtomatika/&lt;id&gt;/telemetry (данные) и .../cmd/estop, /cmd/water_on|off|auto
   (команды). Настройки сохраняются в этом браузере.</p>
  </div>
  <div class="panel"><h2>Состояние сети</h2>
@@ -552,12 +553,12 @@ document.querySelectorAll('input[name="src"]').forEach(x=>x.onchange=()=>{
 applySrc();
 
 // ---------- Облако (MQTT): подключение этой страницы к брокеру ----------
-const MQDEF={host:"",port:8883,user:"",pass:"",dev:"kolonna1"};
+const MQDEF={host:"srv2.clusterfly.ru",port:9994,user:"user_22167709",pass:"",dev:"kolonna1"};
 const MQ=Object.assign({},MQDEF,JSON.parse(localStorage.getItem("mq")||"{}"));
-$("mqHost").value=MQ.host;$("mqPort").value=MQ.port||8883;
+$("mqHost").value=MQ.host;$("mqPort").value=MQ.port||9994;
 $("mqUser").value=MQ.user;$("mqPass").value=MQ.pass;$("mqDev").value=MQ.dev;
 let mqClient=null,mqTele=0;
-function mqSave(){Object.assign(MQ,{host:$("mqHost").value.trim(),port:+$("mqPort").value||8883,
+function mqSave(){Object.assign(MQ,{host:$("mqHost").value.trim(),port:+$("mqPort").value||9994,
  user:$("mqUser").value,pass:$("mqPass").value,dev:$("mqDev").value.trim()||"kolonna1"});
  localStorage.setItem("mq",JSON.stringify(MQ));}
 function mqShow(){const b=$("mqNow");
@@ -569,11 +570,11 @@ function mqConnect(){
  if(!MQ.host){alert("Укажите адрес MQTT-брокера");return;}
  if(typeof mqtt==="undefined"){alert("Не загрузилась библиотека mqtt.js (проверьте интернет)");return;}
  if(mqClient)mqClient.end(true);
- const url="wss://"+MQ.host+":"+(MQ.port||8883)+"/mqtt";
+ const url="wss://"+MQ.host+":"+(MQ.port||9994)+"/mqtt";
  mqClient=mqtt.connect(url,{username:MQ.user||undefined,password:MQ.pass||undefined,
-  clientId:"avtomatika-ui-"+Math.random().toString(16).slice(2),reconnectPeriod:5000});
+  clientId:(MQ.user||"user")+"_avtomatika_ui_"+Math.random().toString(16).slice(2),reconnectPeriod:5000});
  mqClient.on("connect",()=>{mqShow();logAdd("Облако: подключено к "+MQ.host);
-  mqClient.subscribe("avtomatika/"+MQ.dev+"/telemetry");});
+  mqClient.subscribe((MQ.user||"user")+"/avtomatika/"+MQ.dev+"/telemetry");});
  mqClient.on("reconnect",mqShow);
  mqClient.on("close",mqShow);
  mqClient.on("error",e=>{mqShow();logAdd("Облако: ошибка — "+e.message);});
@@ -591,7 +592,7 @@ function mqConnect(){
 }
 function mqSend(cmd){                  // true — команда ушла в облако (облако активно)
  if(document.body.dataset.src==="cloud"&&mqClient&&mqClient.connected){
-  mqClient.publish("avtomatika/"+MQ.dev+"/cmd/"+cmd,"1");logAdd("Облако: команда "+cmd);return true;}
+  mqClient.publish((MQ.user||"user")+"/avtomatika/"+MQ.dev+"/cmd/"+cmd,"1");logAdd("Облако: команда "+cmd);return true;}
  if(document.body.dataset.src==="cloud"&&!mqClient)logAdd("Облако не подключено (страница «Сеть») — команда не отправлена");
  return false;}
 $("mqConn").onclick=mqConnect;
