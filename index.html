@@ -66,6 +66,7 @@ td:last-child,th:last-child{text-align:right}
  <button data-t="ov" class="act">Процесс</button>
  <button data-t="valves">Отбор и клапаны</button>
  <button data-t="cal">Калибровка</button>
+ <button data-t="net">Сеть</button>
  <button data-t="log">Журнал</button>
 </nav>
 
@@ -239,6 +240,41 @@ td:last-child,th:last-child{text-align:right}
  </div>
  <button class="cmd" id="calStore">💾 Сохранить всю калибровку</button>
  <span id="calMsg" style="font-size:.85rem;color:var(--ok);margin-left:8px"></span>
+</section>
+
+<!-- ===== СЕТЬ ===== -->
+<section id="t-net" hidden>
+ <div class="panel"><h2>Состояние сети</h2>
+  <div class="row">
+   <span class="badge ok" id="netModeB">—</span>
+   <span style="font-size:.9rem">Режим: <b id="netMode">—</b></span>
+   <span style="font-size:.9rem">IP: <b id="netIp">—</b></span>
+   <span style="font-size:.9rem">Сигнал: <b id="netRssi">—</b></span>
+  </div>
+  <p style="font-size:.8rem;opacity:.7;margin-top:8px">AP — собственная сеть автоматики: она раздаётся всегда, подключаешься к ней телефоном/ноутбуком и открываешь http://192.168.4.1. AP+STA — дополнительно подключена домашняя сеть: в ней автоматика доступна по адресу выше или по имени http://avtomatika.local. Доступ из интернета — проброс порта 80 на роутере.</p>
+ </div>
+ <div class="panel"><h2>Собственная сеть устройства (точка доступа)</h2>
+  <div class="row">
+   <label>Имя сети (SSID) <input id="apSsid" style="width:170px"></label>
+   <label>Пароль <input id="apPass" type="password" style="width:170px"></label>
+   <button class="cmd" id="apSave">Сохранить и перезагрузить</button>
+  </div>
+  <p style="font-size:.8rem;opacity:.7;margin-top:8px">Сеть автоматики раздаётся всегда. Пароль — минимум 8 символов (WPA2). Изменения применяются после перезагрузки устройства: на устройстве настройки сохраняются в постоянную память и копируются на SD-карту, здесь (демо-страница) — в localStorage браузера.</p>
+ </div>
+ <div class="panel"><h2>Домашняя Wi-Fi сеть (удалённое управление)</h2>
+  <div class="row">
+   <label>SSID <input id="wfSsid" style="width:170px"></label>
+   <label>Пароль <input id="wfPass" type="password" style="width:170px"></label>
+   <button class="cmd" id="wfSave">Сохранить и перезагрузить</button>
+  </div>
+  <p style="font-size:.8rem;opacity:.7;margin-top:8px">Домашняя сеть подключается дополнительно и не мешает собственной сети автоматики: удалённое управление через веб-морду работает и с телефона в домашнем Wi-Fi, и с этой страницы (GitHub Pages), если автоматика в той же сети. Учётные данные хранятся в памяти устройства и копируются на SD-карту.</p>
+ </div>
+ <div class="panel"><h2>Веб-морда на устройстве</h2>
+  <div class="row">
+   <button class="cmd" id="uiUpd">Обновить морду с GitHub</button>
+   <span style="font-size:.85rem;opacity:.7">На устройстве скачивает свежий index.html из этого репозитория на SD-карту (/www/), старая версия сохраняется как index.html.bak. Нужны домашняя сеть и SD-карта. Эта страница (демо) хранится в репозитории avtomatika-ui и обновляется вместе с ним.</span>
+  </div>
+ </div>
 </section>
 
 <!-- ===== ЖУРНАЛ ===== -->
@@ -474,7 +510,39 @@ $("alSave").onclick=()=>{localStorage.setItem("alarms",JSON.stringify({c:$("alC"
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("act"));
  b.classList.add("act");
- ["ov","valves","cal","log"].forEach(t=>$("t-"+t).hidden=t!==b.dataset.t);
+ ["ov","valves","cal","net","log"].forEach(t=>$("t-"+t).hidden=t!==b.dataset.t);
  });
+
+// ---------- Сеть (демо: localStorage; на устройстве — POST /api/wifi + NVS) ----------
+const NETDEF={apSsid:"Avtomatika-RC",apPass:"distill1",staSsid:"",staPass:"",staConn:false,ip:"192.168.4.1",rssi:0};
+const NET=Object.assign({},NETDEF,JSON.parse(localStorage.getItem("net")||"{}"));
+$("apSsid").value=NET.apSsid;$("apPass").value=NET.apPass;
+$("wfSsid").value=NET.staSsid;$("wfPass").value=NET.staPass;
+function netSave(patch,msg){
+ Object.assign(NET,patch);localStorage.setItem("net",JSON.stringify(NET));
+ renderNet();logAdd(msg);};
+function renderNet(){
+ const sta=NET.staConn&&NET.staSsid;
+ $("netMode").textContent=sta?"AP + домашняя сеть":"AP (только собственная сеть)";
+ $("netIp").textContent=sta?NET.ip:"192.168.4.1";
+ $("netRssi").textContent=sta?(NET.rssi+" дБм"):"—";
+ const b=$("netModeB");
+ b.textContent=sta?"● AP+STA":"● AP";
+ b.className="badge"+(sta?" ok":"");}
+$("apSave").onclick=()=>{
+ const s=$("apSsid").value.trim(),p=$("apPass").value;
+ if(!s){alert("Введите имя сети автоматики");return;}
+ if(p.length&&p.length<8){alert("Пароль точки доступа — минимум 8 символов");return;}
+ netSave({apSsid:s,apPass:p},"Сеть сохранена: AP «"+s+"», применяется после перезагрузки устройства");
+ logAdd("(демо) На устройстве: POST /api/wifi (apssid, appass) → NVS + SD → перезагрузка");};
+$("wfSave").onclick=()=>{
+ const s=$("wfSsid").value.trim(),p=$("wfPass").value;
+ if(!s){alert("Введите SSID домашней сети");return;}
+ netSave({staSsid:s,staPass:p,staConn:true,ip:"192.168.1.50",rssi:-52},
+  "Домашняя сеть «"+s+"» сохранена, применяется после перезагрузки устройства");
+ logAdd("(демо) На устройстве: POST /api/wifi (ssid, pass) → NVS + SD → перезагрузка → STA подключается → http://avtomatika.local");};
+$("uiUpd").onclick=()=>{
+ logAdd("(демо) На устройстве: POST /api/ui_update → скачивание index.html из репозитория avtomatika-ui на SD-карту (/www/)");};
+renderNet();
 render();
 </script></body></html>
