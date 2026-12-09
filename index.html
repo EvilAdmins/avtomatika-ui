@@ -5,6 +5,9 @@
 <title>Автоматика — тестовый веб-интерфейс</title>
 <style>
 :root{--bg:#0f141a;--card:#1a212b;--fg:#e8edf4;--acc:#4fc3f7;--ok:#66bb6a;--warn:#ef5350;--brd:#2a3442}
+/* Режим «Облако»: на вкладках (кроме «Сеть») активны только аварийный стоп и клапан воды */
+body[data-src="cloud"] section:not(#t-net) button:not(.cloud-allow){opacity:.3;pointer-events:none}
+body[data-src="cloud"] section:not(#t-net) input:not(.cloud-allow){opacity:.4;pointer-events:none}
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);padding:10px;max-width:1080px;margin:0 auto;font-size:15px}
@@ -104,11 +107,11 @@ td:last-child,th:last-child{text-align:right}
    <button class="cmd" id="qPause">Пауза отбора</button>
    <button class="cmd" id="qHeads">Головы</button>
    <button class="cmd" id="qBody">Тело</button>
-   <button class="cmd stop" id="qStop">Аварийный стоп</button>
+   <button class="cmd stop cloud-allow" id="qStop">Аварийный стоп</button>
    <div class="seg" id="waterSeg" role="radiogroup" aria-label="Клапан воды: АВТО / ВЫКЛ / ВКЛ">
-    <button data-w="auto" aria-checked="true">АВТО</button>
-    <button data-w="off" aria-checked="false">ВЫКЛ</button>
-    <button data-w="on" aria-checked="false">ВКЛ</button>
+    <button class="cloud-allow" data-w="auto" aria-checked="true">АВТО</button>
+    <button class="cloud-allow" data-w="off" aria-checked="false">ВЫКЛ</button>
+    <button class="cloud-allow" data-w="on" aria-checked="false">ВКЛ</button>
    </div>
    <span style="font-size:.85rem;opacity:.7;flex-basis:100%">Клапан воды (АВТО — ручной режим имеет приоритет)</span>
   </div>
@@ -244,6 +247,34 @@ td:last-child,th:last-child{text-align:right}
 
 <!-- ===== СЕТЬ ===== -->
 <section id="t-net" hidden>
+ <div class="panel"><h2>Источник управления</h2>
+  <div class="row">
+   <label><input type="radio" name="src" value="local"> Локально (IP куба)</label>
+   <label><input type="radio" name="src" value="cloud"> Облако (MQTT, из интернета)</label>
+  </div>
+  <p style="font-size:.8rem;opacity:.7;margin-top:8px">«Локально» — полное управление: автоматика
+  доступна в вашей сети. «Облако» — эта страница подключается к MQTT-брокеру из любой точки мира;
+  из интернета активны только <b>аварийный стоп</b> и <b>клапан воды</b>, процесс идёт по настройкам,
+  заданным на устройстве. Выбор сохраняется в этом браузере.</p>
+ </div>
+ <div class="panel"><h2>Облако (MQTT-брокер)</h2>
+  <div class="row">
+   <label>Брокер <input id="mqHost" style="width:170px" placeholder="xxx.s1.eu.hivemq.cloud"></label>
+   <label>Порт (wss) <input id="mqPort" type="number" style="width:70px" value="8883"></label>
+   <label>ID устройства <input id="mqDev" style="width:100px" value="kolonna1"></label>
+  </div>
+  <div class="row" style="margin-top:6px">
+   <label>Логин <input id="mqUser" style="width:130px"></label>
+   <label>Пароль <input id="mqPass" type="password" style="width:130px"></label>
+   <button class="cmd" id="mqConn">Подключить</button>
+   <button class="cmd" id="mqDisc">Отключить</button>
+   <span style="font-size:.85rem;opacity:.7">Состояние: <b id="mqNow">не подключено</b></span>
+  </div>
+  <p style="font-size:.8rem;opacity:.7;margin-top:8px">Тот же брокер, логин и ID устройства, что
+  заданы во вкладке «Сеть» на устройстве (HiveMQ Cloud / EMQX Cloud, TLS). Темы:
+  avtomatika/&lt;id&gt;/telemetry (данные) и avtomatika/&lt;id&gt;/cmd/estop, /cmd/water_on|off|auto
+  (команды). Настройки сохраняются в этом браузере.</p>
+ </div>
  <div class="panel"><h2>Состояние сети</h2>
   <div class="row">
    <span class="badge ok" id="netModeB">—</span>
@@ -283,6 +314,7 @@ td:last-child,th:last-child{text-align:right}
  <button class="cmd" style="margin-top:8px" id="logClr">Очистить</button></div>
 </section>
 
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
 "use strict";
 // ---------- Демо-данные (имитация опроса датчиков) ----------
@@ -425,6 +457,7 @@ $("qPause").onclick=()=>cmdLog("Пауза отбора");
 $("qHeads").onclick=()=>{rectPhase=2;run=true;cmdLog("Головы (узел №1)");};
 $("qBody").onclick=()=>{rectPhase=3;run=true;cmdLog("Тело (узел №2)");};
 $("qStop").onclick=()=>{
+ if(mqSend("estop"))return;
  if(run){
   const h=Math.floor(procSec/3600),m=Math.floor(procSec/60)%60,s=procSec%60;
   const tm=h+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
@@ -436,6 +469,7 @@ $("m2").onclick=()=>{S.manual2=!S.manual2;cmdLog("Клапан №2 вручну
 // вода: тройной переключатель АВТО/ВЫКЛ/ВКЛ (ручной режим имеет приоритет над автоматикой)
 const WNAMES={auto:"АВТО",off:"ВЫКЛ",on:"ВКЛ"};
 document.querySelectorAll("#waterSeg button").forEach(b=>b.onclick=()=>{
+ if(mqSend("water_"+b.dataset.w))return;
  if(S.wMode!==b.dataset.w){S.wMode=b.dataset.w;
   cmdLog("Клапан воды: "+WNAMES[S.wMode]+(S.wMode=="auto"?" (управление автоматикой)":" (ручной приоритет)"));}});
 $("mW").onclick=()=>{if(S.wMode!="auto"){S.wMode="auto";cmdLog("Клапан воды: возврат в АВТО");}};
@@ -505,6 +539,64 @@ $("calStore").onclick=()=>{
  $("calMsg").textContent="Калибровка сохранена (localStorage)";setTimeout(()=>$("calMsg").textContent="",2500);
  logAdd("Калибровка сохранена");};
 $("alSave").onclick=()=>{localStorage.setItem("alarms",JSON.stringify({c:$("alC").value,t:$("alT").value,w:$("alW").value,p:$("alP").value,f:$("alF").value}));logAdd("Пороги аварий сохранены");};
+
+// ---------- Источник управления: локально / облако ----------
+function applySrc(){
+ document.body.dataset.src=localStorage.getItem("src")||"local";
+ document.querySelectorAll('input[name="src"]').forEach(x=>x.checked=(x.value===document.body.dataset.src));
+}
+document.querySelectorAll('input[name="src"]').forEach(x=>x.onchange=()=>{
+ localStorage.setItem("src",x.value);applySrc();
+ if(x.value==="cloud")logAdd("Режим «Облако»: активны только аварийный стоп и клапан воды");
+});
+applySrc();
+
+// ---------- Облако (MQTT): подключение этой страницы к брокеру ----------
+const MQDEF={host:"",port:8883,user:"",pass:"",dev:"kolonna1"};
+const MQ=Object.assign({},MQDEF,JSON.parse(localStorage.getItem("mq")||"{}"));
+$("mqHost").value=MQ.host;$("mqPort").value=MQ.port||8883;
+$("mqUser").value=MQ.user;$("mqPass").value=MQ.pass;$("mqDev").value=MQ.dev;
+let mqClient=null,mqTele=0;
+function mqSave(){Object.assign(MQ,{host:$("mqHost").value.trim(),port:+$("mqPort").value||8883,
+ user:$("mqUser").value,pass:$("mqPass").value,dev:$("mqDev").value.trim()||"kolonna1"});
+ localStorage.setItem("mq",JSON.stringify(MQ));}
+function mqShow(){const b=$("mqNow");
+ if(mqClient&&mqClient.connected){b.textContent="подключено (облако)";b.style.color="var(--ok)";}
+ else if(mqClient){b.textContent="соединение...";b.style.color="var(--warn)";}
+ else{b.textContent="не подключено";b.style.color="";}}
+function mqConnect(){
+ mqSave();
+ if(!MQ.host){alert("Укажите адрес MQTT-брокера");return;}
+ if(typeof mqtt==="undefined"){alert("Не загрузилась библиотека mqtt.js (проверьте интернет)");return;}
+ if(mqClient)mqClient.end(true);
+ const url="wss://"+MQ.host+":"+(MQ.port||8883)+"/mqtt";
+ mqClient=mqtt.connect(url,{username:MQ.user||undefined,password:MQ.pass||undefined,
+  clientId:"avtomatika-ui-"+Math.random().toString(16).slice(2),reconnectPeriod:5000});
+ mqClient.on("connect",()=>{mqShow();logAdd("Облако: подключено к "+MQ.host);
+  mqClient.subscribe("avtomatika/"+MQ.dev+"/telemetry");});
+ mqClient.on("reconnect",mqShow);
+ mqClient.on("close",mqShow);
+ mqClient.on("error",e=>{mqShow();logAdd("Облако: ошибка — "+e.message);});
+ mqClient.on("message",(topic,payload)=>{
+  const t=JSON.parse(payload.toString());
+  if(topic.endsWith("/telemetry")){
+   $("vTca").textContent=isFinite(t.tca)?t.tca.toFixed(1):"—";
+   $("vTsar").textContent=isFinite(t.tsarga)?t.tsarga.toFixed(2):"—";
+   $("vSteam").textContent=isFinite(t.steam)?t.steam.toFixed(2):"—";
+   $("vCube").textContent=isFinite(t.cube)?t.cube.toFixed(1):"—";
+   $("vPress").textContent=isFinite(t.press)?t.press.toFixed(1):"—";
+   mqTele++;
+   if(t.alarm)logAdd("ОБЛАКО: ТРЕВОГА — "+(t.alarmMsg||""));
+  }});
+}
+function mqSend(cmd){                  // true — команда ушла в облако (облако активно)
+ if(document.body.dataset.src==="cloud"&&mqClient&&mqClient.connected){
+  mqClient.publish("avtomatika/"+MQ.dev+"/cmd/"+cmd,"1");logAdd("Облако: команда "+cmd);return true;}
+ if(document.body.dataset.src==="cloud"&&!mqClient)logAdd("Облако не подключено (страница «Сеть») — команда не отправлена");
+ return false;}
+$("mqConn").onclick=mqConnect;
+$("mqDisc").onclick=()=>{if(mqClient){mqClient.end(true);mqClient=null;}mqShow();logAdd("Облако: отключено");};
+mqShow();
 
 // ---------- Вкладки ----------
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
