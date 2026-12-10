@@ -8,6 +8,11 @@
 /* Режим «Облако»: на вкладках (кроме «Сеть») активны только аварийный стоп и клапан воды */
 body[data-src="cloud"] section:not(#t-net) button:not(.cloud-allow){opacity:.3;pointer-events:none}
 body[data-src="cloud"] section:not(#t-net) input:not(.cloud-allow){opacity:.4;pointer-events:none}
+
+/* Облако: на вкладке «Сеть» доступен только модуль «Источник управления» */
+body[data-src="cloud"] #t-net .panel:not(:first-of-type) button,
+body[data-src="cloud"] #t-net .panel:not(:first-of-type) input,
+body[data-src="cloud"] #t-net .panel:not(:first-of-type) select{opacity:.4;pointer-events:none}
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);padding:10px;max-width:1080px;margin:0 auto;font-size:15px}
