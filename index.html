@@ -205,7 +205,14 @@ td:last-child,th:last-child{text-align:right}
 <section id="t-cal" hidden>
  <div class="panel"><h2>Смещения DS18B20, °C</h2>
   <div class="row" id="calDs"></div>
-  <p style="font-size:.8rem;opacity:.7;margin-top:6px">Сравни с эталонным термометром и введи поправку (−5…+5).</p>
+  <p style="font-size:.8rem;opacity:.7;margin-top:6px">Сравни с эталонным термометром и введи поправку (−5…+5).
+  «Царга 1 (верх)» и «Царга 2 (низ)» — резервные датчики, активны при ошибке PT1000 (см. ниже).</p>
+ </div>
+ <div class="panel"><h2>Смещения PT1000 (MAX31865), °C</h2>
+  <div class="row" id="calRtd"></div>
+  <p style="font-size:.8rem;opacity:.7;margin-top:6px">«Царга 1 (верх)» и «Царга 2 (низ)» — PT1000 в гильзе из нерж.
+  стали через MAX31865 (3-wire, опорный резистор 4300 Ом). Это основные датчики этих точек; при ошибке датчика
+  прошивка автоматически подставляет DS18B20. Поправка −5…+5, хранится в NVS+SD устройства.</p>
  </div>
  <div class="panel"><h2>Счетчик расхода воды</h2>
   <div class="row"><label>Импульсов на литр (YF-S201) <input id="calFlow" type="number" value="450" style="width:80px"></label>
@@ -345,11 +352,14 @@ const $=id=>document.getElementById(id);
 const f1=x=>x.toFixed(1);
 
 // ---------- Калибровка (localStorage) ----------
-const CAL=JSON.parse(localStorage.getItem("cal")||'{"ds":[0,0,0,0,0,0],"flow":450,"pz":0.33,"pk":100,"pw":1}');
+const CAL=JSON.parse(localStorage.getItem("cal")||'{"ds":[0,0,0,0,0,0],"rtd":[0,0],"flow":450,"pz":0.33,"pk":100,"pw":1}');
 const DSN=["Куб","Царга 1 (вверх)","ТСА","Царга 2 (низ)","Вода вых.1","Вода вых.2"];
 const calDs=$("calDs");
 DSN.forEach((n,i)=>{const l=document.createElement("label");l.innerHTML=n+
  ` <input type="number" step="0.1" value="${CAL.ds[i]}" data-i="${i}" class="dsOff" style="width:65px">`;calDs.appendChild(l);});
+const RTDN=["Царга 1 (верх)","Царга 2 (низ)"],calRtd=$("calRtd");
+RTDN.forEach((n,i)=>{const l=document.createElement("label");l.innerHTML=n+
+ ` <input type="number" step="0.1" value="${(CAL.rtd&&CAL.rtd[i])||0}" data-i="${i}" class="rtdOff" style="width:65px">`;calRtd.appendChild(l);});
 
 // ---------- Симуляция ----------
 let rectPhase=0,stabT=0,run=false,procSec=0;
@@ -540,6 +550,7 @@ $("calEnRst").onclick=()=>{S.en=0;cmdLog("Счётчик кВт·ч сброше
 $("logClr").onclick=()=>{LOG.length=0;logAdd("Журнал очищен");};
 $("calStore").onclick=()=>{
  document.querySelectorAll(".dsOff").forEach(i=>CAL.ds[i.dataset.i]=+i.value);
+ document.querySelectorAll(".rtdOff").forEach(i=>CAL.rtd[i.dataset.i]=+i.value);
  CAL.flow=+$("calFlow").value;CAL.pz=+$("calPz").value;CAL.pk=+$("calPk").value;CAL.pw=+$("calPw").value;
  localStorage.setItem("cal",JSON.stringify(CAL));
  $("calMsg").textContent="Калибровка сохранена (localStorage)";setTimeout(()=>$("calMsg").textContent="",2500);
