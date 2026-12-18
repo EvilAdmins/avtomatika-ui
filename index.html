@@ -91,6 +91,7 @@ td:last-child,th:last-child{text-align:right}
   <div class="card"><div class="v" id="vPow">—</div><div class="l">Мощность, Вт</div></div>
   <div class="card"><div class="v" id="vEn">—</div><div class="l">Электр. кВт</div></div>
   <div class="card"><div class="v" id="vFlow">—</div><div class="l">Расход воды, л</div></div>
+  <div class="card" id="cLeak"><div class="v" id="vLeak">—</div><div class="l">Протечка (периметр)</div></div>
  </div>
  <div class="panel"><h2>Этапы</h2>
   <div class="steps">
@@ -206,13 +207,15 @@ td:last-child,th:last-child{text-align:right}
  <div class="panel"><h2>Смещения DS18B20, °C</h2>
   <div class="row" id="calDs"></div>
   <p style="font-size:.8rem;opacity:.7;margin-top:6px">Сравни с эталонным термометром и введи поправку (−5…+5).
-  «Царга 1 (верх)» и «Царга 2 (низ)» — резервные датчики, активны при ошибке PT1000 (см. ниже).</p>
+  На шине 4 датчика: ТСА, Куб, Вода вых.1, Вода вых.2. Точки «Царга 1 (верх)» и «Царга 2 (низ)»
+  измеряются только PT1000 (см. ниже), резервных DS18B20 на царге нет.</p>
  </div>
  <div class="panel"><h2>Смещения PT1000 (MAX31865), °C</h2>
   <div class="row" id="calRtd"></div>
   <p style="font-size:.8rem;opacity:.7;margin-top:6px">«Царга 1 (верх)» и «Царга 2 (низ)» — PT1000 в гильзе из нерж.
-  стали через MAX31865 (3-wire, опорный резистор 4300 Ом). Это основные датчики этих точек; при ошибке датчика
-  прошивка автоматически подставляет DS18B20. Поправка −5…+5, хранится в NVS+SD устройства.</p>
+  стали через MAX31865 (3-wire, опорный резистор 4300 Ом). Это основные и единственные датчики этих точек —
+  резервных DS18B20 на царге нет; при ошибке MAX31865 показания «—» и предупреждение в журнале.
+  Поправка −5…+5, хранится в NVS+SD устройства.</p>
  </div>
  <div class="panel"><h2>Счетчик расхода воды</h2>
   <div class="row"><label>Импульсов на литр (YF-S201) <input id="calFlow" type="number" value="450" style="width:80px"></label>
@@ -332,7 +335,7 @@ td:last-child,th:last-child{text-align:right}
 "use strict";
 // ---------- Демо-данные (имитация опроса датчиков) ----------
 const S={cube:23.5,tsarga:22.8,tca:21.5,steam:22.0,w1:19.5,w2:19.8,flow:2.4,press:0,
- pow:0,en:0,phase:-1,raz:false,pause:false,sel:"OFF",v1:false,v2:false,
+ pow:0,en:0,phase:-1,raz:false,pause:false,sel:"OFF",v1:false,v2:false,leak1:false,
  hRate:250,hpRate:50,past:false,bRate:2500,maxRate:6000,hMaxRate:6000,bMaxRate:6000,volH:0,volHP:0,volB:0,volW:0,duty1:0,duty2:0,manual1:false,manual2:false,wMode:"auto",wMax:26,wMin:24,wAutoOn:true};
 // старт-стоп отбора тела
 const SSMODES={off:"Выключен",delta:"По дельте",jump:"По залёту"};
@@ -352,8 +355,12 @@ const $=id=>document.getElementById(id);
 const f1=x=>x.toFixed(1);
 
 // ---------- Калибровка (localStorage) ----------
-const CAL=JSON.parse(localStorage.getItem("cal")||'{"ds":[0,0,0,0,0,0],"rtd":[0,0],"flow":450,"pz":0.33,"pk":100,"pw":1}');
-const DSN=["Куб","Царга 1 (вверх)","ТСА","Царга 2 (низ)","Вода вых.1","Вода вых.2"];
+const CAL=JSON.parse(localStorage.getItem("cal")||'{"ds":[0,0,0,0],"rtd":[0,0],"flow":450,"pz":0.33,"pk":100,"pw":1}');
+// миграция со старого порядка DSN ["Куб","Царга 1","ТСА","Царга 2","Вода вых.1","Вода вых.2"]:
+// новый порядок ["ТСА","Куб","Вода вых.1","Вода вых.2"] = старые индексы [2,0,4,5]
+if(CAL.ds&&CAL.ds.length===6){const o=CAL.ds;CAL.ds=[o[2],o[0],o[4],o[5]];}
+// порядок DS18B20: ТСА, КУБ, Вода вых.1, Вода вых.2 (как на шине 1-Wire, индексы o0..o3 в /api/set_ds)
+const DSN=["ТСА","Куб","Вода вых.1","Вода вых.2"];
 const calDs=$("calDs");
 DSN.forEach((n,i)=>{const l=document.createElement("label");l.innerHTML=n+
  ` <input type="number" step="0.1" value="${CAL.ds[i]}" data-i="${i}" class="dsOff" style="width:65px">`;calDs.appendChild(l);});
@@ -415,6 +422,8 @@ function render(){
  $("vSteam").textContent=f1(S.steam);$("vW1").textContent=f1(S.w1);$("vW2").textContent=f1(S.w2);
  $("cW1").className="card"+(S.w1>55?" warn":"");$("cW2").className="card"+(S.w2>55?" warn":"");
  $("vFlow").textContent=S.volW.toFixed(1);$("vPress").textContent=f1(S.press);
+ // протечка: лента Aquatrack по периметру основания (GPIO14) — в демо всегда сухо
+ $("vLeak").textContent=S.leak1?"ВОДА!":"сухо";$("cLeak").className="card"+(S.leak1?" warn":"");
  $("vPow").textContent=Math.round(S.pow);$("vEn").textContent=S.en.toFixed(3);
  // ректификация
  const names=["Разгон","Стабилизация","Головы (узел №1)","Тело (узел №2)"];
