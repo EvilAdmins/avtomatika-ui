@@ -99,6 +99,7 @@ td:last-child,th:last-child{text-align:right}
    <div class="step" id="st1">Стабилизация</div>
    <div class="step" id="st2">Головы (узел №1)</div>
    <div class="step" id="st3">Тело (узел №2)</div>
+   <div class="step" id="st4">Пастеризация (узел №1)</div>
   </div>
   <div class="gauge">
    <div class="gbar"><div>Т царги: <b id="rTsar">—</b> °C</div>
@@ -429,14 +430,15 @@ function render(){
  const names=["Разгон","Стабилизация","Головы (узел №1)","Тело (узел №2)"];
  for(let i=0;i<4;i++){const el=$("st"+i);
   el.className="step"+(run&&i==rectPhase?" act":run&&i<rectPhase?" done":"");}
+ $("st4").className="step"+(S.past&&S.sel=="BODY"&&S.v1?" act":""); // пастеризация: узел №1 работает параллельно с телом
  $("rTsar").textContent=f1(S.tsarga);
  $("rBar").style.width=Math.max(0,Math.min(100,(S.tsarga-70)/20*100))+"%";
  $("rStab").textContent=Math.floor(Math.min(stabT,900)/60)+":"+String(Math.min(stabT,900)%60).padStart(2,"0");
  $("rStabBar").style.width=(Math.min(stabT,900)/900*100)+"%";
  $("rhRate").textContent=S.hRate;$("rbRate").textContent=S.bRate;
  $("rpRate").textContent=S.past?S.hpRate:"—";
- $("rhValve").textContent=S.v1?"ОТКРЫТ":"закрыт";
- $("rbValve").textContent=S.ssStop?"СТОП (старт-стоп)":S.v2?"ОТКРЫТ":"закрыт";
+ $("rhValve").textContent=S.v1?"ОТКРЫТ":"закрыт";$("rhValve").style.color=S.v1?"var(--ok)":"";
+ $("rbValve").textContent=S.ssStop?"СТОП (старт-стоп)":S.v2?"ОТКРЫТ":"закрыт";$("rbValve").style.color=!S.ssStop&&S.v2?"var(--ok)":"";
  // старт-стоп
  const ssEl=$("ssState");
  ssEl.textContent=S.ssMode=="off"?"—":(S.ssStop?"СТОП":"СТАРТ");
@@ -444,7 +446,7 @@ function render(){
  $("ssCurDelta").textContent=f1(Math.max(0,S.tsarga-S.steam));
  $("ssCurT").textContent=f1(S[S.ssSensor]);
  $("rhVol").textContent=Math.round(S.volH)+" / "+S.hTarget+" мл";
- $("rpValve").textContent=(S.past&&S.sel=="BODY")?"ОТКРЫТ":"закрыт";
+ $("rpValve").textContent=(S.past&&S.sel=="BODY")?"ОТКРЫТ":"закрыт";$("rpValve").style.color=(S.past&&S.sel=="BODY")?"var(--ok)":"";
  $("rpVol").textContent=S.past?Math.round(S.volHP)+" мл (паст.)":"—";
  $("rbVol").textContent=Math.round(S.volB)+" / "+S.bTarget+" мл";
  // клапаны
@@ -466,7 +468,7 @@ function render(){
  $("calFlowV").textContent=f1(S.flow);$("calPv").textContent=f1(S.press);
  $("calPwV").textContent=Math.round(S.pow);$("calEnV").textContent=S.en.toFixed(2);
  // шапка
- $("hState").textContent=run?names[rectPhase]:"Ожидание";
+ $("hState").textContent=run?(rectPhase==3&&S.past&&S.v1?"Тело + пастеризация (узлы №2 и №1)":names[rectPhase]):"Ожидание";
  $("hMode").textContent=S.sel=="HEADS"?"Головы":S.sel=="BODY"?"Тело":"—";
  $("logBox").textContent=LOG.join("\n");
 }
