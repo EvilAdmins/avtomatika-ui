@@ -436,7 +436,7 @@ function render(){
  $("rStabBar").style.width=(Math.min(stabT,900)/900*100)+"%";
  $("rhRate").textContent=S.hRate;$("rbRate").textContent=S.bRate;
  $("rpRate").textContent=S.past?S.hpRate:"—";
- $("rhValve").textContent=S.v1?"ОТКРЫТ":"закрыт";$("rhValve").style.color=S.v1?"var(--ok)":"";
+ $("rhValve").textContent=(S.sel=="HEADS"&&S.v1)?"ОТКРЫТ":"закрыт";$("rhValve").style.color=(S.sel=="HEADS"&&S.v1)?"var(--ok)":"";
  $("rbValve").textContent=S.ssStop?"СТОП (старт-стоп)":S.v2?"ОТКРЫТ":"закрыт";$("rbValve").style.color=!S.ssStop&&S.v2?"var(--ok)":"";
  // старт-стоп
  const ssEl=$("ssState");
