@@ -99,7 +99,6 @@ td:last-child,th:last-child{text-align:right}
    <div class="step" id="st1">Стабилизация</div>
    <div class="step" id="st2">Головы (узел №1)</div>
    <div class="step" id="st3">Тело (узел №2)</div>
-   <div class="step" id="st4">Пастеризация (узел №1)</div>
   </div>
   <div class="gauge">
    <div class="gbar"><div>Т царги: <b id="rTsar">—</b> °C</div>
@@ -430,7 +429,7 @@ function render(){
  const names=["Разгон","Стабилизация","Головы (узел №1)","Тело (узел №2)"];
  for(let i=0;i<4;i++){const el=$("st"+i);
   el.className="step"+(run&&i==rectPhase?" act":run&&i<rectPhase?" done":"");}
- $("st4").className="step"+(S.past&&S.sel=="BODY"&&S.v1?" act":""); // пастеризация: узел №1 работает параллельно с телом
+ if(S.sel=="BODY"&&S.v1)$("st2").className="step act"; // пастеризация: узел №1 («Головы») горит параллельно с «Тело»
  $("rTsar").textContent=f1(S.tsarga);
  $("rBar").style.width=Math.max(0,Math.min(100,(S.tsarga-70)/20*100))+"%";
  $("rStab").textContent=Math.floor(Math.min(stabT,900)/60)+":"+String(Math.min(stabT,900)%60).padStart(2,"0");
