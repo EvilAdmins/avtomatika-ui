@@ -400,7 +400,7 @@
 <body>
 <div class="container">
     <div class="page-header">
-        <div class="subtitle">ESP32-S3-DevKitC-1 N16R8 · Плата расширения GPIO · Сводная распиновка и схемы узлов · Источник и внесение изменений: <a href="https://github.com/EvilAdmins/test/blob/main/docs/распиновка.md" target="_blank" style="color:var(--accent-blue);">docs/распиновка.md</a> (EvilAdmins/test)</div>
+        <div class="subtitle">ESP32-S3-DevKitC-1 N16R8 · Плата расширения GPIO · Сводная распиновка и схемы узлов · <a href="oborudovanie.html" style="color:var(--accent-blue);">Список оборудования</a> · Источник и внесение изменений: <a href="https://github.com/EvilAdmins/test/blob/main/docs/распиновка.md" target="_blank" style="color:var(--accent-blue);">docs/распиновка.md</a> (EvilAdmins/test)</div>
         <h1>Распиновка и схемы подключения</h1>
         <div class="warning-banner">
             <span class="warning-icon">⚠️</span>
@@ -920,403 +920,7 @@
                 <li>Справочно для 3-жильного (<code>MAX31865_3WIRE</code>): <code>1-OFF, 2-ON, 3-OFF, 4-ON</code>.</li>
                 <li>При сборке сверить фактическую раскладку ног переходника (StepStick) сигналам слота EZ по шелкографии <strong>EZDriver Connector</strong>.</li>
             </ul>
-<style>#dswrap .pin-cell{word-break:break-word;}#dswrap .pin-sub{overflow:hidden;} *{
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-#dswrap body{
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-    color: #1e293b;
-    background-color: #f1f5f9;
-    padding: 24px;
-    font-size: 13px;
-    line-height: 1.4;
-  }
-#dswrap .page-container{
-    max-width: 1120px;
-    margin: 0 auto;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 24px 28px;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-  }
-#dswrap .header{
-    border-bottom: 2px solid #cbd5e1;
-    padding-bottom: 10px;
-    margin-bottom: 18px;
-  }
-#dswrap .header h1{
-    font-size: 22px;
-    color: #0f172a;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-#dswrap .header .subtitle{
-    font-size: 12px;
-    color: #475569;
-  }
-#dswrap .grid{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-#dswrap .card{
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 14px 16px;
-  }
-#dswrap .card-title{
-    font-size: 15px;
-    font-weight: 700;
-    color: #0f172a;
-    margin-bottom: 4px;
-  }
-#dswrap .card-desc{
-    font-size: 11.5px;
-    color: #334155;
-    margin-bottom: 12px;
-  }
-#dswrap .card-desc code{
-    background: #e2e8f0;
-    padding: 1px 4px;
-    border-radius: 3px;
-    font-family: monospace;
-    font-size: 11px;
-  }
-#dswrap .pcb-wrap{
-    text-align: center;
-    margin-bottom: 12px;
-  }
-#dswrap .pcb-board{
-    display: inline-block;
-    background: #1e293b;
-    border: 2px solid #0f172a;
-    border-radius: 6px;
-    padding: 10px 16px 6px 16px;
-    color: #f8fafc;
-    width: 340px;
-  }
-#dswrap .pcb-label{
-    font-size: 11px;
-    font-weight: 700;
-    color: #94a3b8;
-    margin-bottom: 8px;
-    letter-spacing: 0.4px;
-  }
-#dswrap .dip-box{
-    background: #2563eb;
-    border: 1px solid #60a5fa;
-    border-radius: 4px;
-    padding: 6px 10px;
-    display: inline-flex;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
-#dswrap .dip-switch{
-    width: 18px;
-    height: 30px;
-    background: #1e3a8a;
-    border: 1px solid #93c5fd;
-    position: relative;
-  }
-#dswrap .dip-knob-off{
-    width: 14px;
-    height: 11px;
-    background: #f8fafc;
-    margin: 15px auto 0 auto;
-  }
-#dswrap .dip-knob-on{
-    width: 14px;
-    height: 11px;
-    background: #facc15;
-    margin: 2px auto 0 auto;
-  }
-#dswrap .dip-note{
-    font-size: 10.5px;
-    color: #e2e8f0;
-    margin-bottom: 8px;
-  }
-#dswrap .gold-fingers-row{
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 4px;
-  }
-#dswrap .gold-finger{
-    background: #eab308;
-    height: 9px;
-    border: 1px solid #1e293b;
-  }
-#dswrap .notch-tag{
-    font-size: 10px;
-    color: #facc15;
-    font-weight: 700;
-  }
-#dswrap .chip-row{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 8px;
-  }
-#dswrap .jp1-box{
-    background: #0f172a;
-    border: 1px dashed #64748b;
-    border-radius: 4px;
-    padding: 6px 8px;
-    font-size: 10px;
-    color: #e2e8f0;
-    text-align: left;
-    flex: 1;
-    line-height: 1.3;
-  }
-#dswrap .ic-box{
-    background: #090d16;
-    border: 1px solid #475569;
-    width: 78px;
-    height: 56px;
-    color: #e2e8f0;
-    font-size: 10.5px;
-    font-weight: 700;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-#dswrap .pin-table{
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 4px 0;
-    table-layout: fixed;
-  }
-#dswrap .pin-num{
-    text-align: center;
-    font-size: 11px;
-    color: #475569;
-    font-weight: 700;
-    padding-bottom: 3px;
-  }
-#dswrap .pin-cell{
-    background: #0f172a;
-    color: #f8fafc;
-    border-radius: 5px;
-    padding: 6px 3px;
-    text-align: center;
-    vertical-align: top;
-    border: 2px solid #0f172a;
-  }
-#dswrap .pin-used{
-    border: 2px solid #3b82f6;
-    background: #172554;
-  }
-#dswrap .pin-forbidden{
-    border: 2px solid #ef4444;
-    background: #450a0a;
-  }
-#dswrap .pin-muted{
-    background: #334155;
-    border-color: #334155;
-    color: #94a3b8;
-  }
-#dswrap .pin-name{
-    font-size: 10.5px;
-    font-weight: 700;
-    display: block;
-    margin-bottom: 2px;
-  }
-#dswrap .pin-sub{
-    font-size: 9px;
-    color: #cbd5e1;
-    display: block;
-    line-height: 1.15;
-  }
-#dswrap .pin-caption{
-    font-size: 10.5px;
-    color: #475569;
-    margin-top: 6px;
-    text-align: center;
-  }
-#dswrap .wiring-grid{
-    display: flex;
-    align-items: stretch;
-    gap: 10px;
-    margin-top: 8px;
-  }
-#dswrap .sensor-box{
-    border: 1.5px solid #64748b;
-    border-radius: 6px;
-    background: #ffffff;
-    padding: 14px 8px;
-    text-align: center;
-    width: 24%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-#dswrap .pair-box{
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    background: #ffffff;
-    padding: 8px 10px;
-    flex: 1;
-  }
-#dswrap .pair-title{
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #0f172a;
-    margin-bottom: 6px;
-  }
-#dswrap .wire-row{
-    font-size: 11px;
-    margin-bottom: 5px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-#dswrap .wire-row:last-child{
-    margin-bottom: 0;
-  }
-#dswrap .wire-badge{
-    display: inline-block;
-    background: #eff6ff;
-    border: 1px solid #3b82f6;
-    color: #1d4ed8;
-    font-weight: 700;
-    font-size: 10.5px;
-    padding: 2px 6px;
-    border-radius: 4px;
-  }
-#dswrap .esp-table{
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 11.5px;
-  }
-#dswrap .esp-table td{
-    padding: 5px 6px;
-    border-bottom: 1px solid #e2e8f0;
-  }
-#dswrap .esp-table tr:last-child td{
-    border-bottom: none;
-  }
-#dswrap .esp-sig{
-    font-weight: 700;
-    color: #0f172a;
-  }
-#dswrap .esp-gpio{
-    text-align: right;
-    font-weight: 700;
-    color: #2563eb;
-    font-family: monospace;
-    font-size: 12px;
-  }
-#dswrap .esp-danger td{
-    color: #dc2626;
-    font-weight: 700;
-    background: #fef2f2;
-  }
-#dswrap .esp-danger .esp-gpio{
-    color: #dc2626;
-  }
-#dswrap .footer{
-    margin-top: 14px;
-    padding-top: 8px;
-    border-top: 1px solid #cbd5e1;
-    font-size: 10.5px;
-    color: #475569;
-    text-align: center;
-  }
-#dswrap .legend-dot{
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 2px;
-    vertical-align: middle;
-    margin-right: 4px;
-  }
 
-/* Ряд из 4 фото-карточек одного размера: EZ31865 DIP / EZ31865 чип / MCP23017 / Переходник */
-#dswrap .grid.grid4{
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-    align-items: stretch;
-  }
-#dswrap .grid4 > .card{ padding: 10px 12px; display: flex; flex-direction: column; }
-#dswrap .grid4 .card-title{ font-size: 12.5px; line-height: 1.3; margin-bottom: 5px; min-height: 33px; }
-#dswrap .grid4 img.photo-img{
-    display: block; width: 100%; height: 226px; object-fit: contain;
-    background: #fff; border-radius: 8px; border: 1px solid #e2e8f0;
-  }
-@media(max-width: 980px){
-    #dswrap .grid.grid4{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #dswrap .grid4 .card-title{ min-height: 0; }
-  }
-@media(max-width: 600px){
-    #dswrap .grid.grid4{ grid-template-columns: minmax(0, 1fr); }
-  }
-@media print{
-    #dswrap .grid.grid4{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #dswrap .grid4 img.photo-img{ height: 180px; }
-  }
-@media print{#dswrap body{ background: #ffffff; padding: 0; }
-#dswrap .page-container{ box-shadow: none; border: none; max-width: 100%; }}</style>
-<div id="dswrap">
-<div class="grid">
-    <div class="card">
-      <div class="card-title">Модуль-адаптер DS18B20 — распиновка (поз. 19)</div>
-      <div class="card-desc">Клеммник — для датчиков; 3-пин гребёнка — к ESP32. <b>Резистор 4,7 кОм распаян на плате</b> между DAT и VCC — отдельная подтяжка не нужна.</div>
-      <div class="pcb-wrap">
-        <div class="pcb-board">
-          <div class="pcb-label">Модуль-адаптер DS18B20 (клеммник + гребёнка)</div>
-          <table class="pin-table">
-            <tr><td class="pin-cell pin-used"><span class="pin-name">DAT</span><span class="pin-sub">жёлтый провод</span></td>
-                <td class="pin-cell pin-used"><span class="pin-name">VCC</span><span class="pin-sub">красный провод</span></td>
-                <td class="pin-cell pin-used"><span class="pin-name">GND</span><span class="pin-sub">чёрный провод</span></td></tr>
-          </table>
-          <div class="pin-caption">↑ винтовой клеммник для датчиков (4 шт. параллельно)</div>
-          <table class="pin-table" style="margin-top:8px;">
-            <tr><td class="pin-cell pin-used"><span class="pin-name">DAT</span><span class="pin-sub">4,7 кОм → VCC</span></td>
-                <td class="pin-cell pin-used"><span class="pin-name">VCC</span><span class="pin-sub">3,3 В (не 5 В)</span></td>
-                <td class="pin-cell pin-used"><span class="pin-name">GND</span><span class="pin-sub">общий</span></td></tr>
-          </table>
-          <div class="pin-caption">↓ гребёнка 3 пина — к ESP32-S3</div>
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-title">Модуль-адаптер → ESP32-S3</div>
-      <div class="card-desc">Гребёнка адаптера подключается к плате напрямую (3 провода dupont «мама–мама»):</div>
-      <table class="esp-table">
-        <tr><td class="esp-sig">VCC</td><td class="esp-gpio">3V3</td><td>строго 3,3 В — резистор задаёт уровень на DATA</td></tr>
-        <tr><td class="esp-sig">GND</td><td class="esp-gpio">GND</td><td>общий провод</td></tr>
-        <tr><td class="esp-sig">DAT</td><td class="esp-gpio">GPIO4</td><td>шина 1-Wire (4 датчика параллельно)</td></tr>
-        <tr class="esp-danger"><td class="esp-sig">VCC</td><td class="esp-gpio">5V</td><td>НЕ подключать к 5V!</td></tr>
-      </table>
-    </div>
-    <div class="card">
-      <div class="card-title">4 датчика DS18B20 на одной шине</div>
-      <div class="card-desc">Все 4 герметичных датчика — параллельно на один клеммник: <b>красный → VCC, чёрный → GND, жёлтый → DAT</b>. У каждого свой 64-битный адрес, поэтому один адаптер обслуживает всю шину. Порядок индексов в прошивке: 0 — ТСА, 1 — куб, 2 — вода вых.1, 3 — вода вых.2.</div>
-      <div class="wiring-grid">
-        <div class="sensor-box"><b>DS18B20 ×4</b><small style="color:#64748b;">герметичные,<br>на кабеле</small></div>
-        <div class="pair-box">
-          <div class="pair-title">Провода датчика</div>
-          <div class="wire-row"><span>красный</span><span class="wire-badge">VCC</span></div>
-          <div class="wire-row"><span>чёрный</span><span class="wire-badge">GND</span></div>
-          <div class="wire-row"><span>жёлтый</span><span class="wire-badge">DAT</span></div>
-        </div>
-        <div class="pair-box">
-          <div class="pair-title">Адаптер → ESP32</div>
-          <div class="wire-row"><span>VCC</span><span class="wire-badge">3V3</span></div>
-          <div class="wire-row"><span>GND</span><span class="wire-badge">GND</span></div>
-          <div class="wire-row"><span>DAT</span><span class="wire-badge">GPIO4</span></div>
-        </div>
-      </div>
-    </div>
-</div>
-<div class="footer">Источник: официальный гайд по модулю-адаптеру DS18B20 (nznelectronics.co.nz) — схема подтверждена, Сессия 33</div>
-</div>
 
         </div>
 
@@ -2093,7 +1697,61 @@
     <h1>Датчики температуры: шина DS18B20 (4 шт.)</h1>
   </div>
 </div>
+
+<div class="grid">
+    <div class="card">
+      <div class="card-title">Модуль-адаптер DS18B20 — распиновка (поз. 19)</div>
+      <div class="card-desc">Клеммник — для датчиков; 3-пин гребёнка — к ESP32. <b>Резистор 4,7 кОм распаян на плате</b> между DAT и VCC — отдельная подтяжка не нужна.</div>
+      <div class="pcb-wrap">
+        <div class="pcb-board">
+          <div class="pcb-label">Модуль-адаптер DS18B20 (клеммник + гребёнка)</div>
+          <table class="pin-table">
+            <tr><td class="pin-cell pin-used"><span class="pin-name">DAT</span><span class="pin-sub">жёлтый провод</span></td>
+                <td class="pin-cell pin-used"><span class="pin-name">VCC</span><span class="pin-sub">красный провод</span></td>
+                <td class="pin-cell pin-used"><span class="pin-name">GND</span><span class="pin-sub">чёрный провод</span></td></tr>
+          </table>
+          <div class="pin-caption">↑ винтовой клеммник для датчиков (4 шт. параллельно)</div>
+          <table class="pin-table" style="margin-top:8px;">
+            <tr><td class="pin-cell pin-used"><span class="pin-name">DAT</span><span class="pin-sub">4,7 кОм → VCC</span></td>
+                <td class="pin-cell pin-used"><span class="pin-name">VCC</span><span class="pin-sub">3,3 В (не 5 В)</span></td>
+                <td class="pin-cell pin-used"><span class="pin-name">GND</span><span class="pin-sub">общий</span></td></tr>
+          </table>
+          <div class="pin-caption">↓ гребёнка 3 пина — к ESP32-S3</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Модуль-адаптер → ESP32-S3</div>
+      <div class="card-desc">Гребёнка адаптера подключается к плате напрямую (3 провода dupont «мама–мама»):</div>
+      <table class="esp-table">
+        <tr><td class="esp-sig">VCC</td><td class="esp-gpio">3V3</td><td>строго 3,3 В — резистор задаёт уровень на DATA</td></tr>
+        <tr><td class="esp-sig">GND</td><td class="esp-gpio">GND</td><td>общий провод</td></tr>
+        <tr><td class="esp-sig">DAT</td><td class="esp-gpio">GPIO4</td><td>шина 1-Wire (4 датчика параллельно)</td></tr>
+        <tr class="esp-danger"><td class="esp-sig">VCC</td><td class="esp-gpio">5V</td><td>НЕ подключать к 5V!</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">4 датчика DS18B20 на одной шине</div>
+      <div class="card-desc">Все 4 герметичных датчика — параллельно на один клеммник: <b>красный → VCC, чёрный → GND, жёлтый → DAT</b>. У каждого свой 64-битный адрес, поэтому один адаптер обслуживает всю шину. Порядок индексов в прошивке: 0 — ТСА, 1 — куб, 2 — вода вых.1, 3 — вода вых.2.</div>
+      <div class="wiring-grid">
+        <div class="sensor-box"><b>DS18B20 ×4</b><small style="color:#64748b;">герметичные,<br>на кабеле</small></div>
+        <div class="pair-box">
+          <div class="pair-title">Провода датчика</div>
+          <div class="wire-row"><span>красный</span><span class="wire-badge">VCC</span></div>
+          <div class="wire-row"><span>чёрный</span><span class="wire-badge">GND</span></div>
+          <div class="wire-row"><span>жёлтый</span><span class="wire-badge">DAT</span></div>
+        </div>
+        <div class="pair-box">
+          <div class="pair-title">Адаптер → ESP32</div>
+          <div class="wire-row"><span>VCC</span><span class="wire-badge">3V3</span></div>
+          <div class="wire-row"><span>GND</span><span class="wire-badge">GND</span></div>
+          <div class="wire-row"><span>DAT</span><span class="wire-badge">GPIO4</span></div>
+        </div>
+      </div>
+    </div>
 </div>
+<div class="footer">Источник: официальный гайд по модулю-адаптеру DS18B20 (nznelectronics.co.nz) — схема подтверждена, Сессия 33</div>
+            </div>
     </div>
     <div id="tab-7" class="tab-panel">
         <div class="empty-state">
