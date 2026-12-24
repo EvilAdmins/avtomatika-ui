@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Список оборудования — Автоматика ректификационной колонны</title>
+<style>
+:root {
+  --bg-page: #f8fafc; --sheet: #ffffff; --text-main: #0f172a;
+  --text-secondary: #475569; --border: #94a3b8; --border-soft: #e2e8f0;
+  --bg-head: #f1f5f9; --accent-blue: #2563eb;
+  --est-bg: #dcfce7; --est-tx: #166534; --net-bg: #fee2e2; --net-tx: #991b1b;
+  --dev-tx: #854d0e; --dev-bg: #fefce8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Calibri, "Segoe UI", -apple-system, Roboto, Arial, sans-serif;
+  background: var(--bg-page); color: var(--text-main);
+  font-size: 15px; line-height: 1.45;
+}
+nav {
+  max-width: 940px; margin: 14px auto 0; padding: 0 16px;
+  display: flex; gap: 14px; font-size: 13.5px;
+}
+nav a { color: var(--accent-blue); text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+nav .here { color: var(--text-secondary); font-weight: 600; }
+.sheet {
+  max-width: 940px; margin: 12px auto 28px; background: var(--sheet);
+  border: 1px solid var(--border-soft); box-shadow: 0 2px 14px rgba(15, 23, 42, .08);
+  padding: 44px 52px 36px;
+}
+h1 {
+  text-align: center; font-size: 25px; letter-spacing: 1px;
+  font-weight: 700; margin-bottom: 4px;
+}
+.sub { text-align: center; font-size: 15px; color: var(--text-secondary); margin-bottom: 10px; }
+.meta {
+  text-align: center; font-size: 13px; color: var(--text-secondary);
+  border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft);
+  padding: 7px 0; margin-bottom: 22px;
+}
+h2.grp { font-size: 16.5px; margin: 20px 0 8px; }
+table {
+  width: 100%; border-collapse: collapse; font-size: 14px;
+}
+th, td { border: 1px solid var(--border); padding: 6px 9px; vertical-align: top; text-align: left; }
+th { background: var(--bg-head); font-weight: 700; }
+td.num, th.num { width: 44px; text-align: center; color: var(--text-secondary); }
+td.st, th.st { width: 108px; text-align: center; white-space: nowrap; }
+td.cmt { color: var(--text-secondary); }
+tr.row-dev td { background: #fffbeb; }
+.badge {
+  display: inline-block; padding: 1px 11px; border-radius: 999px;
+  font-weight: 700; font-size: 12.5px; letter-spacing: .3px;
+}
+.b-est { background: var(--est-bg); color: var(--est-tx); }
+.b-net { background: var(--net-bg); color: var(--net-tx); }
+.b-other { background: var(--dev-bg); color: var(--dev-tx); }
+.foot {
+  margin-top: 26px; font-size: 12px; color: var(--text-secondary);
+  border-top: 1px solid var(--border-soft); padding-top: 10px;
+}
+@media print {
+  body { background: #fff; }
+  nav, .foot { display: none; }
+  .sheet { border: none; box-shadow: none; margin: 0; max-width: none; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">Главная</a>
+  <a href="pinout.html">Распиновка</a>
+  <span class="here">Список оборудования</span>
+</nav>
+<div class="sheet">
+  <h1>СПИСОК ОБОРУДОВАНИЯ</h1>
+  <div class="sub">проект «Автоматика ректификационной колонны»</div>
+  <div class="meta">Обновлено: 2026-12-24 · нумерация позиций сквозная (1–35) ·
+  статусы и комментарии — из заполненного документа заказчика · изменения файла «список-оборудования.md» дублируются на эту страницу (п. 7 правил)</div>
+
+    <h2 class="grp">Гр. 1. База</h2>
+    <table>
+      <thead><tr><th class="num">Поз.</th><th>Позиция</th><th class="st">Есть / НЕТ</th><th class="cmt">Комментарий</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td>Корпус для монтажа автоматики</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">2</td><td>ESP32-S3-DevKitC-1 N16R8, 44-pin</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">3</td><td>Плата расширения GPIO (клеммники)</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">4</td><td>Модуль гальванической развязки на оптопарах PC817, 8-канальный</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt">Необходимо закупить. Ответ: через оптопары подключаются РМ2м «Разгон»/«Пауза» (GPIO1/2, сухой контакт) и кнопка «Старт/Стоп» (GPIO15)</td></tr>
+<tr><td class="num">5</td><td>Модуль реле Ардуино, 8 каналов, 220В 10А (высокий/низкий логический уровень)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt">Лежит в корзине на озоне</td></tr>
+<tr><td class="num">6</td><td>DS3231 RTC (ZS-042)</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">7</td><td>MicroSD-модуль (SPI) + MicroSD-карта</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr></tbody>
+    </table>
+    <h2 class="grp">Гр. 2. Питание</h2>
+    <table>
+      <thead><tr><th class="num">Поз.</th><th>Позиция</th><th class="st">Есть / НЕТ</th><th class="cmt">Комментарий</th></tr></thead>
+      <tbody><tr><td class="num">8</td><td>БП 5 В / 2 А</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"><b>Ответ на вопрос «Зачем? Что будем подключать?»:</b> питание всей электроники — ESP32-S3, DS18B20 ×4, YF-S201, EZ31865 ×2, HD-38, OLED, DS3231, MicroSD (распиновка, раздел «Питание»); силовая часть — от 220 В</td></tr>
+<tr><td class="num">9</td><td>БП 24/12 В отдельный</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt">Закупка НЕ требуется — исключён решением заказчика 2026-12-24: клапаны и РМ2м питаются от 220 В</td></tr>
+<tr><td class="num">10</td><td>Автоматический выключатель + УЗО</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">11</td><td>РМ2м (регулятор мощности, ТЭН до ~3 кВт)</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr></tbody>
+    </table>
+    <h2 class="grp">Гр. 3. Клапаны</h2>
+    <table>
+      <thead><tr><th class="num">Поз.</th><th>Позиция</th><th class="st">Есть / НЕТ</th><th class="cmt">Комментарий</th></tr></thead>
+      <tbody><tr><td class="num">12</td><td>Клапан отбора НЗ, узел №1 — головы (GPIO10)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">13</td><td>Клапан отбора НЗ, узел №2 — тело (GPIO11)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">14</td><td>Клапан воды НО + реле (GPIO16)</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
+<tr class="row-dev"><td class="num">15</td><td>Клапан воды НО + реле (GPIO47)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt">В разработке — второй клапан воды, канал 4 модуля реле, пин зарезервирован</td></tr>
+<tr><td class="num">16</td><td>RC-снабберы или варисторы на каждый клапан</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt">Купить 2 шт</td></tr></tbody>
+    </table>
+    <h2 class="grp">Гр. 4. Датчики температуры</h2>
+    <table>
+      <thead><tr><th class="num">Поз.</th><th>Позиция</th><th class="st">Есть / НЕТ</th><th class="cmt">Комментарий</th></tr></thead>
+      <tbody><tr><td class="num">17</td><td>DS18B20 герметичный, на кабеле — 4 шт.</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">18</td><td>PT1000 6×50 мм в гильзе, 4-жильный кабель — 2 шт.</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">19</td><td>BigTreeTech EZ31865 (модуль PT1000) — 2 шт.</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">20</td><td>EZDriver Connector (переходник EZ → StepStick)</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">21</td><td>Модуль адаптер для датчика DS18B20 с клеммной колодкой для Arduino</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt">Вместо подтягивающего резистора 4,7 кОм</td></tr></tbody>
+    </table>
+    <h2 class="grp">Гр. 5. Остальные датчики</h2>
+    <table>
+      <thead><tr><th class="num">Поз.</th><th>Позиция</th><th class="st">Есть / НЕТ</th><th class="cmt">Комментарий</th></tr></thead>
+      <tbody><tr><td class="num">22</td><td>Датчик давления 0–3,3 В (куб)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
+<tr class="row-dev"><td class="num">23</td><td>Нюхач — датчик обнаружения спиртовых паров</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt">в разработке (в распиновке и config.h отсутствует, пины не выделены) (ТСА)</td></tr></tbody>
+    </table>
+    <h2 class="grp">Гр. 6. Счётчики</h2>
+    <table>
+      <thead><tr><th class="num">Поз.</th><th>Позиция</th><th class="st">Есть / НЕТ</th><th class="cmt">Комментарий</th></tr></thead>
+      <tbody><tr><td class="num">24</td><td>PZEM-004T v3, версия с UART (учёт электроэнергии ТЭНа)</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">25</td><td>Датчик потока YF-S201 (учёт воды охлаждения)</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr></tbody>
+    </table>
+    <h2 class="grp">Гр. 7. Пролив - Зона утечки</h2>
+    <table>
+      <thead><tr><th class="num">Поз.</th><th>Позиция</th><th class="st">Есть / НЕТ</th><th class="cmt">Комментарий</th></tr></thead>
+      <tbody><tr><td class="num">26</td><td>Лента KonNaD 3 м + клеевые клипсы</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">27</td><td>Модуль HD-38</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr></tbody>
+    </table>
+    <h2 class="grp">Гр. 8. Дисплей</h2>
+    <table>
+      <thead><tr><th class="num">Поз.</th><th>Позиция</th><th class="st">Есть / НЕТ</th><th class="cmt">Комментарий</th></tr></thead>
+      <tbody><tr class="row-dev"><td class="num">28</td><td>OLED SSD1306 128×64 I2C</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt">В разработке</td></tr></tbody>
+    </table>
+    <h2 class="grp">Гр. 9. Сигнализация и управление</h2>
+    <table>
+      <thead><tr><th class="num">Поз.</th><th>Позиция</th><th class="st">Есть / НЕТ</th><th class="cmt">Комментарий</th></tr></thead>
+      <tbody><tr><td class="num">29</td><td>Зуммер 220 В</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt">На 220. Коммутация — через модуль реле (канал 5, GPIO7); транзисторный ключ не требуется по новой распиновке</td></tr></tbody>
+    </table>
+    <h2 class="grp">Гр. 10. Мелочи и провода</h2>
+    <table>
+      <thead><tr><th class="num">Поз.</th><th>Позиция</th><th class="st">Есть / НЕТ</th><th class="cmt">Комментарий</th></tr></thead>
+      <tbody><tr><td class="num">30</td><td>Провода dupont «мама–мама» — 4 шт.</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">31</td><td>Клеммы WAGO 221 — 2–3 шт.</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">32</td><td>Пигтейл XH2.54-2P</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">33</td><td>Резистор 100 кОм (подтяжка GPIO14 — проливка)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">34</td><td>Резистор 4,7 кОм (подтяжка 1-Wire)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">35</td><td>Кнопка Старт/Стоп (GPIO15)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr></tbody>
+    </table>
+  <div class="foot">Страница синхронизирована с файлом <b>docs/список-оборудования.md</b>
+  (репозиторий EvilAdmins/test, ветка main). Источник истины — файл в репозитории.
+  ЕСТЬ — в наличии, НЕТ — нет в наличии (что сделать — в комментарии), «в разработке» — позиции, которых ещё нет в проекте.</div>
+</div>
+</body>
+</html>
