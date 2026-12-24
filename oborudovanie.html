@@ -77,7 +77,7 @@ tr.row-dev td { background: #fffbeb; }
 <div class="sheet">
   <h1>СПИСОК ОБОРУДОВАНИЯ</h1>
   <div class="sub">проект «Автоматика ректификационной колонны»</div>
-  <div class="meta">Обновлено: 2026-12-24 · нумерация позиций сквозная (1–33) ·
+  <div class="meta">Обновлено: 2026-12-24 · нумерация позиций сквозная (1–32) ·
   статусы и комментарии — из заполненного документа заказчика · изменения файла «список-оборудования.md» дублируются на эту страницу (п. 7 правил)</div>
 
     <h2 class="grp">Гр. 1. База</h2>
@@ -94,64 +94,63 @@ tr.row-dev td { background: #fffbeb; }
     <table>
       <thead><tr><th class="num">Поз.</th><th>Позиция</th><th class="st">Есть / НЕТ</th><th class="cmt">Комментарий</th></tr></thead>
       <tbody><tr><td class="num">7</td><td>БП 5 В / 2 А</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"><b>Ответ на вопрос «Зачем? Что будем подключать?»:</b> питание всей электроники — ESP32-S3, DS18B20 ×4, YF-S201, EZ31865 ×2, HD-38, OLED, DS3231, MicroSD (распиновка, раздел «Питание»); силовая часть — от 220 В</td></tr>
-<tr><td class="num">8</td><td>БП 24/12 В отдельный</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt">Закупка НЕ требуется — исключён решением заказчика 2026-12-24: клапаны и РМ2м питаются от 220 В</td></tr>
-<tr><td class="num">9</td><td>Автоматический выключатель + УЗО</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
-<tr><td class="num">10</td><td>РМ2м (регулятор мощности, ТЭН до ~3 кВт)</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr></tbody>
+<tr><td class="num">8</td><td>Автоматический выключатель + УЗО</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">9</td><td>РМ2м (регулятор мощности, ТЭН до ~3 кВт)</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr></tbody>
     </table>
     <h2 class="grp">Гр. 3. Клапаны</h2>
     <table>
       <thead><tr><th class="num">Поз.</th><th>Позиция</th><th class="st">Есть / НЕТ</th><th class="cmt">Комментарий</th></tr></thead>
-      <tbody><tr><td class="num">11</td><td>Клапан отбора НЗ, узел №1 — головы (GPIO10)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
-<tr><td class="num">12</td><td>Клапан отбора НЗ, узел №2 — тело (GPIO11)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
-<tr><td class="num">13</td><td>Клапан воды НО + реле (GPIO16)</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
-<tr class="row-dev"><td class="num">14</td><td>Клапан воды НО + реле (GPIO47)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt">В разработке — второй клапан воды, канал 4 модуля реле, пин зарезервирован</td></tr>
-<tr><td class="num">15</td><td>RC-снабберы или варисторы на каждый клапан</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt">Купить 2 шт</td></tr></tbody>
+      <tbody><tr><td class="num">10</td><td>Клапан отбора НЗ, узел №1 — головы (GPIO10)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">11</td><td>Клапан отбора НЗ, узел №2 — тело (GPIO11)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">12</td><td>Клапан воды НО + реле (GPIO16)</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
+<tr class="row-dev"><td class="num">13</td><td>Клапан воды НО + реле (GPIO47)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt">В разработке — второй клапан воды, канал 4 модуля реле, пин зарезервирован</td></tr>
+<tr><td class="num">14</td><td>RC-снабберы или варисторы на каждый клапан</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt">Купить 2 шт</td></tr></tbody>
     </table>
     <h2 class="grp">Гр. 4. Датчики температуры</h2>
     <table>
       <thead><tr><th class="num">Поз.</th><th>Позиция</th><th class="st">Есть / НЕТ</th><th class="cmt">Комментарий</th></tr></thead>
-      <tbody><tr><td class="num">16</td><td>DS18B20 герметичный, на кабеле — 4 шт.</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
-<tr><td class="num">17</td><td>PT1000 6×50 мм в гильзе, 4-жильный кабель — 2 шт.</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
-<tr><td class="num">18</td><td>BigTreeTech EZ31865 (модуль PT1000) — 2 шт.</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
-<tr><td class="num">19</td><td>EZDriver Connector (переходник EZ → StepStick)</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
-<tr><td class="num">20</td><td>Модуль адаптер для датчика DS18B20 с клеммной колодкой для Arduino</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt">Вместо подтягивающего резистора 4,7 кОм</td></tr></tbody>
+      <tbody><tr><td class="num">15</td><td>DS18B20 герметичный, на кабеле — 4 шт.</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">16</td><td>PT1000 6×50 мм в гильзе, 4-жильный кабель — 2 шт.</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">17</td><td>BigTreeTech EZ31865 (модуль PT1000) — 2 шт.</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">18</td><td>EZDriver Connector (переходник EZ → StepStick)</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">19</td><td>Модуль адаптер для датчика DS18B20 с клеммной колодкой для Arduino</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt">Вместо подтягивающего резистора 4,7 кОм</td></tr></tbody>
     </table>
     <h2 class="grp">Гр. 5. Остальные датчики</h2>
     <table>
       <thead><tr><th class="num">Поз.</th><th>Позиция</th><th class="st">Есть / НЕТ</th><th class="cmt">Комментарий</th></tr></thead>
-      <tbody><tr><td class="num">21</td><td>Датчик давления 0–3,3 В (куб)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
-<tr class="row-dev"><td class="num">22</td><td>Нюхач — датчик обнаружения спиртовых паров</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt">в разработке (в распиновке и config.h отсутствует, пины не выделены) (ТСА)</td></tr></tbody>
+      <tbody><tr><td class="num">20</td><td>Датчик давления 0–3,3 В (куб)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
+<tr class="row-dev"><td class="num">21</td><td>Нюхач — датчик обнаружения спиртовых паров</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt">в разработке (в распиновке и config.h отсутствует, пины не выделены) (ТСА)</td></tr></tbody>
     </table>
     <h2 class="grp">Гр. 6. Счётчики</h2>
     <table>
       <thead><tr><th class="num">Поз.</th><th>Позиция</th><th class="st">Есть / НЕТ</th><th class="cmt">Комментарий</th></tr></thead>
-      <tbody><tr><td class="num">23</td><td>PZEM-004T v3, версия с UART (учёт электроэнергии ТЭНа)</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
-<tr><td class="num">24</td><td>Датчик потока YF-S201 (учёт воды охлаждения)</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr></tbody>
+      <tbody><tr><td class="num">22</td><td>PZEM-004T v3, версия с UART (учёт электроэнергии ТЭНа)</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">23</td><td>Датчик потока YF-S201 (учёт воды охлаждения)</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr></tbody>
     </table>
     <h2 class="grp">Гр. 7. Пролив - Зона утечки</h2>
     <table>
       <thead><tr><th class="num">Поз.</th><th>Позиция</th><th class="st">Есть / НЕТ</th><th class="cmt">Комментарий</th></tr></thead>
-      <tbody><tr><td class="num">25</td><td>Лента KonNaD 3 м + клеевые клипсы</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
-<tr><td class="num">26</td><td>Модуль HD-38</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr></tbody>
+      <tbody><tr><td class="num">24</td><td>Лента KonNaD 3 м + клеевые клипсы</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">25</td><td>Модуль HD-38</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr></tbody>
     </table>
     <h2 class="grp">Гр. 8. Дисплей</h2>
     <table>
       <thead><tr><th class="num">Поз.</th><th>Позиция</th><th class="st">Есть / НЕТ</th><th class="cmt">Комментарий</th></tr></thead>
-      <tbody><tr class="row-dev"><td class="num">27</td><td>OLED SSD1306 128×64 I2C</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt">В разработке</td></tr></tbody>
+      <tbody><tr class="row-dev"><td class="num">26</td><td>OLED SSD1306 128×64 I2C</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt">В разработке</td></tr></tbody>
     </table>
     <h2 class="grp">Гр. 9. Сигнализация и управление</h2>
     <table>
       <thead><tr><th class="num">Поз.</th><th>Позиция</th><th class="st">Есть / НЕТ</th><th class="cmt">Комментарий</th></tr></thead>
-      <tbody><tr><td class="num">28</td><td>Зуммер 220 В</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt">На 220. Коммутация — через модуль реле (канал 5, GPIO7); транзисторный ключ не требуется по новой распиновке</td></tr></tbody>
+      <tbody><tr><td class="num">27</td><td>Зуммер 220 В</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt">На 220. Коммутация — через модуль реле (канал 5, GPIO7); транзисторный ключ не требуется по новой распиновке</td></tr></tbody>
     </table>
     <h2 class="grp">Гр. 10. Мелочи и провода</h2>
     <table>
       <thead><tr><th class="num">Поз.</th><th>Позиция</th><th class="st">Есть / НЕТ</th><th class="cmt">Комментарий</th></tr></thead>
-      <tbody><tr><td class="num">29</td><td>Провода dupont «мама–мама» — 4 шт.</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
-<tr><td class="num">30</td><td>Клеммы WAGO 221 — 2–3 шт.</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
-<tr><td class="num">31</td><td>Пигтейл XH2.54-2P</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
-<tr><td class="num">32</td><td>Резистор 100 кОм (подтяжка GPIO14 — проливка)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
-<tr><td class="num">33</td><td>Резистор 4,7 кОм (подтяжка 1-Wire)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
+      <tbody><tr><td class="num">28</td><td>Провода dupont «мама–мама» — 4 шт.</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">29</td><td>Клеммы WAGO 221 — 2–3 шт.</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">30</td><td>Пигтейл XH2.54-2P</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">31</td><td>Резистор 100 кОм (подтяжка GPIO14 — проливка)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
+<tr><td class="num">32</td><td>Резистор 4,7 кОм (подтяжка 1-Wire)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
 </tbody>
     </table>
   <div class="foot">Страница синхронизирована с файлом <b>docs/список-оборудования.md</b>
