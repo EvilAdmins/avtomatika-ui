@@ -395,6 +395,9 @@
                 font-size: 21px;
             }
         }
+        /* Вкладка «Общая схема» (Сессия 39) */
+        .sch-wrap { overflow-x: auto; background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px; }
+        .sch-wrap svg { min-width: 1240px; width: 100%; height: auto; display: block; }
     </style>
 </head>
 <body>
@@ -413,6 +416,7 @@
     <!-- Navigation Tabs -->
     <div class="tabs-bar" role="tablist">
         <button class="tab-btn active" onclick="openTab(event, 'tab-all')">Общая распиновка</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab-scheme')">Общая схема</button>
         <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-1')">1. База</button>
         <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-2')">2. Питание</button>
         <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-3')">3. Клапаны и управление</button>
@@ -1159,6 +1163,185 @@
                         </tr>
                     </tbody>
                 </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB SCHEME: ОБЩАЯ СХЕМА ПОДКЛЮЧЕНИЙ (Сессия 39) -->
+    <div id="tab-scheme" class="tab-panel">
+        <div class="section-block">
+            <h2>Общая схема подключений: плата расширения → модули → датчики и нагрузки</h2>
+            <p class="section-desc">Блок-схема (Сессия 39, 2026-12-25): цепочка <strong>ESP32-S3-DevKitC-1 → плата расширения GPIO → модули → датчики и нагрузки</strong>. Линии условные (не монтажная схема); точные клеммы, подтяжки и меры безопасности — во вкладке «Общая распиновка» и в <a href="https://github.com/EvilAdmins/test/blob/main/docs/распиновка.md" style="color:var(--accent-blue);">распиновка.md</a>.</p>
+            <div class="sch-wrap">
+<svg viewBox="0 0 1660 1255" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Общая схема подключений: плата расширения — модули — датчики">
+<title>Общая схема подключений: от платы расширения к модулям и датчикам</title>
+<defs>
+<marker id="arrB" markerWidth="10" markerHeight="10" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2563eb"/></marker>
+<marker id="arrG" markerWidth="10" markerHeight="10" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#16a34a"/></marker>
+<marker id="arrR" markerWidth="10" markerHeight="10" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#dc2626"/></marker>
+<marker id="arrO" markerWidth="10" markerHeight="10" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#ea580c"/></marker>
+</defs>
+<rect x="40" y="24" width="280" height="110" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<text x="54" y="50" font-size="15" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">Сеть 220 В</text>
+<text x="54" y="74" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">автоматический выключатель + УЗО</text>
+<text x="54" y="96" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">нагрузки: клапаны, зуммер,</text>
+<text x="54" y="114" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">РМ2м (ТЭН), силовая часть PZEM</text>
+<rect x="360" y="24" width="200" height="110" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
+<text x="374" y="50" font-size="15" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">БП 5 В / 2 А</text>
+<text x="374" y="74" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">(или USB)</text>
+<text x="374" y="96" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">→ ESP32 (пин 5V)</text>
+<text x="374" y="114" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">→ катушки модуля реле</text>
+<text x="374" y="132" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">→ PZEM-004T (5 В)</text>
+<rect x="620" y="24" width="560" height="110" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="634" y="50" font-size="15" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">ESP32-S3-DevKitC-1 N16R8 (плата контроллера)</text>
+<text x="634" y="74" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">3V3 → шина 3,3 В модулей и датчиков</text>
+<text x="634" y="96" font-size="11.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">GPIO35–37 — недоступны (octal PSRAM)</text>
+<text x="634" y="114" font-size="11.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">GPIO19/20 — USB · GPIO43/44 — UART0 (лог)</text>
+<rect x="1220" y="24" width="400" height="150" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="1234" y="50" font-size="15" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">Легенда</text>
+<line x1="1234" y1="70" x2="1274" y2="70" stroke="#2563eb" stroke-width="2.4"/>
+<text x="1284" y="74" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">сигнальные и контактные линии</text>
+<line x1="1234" y1="90" x2="1274" y2="90" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="6 4"/>
+<text x="1284" y="94" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">3,3 В — питание модулей и датчиков</text>
+<line x1="1234" y1="110" x2="1274" y2="110" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="6 4"/>
+<text x="1284" y="114" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">5 В — ESP32, катушки реле, PZEM</text>
+<line x1="1234" y1="130" x2="1274" y2="130" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6 4"/>
+<text x="1284" y="134" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">220 В — силовая часть (автомат + УЗО)</text>
+<text x="1234" y="152" font-size="10.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">* — резерв, датчик/нагрузка не приобретены</text>
+<text x="1234" y="167" font-size="10.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">(в разработке, дорого): GPIO47 · GPIO48 · GPIO6</text>
+<line x1="560" y1="79" x2="614" y2="79" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrO)"/>
+<text x="587" y="68" font-size="11.5" fill="#ea580c" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">5 В</text>
+<line x1="660" y1="134" x2="660" y2="164" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrG)"/>
+<text x="650" y="154" font-size="11.5" fill="#16a34a" text-anchor="end" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">3,3 В</text>
+<line x1="760" y1="134" x2="760" y2="164" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrB)"/>
+<text x="770" y="154" font-size="11.5" fill="#1d4ed8" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">все GPIO</text>
+<rect x="560" y="170" width="620" height="64" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="574" y="196" font-size="14.5" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">Плата расширения GPIO — все пины ESP32 выведены на клеммы</text>
+<text x="574" y="222" font-size="11.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">оптореле НЕТ — вся коммутация 220 В выполняется внешним модулем реле</text>
+<polyline points="580,234 580,265 260,265 260,296" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrB)"/>
+<text x="270" y="257" font-size="12" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" text-anchor="start"><tspan fill="#1d4ed8">GPIO1 · 2 · 7 · 10 · 11 · 16 · 47*</tspan><tspan fill="#ea580c">   +   5 В (катушки)  +  GND</tspan></text>
+<polyline points="870,234 870,296" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrB)"/>
+<text x="858" y="272" font-size="12" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" text-anchor="end"><tspan fill="#1d4ed8">GPIO4 · 5 · 14 · 6* · 48*</tspan><tspan fill="#16a34a">   +   3,3 В  +  GND</tspan></text>
+<polyline points="1160,234 1160,265 1340,265 1340,296" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrB)"/>
+<text x="1168" y="257" font-size="12" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" text-anchor="start"><tspan fill="#1d4ed8">SPI 38/39/40 · CS 12/13/41 · I2C 8/9 · TFT 15/21/42</tspan></text>
+<rect x="40" y="300" width="440" height="510" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="54" y="326" font-size="15" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">Модуль реле 8 каналов — триггер «низкий уровень»</text>
+<text x="54" y="354" font-size="12.5" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">Входы (IN, активный LOW)</text>
+<text x="254" y="354" font-size="12.5" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">Контакты (COM/NO)</text>
+<line x1="244" y1="344" x2="244" y2="540" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="54" y="378" font-size="12" fill="#1d4ed8" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace">IN1 ← GPIO10</text>
+<text x="254" y="378" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">К1 → Клапан НЗ №1</text>
+<text x="54" y="397" font-size="12" fill="#1d4ed8" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace">IN2 ← GPIO11</text>
+<text x="254" y="397" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">К2 → Клапан НЗ №2</text>
+<text x="54" y="416" font-size="12" fill="#1d4ed8" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace">IN3 ← GPIO16</text>
+<text x="254" y="416" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">К3 → Клапан воды НО</text>
+<text x="54" y="435" font-size="12" fill="#1d4ed8" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace">IN4 ← GPIO47*</text>
+<text x="254" y="435" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">К4 → резерв (клапан №2)*</text>
+<text x="54" y="454" font-size="12" fill="#1d4ed8" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace">IN5 ← GPIO7</text>
+<text x="254" y="454" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">К5 → Зуммер 220 В</text>
+<text x="54" y="473" font-size="12" fill="#1d4ed8" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace">IN6 ← GPIO1</text>
+<text x="254" y="473" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">К6 → РМ2м «Разгон»</text>
+<text x="54" y="492" font-size="12" fill="#1d4ed8" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace">IN7 ← GPIO2</text>
+<text x="254" y="492" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">К7 → РМ2м «Пауза»</text>
+<text x="54" y="511" font-size="12" fill="#1d4ed8" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace">IN8 — резерв</text>
+<text x="254" y="511" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">К8 — резерв</text>
+<text x="54" y="590" font-size="11.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">катушки реле: 5 В (~70 мА на канал; все 7 — ~0,5 А)</text>
+<text x="54" y="608" font-size="11.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">НЗ-логика клапанов: обесточено = закрыто (безопасно)</text>
+<text x="54" y="626" font-size="11.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">К6/К7 — сухой контакт: напряжение от ESP32</text>
+<text x="54" y="644" font-size="11.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">на клеммы РМ2м не подаётся</text>
+<text x="54" y="662" font-size="11.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">Канал 4 (GPIO47*) — резерв: второй клапан воды НО</text>
+<rect x="530" y="300" width="540" height="510" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="544" y="326" font-size="15" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">Датчики — напрямую, без модулей коммутации</text>
+<text x="544" y="352" font-size="12.5" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">DS18B20 ×4 — 1-Wire, параллельно</text>
+<text x="544" y="370" font-size="12" fill="#1d4ed8" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace">DATA (жёлтый) → GPIO4 · подтяжка 4,7 кОм на модуле-адаптере</text>
+<text x="544" y="388" font-size="11.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">№0 ТСА · №1 куб · №2 вода вых. №1 · №3 вода вых. №2</text>
+<text x="544" y="416" font-size="12.5" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">YF-S201 — датчик потока воды охлаждения</text>
+<text x="544" y="434" font-size="12" fill="#1d4ed8" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace">сигнал → GPIO5 · ~7,5 имп/с на 1 л/мин</text>
+<text x="544" y="462" font-size="12.5" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">HD-38 + лента KonNaD — протечка, зона 1</text>
+<text x="544" y="480" font-size="12" fill="#1d4ed8" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace">DO → GPIO14 · подтяжка 100 кОм к 3,3 В</text>
+<text x="544" y="498" font-size="11.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">AO не подключать · лента через WAGO 221 + пигтейл XH2.54</text>
+<text x="544" y="526" font-size="12.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700" font-style="italic">Датчик давления 0–3,3 В (куб) — в разработке *</text>
+<text x="544" y="544" font-size="12" fill="#1d4ed8" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace">OUT → GPIO6 (ADC1_CH5) — резерв</text>
+<text x="544" y="572" font-size="12.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700" font-style="italic">Нюхач — датчик спиртовых паров (ТСА) — в разработке *</text>
+<text x="544" y="590" font-size="12" fill="#1d4ed8" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace">DO → GPIO48 — резерв (последний свободный GPIO)</text>
+<text x="544" y="608" font-size="11.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">ADC свободных нет (ADC1/ADC2 заняты) — только DO</text>
+<text x="544" y="660" font-size="12" fill="#16a34a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">питание датчиков — 3,3 В с выхода 3V3 ESP32</text>
+<text x="544" y="680" font-size="11.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">GND — общий для всех модулей</text>
+<rect x="1140" y="300" width="440" height="510" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="1154" y="326" font-size="15" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">Шины SPI / I2C и дисплей</text>
+<text x="1154" y="352" font-size="12.5" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">TFT ST7789 2.0" 240×320 (SPI)</text>
+<text x="1154" y="370" font-size="12" fill="#1d4ed8" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace">SCL 38 · SDA 40 · CS 15 · DC 21 · RES 42</text>
+<text x="1154" y="388" font-size="11.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">BLK → 3,3 В (подсветка постоянно) · VCC 3,3 В</text>
+<text x="1154" y="416" font-size="12.5" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">EZ31865 №1 (MAX31865) — PT1000 «Царга 1 (верх)»</text>
+<text x="1154" y="434" font-size="12" fill="#1d4ed8" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace">CS GPIO12 · SCK 38 · SDI 40 · SDO 39</text>
+<text x="1154" y="452" font-size="11.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">DIP: 1-OFF 2-OFF 3-OFF 4-ON (PT1000, 4-wire)</text>
+<text x="1154" y="480" font-size="12.5" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">EZ31865 №2 (MAX31865) — PT1000 «Царга 2 (низ)»</text>
+<text x="1154" y="498" font-size="12" fill="#1d4ed8" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace">CS GPIO13 · SPI общая с SD-картой</text>
+<text x="1154" y="526" font-size="12.5" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">MicroSD-модуль (SPI)</text>
+<text x="1154" y="544" font-size="12" fill="#1d4ed8" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace">CS GPIO41 · /journal.csv, /settings.cfg, /www/</text>
+<text x="1154" y="572" font-size="12.5" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">DS3231 RTC + AT24C32 (I2C)</text>
+<text x="1154" y="590" font-size="12" fill="#1d4ed8" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace">SDA GPIO8 · SCL GPIO9 · 0x68 RTC, 0x50 EEPROM</text>
+<text x="1154" y="650" font-size="11.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">шина SPI общая: TFT + EZ31865 ×2 + MicroSD</text>
+<text x="1154" y="668" font-size="11.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">MISO дисплею не нужен · 32K/SQW RTC не подключать</text>
+<line x1="145" y1="810" x2="145" y2="946" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrB)"/>
+<text x="152" y="890" font-size="11" fill="#1d4ed8" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">К1</text>
+<line x1="375" y1="810" x2="375" y2="946" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrB)"/>
+<text x="382" y="890" font-size="11" fill="#1d4ed8" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">К2</text>
+<polyline points="455,810 455,930 1140,930" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<circle cx="455" cy="930" r="3.2" fill="#2563eb"/>
+<line x1="625" y1="930" x2="625" y2="946" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrB)"/>
+<circle cx="625" cy="930" r="3.2" fill="#2563eb"/>
+<text x="633" y="946" font-size="11" fill="#1d4ed8" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">К3</text>
+<line x1="865" y1="930" x2="865" y2="946" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrB)"/>
+<circle cx="865" cy="930" r="3.2" fill="#2563eb"/>
+<text x="873" y="946" font-size="11" fill="#1d4ed8" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">К5</text>
+<line x1="1140" y1="930" x2="1140" y2="946" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrB)"/>
+<circle cx="1140" cy="930" r="3.2" fill="#2563eb"/>
+<text x="1148" y="946" font-size="11" fill="#1d4ed8" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">К6 · К7</text>
+<rect x="40" y="950" width="210" height="150" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<text x="54" y="976" font-size="15" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">Клапан отбора НЗ №1</text>
+<text x="54" y="1008" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">узел №1 — «головы»</text>
+<text x="54" y="1028" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">катушка 220 В · автомат + УЗО</text>
+<text x="54" y="1048" font-size="11.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">RC-снаббер на контакте</text>
+<rect x="270" y="950" width="210" height="150" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<text x="284" y="976" font-size="15" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">Клапан отбора НЗ №2</text>
+<text x="284" y="1008" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">узел №2 — «тело»</text>
+<text x="284" y="1028" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">катушка 220 В · автомат + УЗО</text>
+<text x="284" y="1048" font-size="11.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">RC-снаббер на контакте</text>
+<rect x="500" y="950" width="250" height="150" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<text x="514" y="976" font-size="15" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">Клапан воды НО</text>
+<text x="514" y="1008" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">обесточен = открыт (охлаждение)</text>
+<text x="514" y="1028" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">катушка 220 В · автомат + УЗО</text>
+<text x="514" y="1048" font-size="12" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">К4 — резерв: клапан №2 (GPIO47) *</text>
+<rect x="770" y="950" width="190" height="150" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<text x="784" y="976" font-size="15" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">Зуммер 220 В</text>
+<text x="784" y="1008" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">К5 · тревоги и сигналы</text>
+<text x="784" y="1028" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">через автомат + УЗО</text>
+<rect x="980" y="950" width="320" height="150" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<text x="994" y="976" font-size="15" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">РМ2м (управление ТЭНом)</text>
+<text x="994" y="1008" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">К6 → клемма «Разгон» · К7 → «Пауза»</text>
+<text x="994" y="1028" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">сухой контакт COM/NO — напряжение</text>
+<text x="994" y="1048" font-size="11.5" fill="#64748b" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-style="italic">от ESP32 на клеммы не подаётся</text>
+<text x="994" y="1068" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">ТЭН до ~3 кВт · питание 220 В</text>
+<rect x="1320" y="950" width="260" height="150" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<text x="1334" y="976" font-size="15" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">PZEM-004T v3</text>
+<text x="1334" y="1008" font-size="12" fill="#1d4ed8" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace">UART1: RX GPIO17 · TX GPIO18</text>
+<text x="1334" y="1028" font-size="12" fill="#0f172a" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">силовой вход — в разрыве 220 В до ТЭНа</text>
+<text x="1334" y="1048" font-size="11.5" fill="#ea580c" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">питание логики — 5 В</text>
+<polyline points="180,134 180,160 20,160 20,1140 1560,1140" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7 5"/>
+<text x="800" y="1162" font-size="12" fill="#dc2626" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">220 В · автоматический выключатель + УЗО</text>
+<line x1="145" y1="1140" x2="145" y2="1106" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#arrR)"/>
+<line x1="375" y1="1140" x2="375" y2="1106" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#arrR)"/>
+<line x1="625" y1="1140" x2="625" y2="1106" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#arrR)"/>
+<line x1="865" y1="1140" x2="865" y2="1106" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#arrR)"/>
+<line x1="1140" y1="1140" x2="1140" y2="1106" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#arrR)"/>
+<line x1="1450" y1="1140" x2="1450" y2="1106" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#arrR)"/>
+<polyline points="1180,205 1640,205 1640,880 1456,880 1456,946" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrB)"/>
+<text x="1632" y="868" font-size="11.5" fill="#1d4ed8" text-anchor="end" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" font-weight="700">UART1: RX GPIO17 · TX GPIO18</text>
+</svg>
+            </div>
+            <div class="callout-note">
+                <strong>Резервы (в разработке, дорого):</strong> GPIO47 — второй клапан воды НО (канал 4 модуля реле, будущий проект), GPIO48 — «нюхач» (дискретный вход DO, точка ТСА), GPIO6 — датчик давления 0–3,3 В (куб). Пины закреплены за разработками и для другого оборудования не используются. Оптореле в плате расширения НЕТ — вся коммутация 220 В выполняется модулем реле 8 каналов (активный LOW).
             </div>
         </div>
     </div>
