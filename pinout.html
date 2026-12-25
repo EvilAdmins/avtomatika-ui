@@ -405,7 +405,7 @@
         <div class="warning-banner">
             <span class="warning-icon">⚠️</span>
             <div>
-                На <strong>N16R8 (octal PSRAM)</strong> <code>GPIO35–37</code> недоступны; <code>GPIO0 / 3 / 45 / 46</code> — strapping, не используем; <code>GPIO19 / 20</code> — USB; <code>GPIO43 / 44</code> — UART0 (лог). Все пины ниже выведены через плату расширения GPIO.
+                На <strong>N16R8 (octal PSRAM)</strong> <code>GPIO35–37</code> недоступны; <code>GPIO0 / 3 / 45 / 46</code> — strapping, не используем; <code>GPIO19 / 20</code> — USB; <code>GPIO43 / 44</code> — UART0 (лог). Все пины ниже выведены через плату расширения GPIO. <code>GPIO48</code> с Сессии 38 (2026-12-25) зарезервирован за «нюхачом» (датчик спиртовых паров, в разработке) — других свободных GPIO не осталось.
             </div>
         </div>
     </div>
@@ -417,7 +417,7 @@
         <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-2')">2. Питание</button>
         <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-3')">3. Клапаны и управление</button>
         <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-4')">4. Температура (DS18B20 + PT1000)</button>
-        <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-5')">5. Нюхач и Давление</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab-5')">5. Нюхач и Давление</button>
         <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-6')">6. Пролив (KonNaD + HD-38)</button>
         <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-7')">7. Дисплей TFT ST7789 и SPI/SD</button>
         <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-8')">8. Счетчики</button>
@@ -560,6 +560,12 @@
                             <td>Резерв: клапан воды НО (второй) — будущий проект, в разработке (через модуль реле, канал 4)</td>
                             <td>контакт зарезервирован за данной разработкой; прошивкой пока не используется</td>
                             <td><span class="node-tag">Клапаны/Упр. →</span></td>
+                        </tr>
+                        <tr>
+                            <td class="pin-cell">GPIO48</td>
+                            <td>Резерв: «нюхач» — датчик спиртовых паров, дискретный вход DO (в разработке, дорого)</td>
+                            <td>контакт зарезервирован за данной разработкой; прошивкой пока не используется</td>
+                            <td><span class="node-tag">Поток/Давление →</span></td>
                         </tr>
                     </tbody>
                 </table>
@@ -1937,9 +1943,32 @@
     </div>
 
 <div id="tab-5" class="tab-panel">
-        <div class="empty-state">
-            <h3>5. Нюхач и Давление</h3>
-            <p>Вся информация по датчикам потока и давления перенесена во вкладку <strong>«Общая распиновка»</strong>.</p>
+        <div class="section-block">
+            <h3>5. Нюхач и Давление — резерв пинов (Сессия 38)</h3>
+            <p>Оба датчика не приобретены — <strong>в разработке, дорого</strong>. За каждой разработкой закреплён свой пин; для другого оборудования пины не используются.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Датчик</th>
+                            <th>Пин ESP32-S3</th>
+                            <th>Подключение и примечания</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Давление в кубе (XGZP / MPX)</strong></td>
+                            <td class="pin-cell">GPIO6 (ADC1_CH5)</td>
+                            <td>Аналоговый выход OUT, строго 0–3,3 В; калибровка в <code>config.h</code> (<code>PRESSURE_ZERO</code>, <code>PRESSURE_KPA_PER_V</code>). Пин закреплён ранее, резерв сохраняется.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Нюхач — датчик спиртовых паров (ТСА)</strong></td>
+                            <td class="pin-cell">GPIO48</td>
+                            <td>Дискретный выход DO, порог — подстроечником модуля; AO не подключать: свободных ADC-пинов нет (ADC1 — GPIO1–10, ADC2 — GPIO11–20 заняты или исключены: GPIO0/3 — strapping, GPIO19/20 — USB). На плате v1.1 GPIO48 также ведён на бортовой WS2812-светодиод (DIN) — для входа DO не мешает.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 
