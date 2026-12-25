@@ -118,8 +118,8 @@ tr.row-dev td { background: #fffbeb; }
     <h2 class="grp">Гр. 5. Остальные датчики</h2>
     <table>
       <thead><tr><th class="num">Поз.</th><th>Позиция</th><th class="st">Есть / НЕТ</th><th class="cmt">Комментарий</th></tr></thead>
-      <tbody><tr><td class="num">20</td><td>Датчик давления 0–3,3 В (куб)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
-<tr class="row-dev"><td class="num">21</td><td>Нюхач — датчик обнаружения спиртовых паров</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt">в разработке (в распиновке и config.h отсутствует, пины не выделены) (ТСА)</td></tr></tbody>
+      <tbody><tr class="row-dev"><td class="num">20</td><td>Датчик давления 0–3,3 В (куб)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt">В разработке, дорого; пин GPIO6 (ADC1_CH5) закреплён за разработкой, для другого оборудования не используется</td></tr>
+<tr class="row-dev"><td class="num">21</td><td>Нюхач — датчик обнаружения спиртовых паров</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt">В разработке, дорого; пин GPIO48 закреплён за разработкой (дискретный вход DO — свободных ADC-пинов нет), точка установки — ТСА</td></tr></tbody>
     </table>
     <h2 class="grp">Гр. 6. Счётчики</h2>
     <table>
