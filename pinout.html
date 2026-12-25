@@ -413,13 +413,14 @@
     <!-- Navigation Tabs -->
     <div class="tabs-bar" role="tablist">
         <button class="tab-btn active" onclick="openTab(event, 'tab-all')">Общая распиновка</button>
-        <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-1')">1. Питание</button>
-        <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-2')">2. РМ2м и PZEM-004T</button>
+        <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-1')">1. База</button>
+        <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-2')">2. Питание</button>
         <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-3')">3. Клапаны и управление</button>
         <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-4')">4. Температура (DS18B20 + PT1000)</button>
-        <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-5')">5. Поток (YF-S201) и давление</button>
+        <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-5')">5. Нюхач и Давление</button>
         <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-6')">6. Пролив (KonNaD + HD-38)</button>
         <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-7')">7. Дисплей TFT ST7789 и SPI/SD</button>
+        <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-8')">8. Счетчики</button>
     </div>
 
     <!-- TAB 0: ОБЩАЯ РАСПИНОВКА (ALL DATA CONSOLIDATED HERE) -->
@@ -1159,14 +1160,14 @@
     <!-- EMPTY TABS (1-7 LEFT INTENTIONALLY EMPTY AS REQUESTED) -->
     <div id="tab-1" class="tab-panel">
         <div class="empty-state">
-            <h3>1. Питание</h3>
+            <h3>1. База</h3>
             <p>Вся информация по шинам питания перенесена во вкладку <strong>«Общая распиновка»</strong>.</p>
         </div>
     </div>
 
     <div id="tab-2" class="tab-panel">
         <div class="empty-state">
-            <h3>2. РМ2м и PZEM-004T</h3>
+            <h3>2. Питание</h3>
             <p>Вся информация по РМ2м и PZEM-004T перенесена во вкладку <strong>«Общая распиновка»</strong>.</p>
         </div>
     </div>
@@ -1856,9 +1857,82 @@
 </div>
     </div>
 
+<div id="tab-8" class="tab-panel">
+<style>#cntwrap{--bg:#f2f5f9;--card:#ffffff;--fg:#1e2a3a;--muted:#5b6b7d;--brd:#d7dfe8;--used:#2563eb;--gold:#d99a06;--panel:#1c2735}
+#cntwrap *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Segoe UI,Arial,sans-serif}
+#cntwrap{background:var(--bg);color:var(--fg);padding:24px;max-width:1150px;margin:0 auto;font-size:15px;line-height:1.45}
+#cntwrap h1{font-size:1.4rem}
+#cntwrap .sub{color:var(--muted);font-size:.85rem;margin:4px 0 18px}
+#cntwrap .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#cntwrap .card{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:16px;margin-bottom:16px}
+#cntwrap .card h2{font-size:1.02rem;margin-bottom:4px}
+#cntwrap .note{font-size:.8rem;color:var(--muted);margin-top:8px}
+#cntwrap .panel{background:var(--panel);border-radius:12px;padding:14px;color:#e8edf4}
+#cntwrap .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--brd);border-radius:10px;margin:6px 0;background:#fbfcfe}
+#cntwrap .row b{min-width:130px;display:inline-block}
+#cntwrap .row .gpio{color:var(--used);font-weight:700}
+#cntwrap .chip{display:inline-block;min-width:88px;padding:8px 10px;border-radius:8px;text-align:center;font-size:.82rem;font-weight:700;color:#fff;margin:2px}
+#cntwrap .chip small{display:block;font-weight:400;font-size:.68rem;opacity:.9}
+#cntwrap .used{background:var(--used)}
+#cntwrap .gold{background:var(--gold);color:#241a00}
+#cntwrap .footer{font-size:.78rem;color:var(--muted);margin-top:8px}
+#cntwrap code{background:#eef2f7;border-radius:4px;padding:1px 4px;font-size:.85em}
+@media(max-width:820px){#cntwrap .grid{grid-template-columns:1fr}}</style>
+<div id="cntwrap">
+<h1>Счетчики</h1>
+<div class="sub">PZEM-004T v3 — электроэнергия (UART1: GPIO17/18) · YF-S201 — вода (импульсы, GPIO5) · значения — на дисплее, в веб-интерфейсе и в журнале</div>
+
+<div class="grid">
+
+<div class="card"><h2>1. PZEM-004T v3 — счетчик электроэнергии</h2>
+<div class="note">Вход — сеть 220 В (L, N) до ТЭНа; через токовую катушку проходит весь ток ТЭНа. Общая земля 5 В с ESP32.</div>
+  <div class="row"><b>TX PZEM</b><span class="gpio">GPIO17</span><span>UART1: TX PZEM → ESP32</span></div>
+  <div class="row"><b>RX PZEM</b><span class="gpio">GPIO18</span><span>UART1: RX PZEM ← ESP32</span></div>
+  <div class="row"><b>Питание</b><span class="gpio">5 В</span><span>пин 5V модуля</span></div>
+<div class="panel" style="margin-top:10px">
+  <div style="text-align:center;font-size:.75rem;opacity:.8">считает и отдаёт:</div>
+  <div style="text-align:center;margin-top:6px">
+    <span class="chip used">Напряжение<small>В</small></span>
+    <span class="chip used">Ток<small>А</small></span>
+    <span class="chip used">Мощность<small>Вт</small></span>
+    <span class="chip gold">Энергия<small>кВт·ч</small></span>
+  </div>
+</div>
+</div>
+
+<div class="card"><h2>2. YF-S201 — счетчик воды</h2>
+<div class="note">Импульсный расходомер на входе воды. Расчёт в прошивке: частота импульсов → расход (л/мин), накопленный объём — литры.</div>
+  <div class="row"><b>Сигнал</b><span class="gpio">GPIO5</span><span>импульсы расхода</span></div>
+  <div class="row"><b>Питание</b><span class="gpio">3,3 В</span><span>красный провод; GND — чёрный</span></div>
+<div class="panel" style="margin-top:10px">
+  <div style="text-align:center;font-size:.75rem;opacity:.8">считает и отдаёт:</div>
+  <div style="text-align:center;margin-top:6px">
+    <span class="chip used">Расход<small>л/мин</small></span>
+    <span class="chip gold">Объём<small>литры</small></span>
+  </div>
+</div>
+</div>
+
+<div class="card"><h2>3. Где смотреть показания</h2>
+  <div class="row"><b>Дисплей ST7789</b><span class="gpio">строка 1</span><span>«RECT P=…W …kWh …l» — мощность, энергия, литры</span></div>
+  <div class="row"><b>Веб-интерфейс</b><span class="gpio">/</span><span>страница контроллера (файлы /www/ на SD)</span></div>
+  <div class="row"><b>Журнал</b><span class="gpio">/journal.csv</span><span>записи на SD-карте</span></div>
+</div>
+
+<div class="card"><h2>4. Зачем два счетчика</h2>
+<div class="note">Энергия (кВт·ч) — контроль и повторяемость режимов по затраченной мощности. Объём воды (л) — контроль охлаждения и расхода на колонну.</div>
+  <div class="row"><b>Электроэнергия</b><span><span class="gpio">PZEM-004T</span> — накопительно с начала сессии, кВт·ч</span></div>
+  <div class="row"><b>Вода</b><span><span class="gpio">YF-S201</span> — накопительно с начала сессии, литры</span></div>
+</div>
+
+</div>
+<div class="footer">Вкладка 8 — Сессия 35 правка 4 (2026-12-25): счетчики PZEM-004T и YF-S201; данные — прошивка и docs/распиновка.md</div>
+</div>
+    </div>
+
 <div id="tab-5" class="tab-panel">
         <div class="empty-state">
-            <h3>5. Поток (YF-S201) и давление</h3>
+            <h3>5. Нюхач и Давление</h3>
             <p>Вся информация по датчикам потока и давления перенесена во вкладку <strong>«Общая распиновка»</strong>.</p>
         </div>
     </div>
