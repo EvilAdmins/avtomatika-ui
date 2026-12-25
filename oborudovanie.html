@@ -77,7 +77,7 @@ tr.row-dev td { background: #fffbeb; }
 <div class="sheet">
   <h1>СПИСОК ОБОРУДОВАНИЯ</h1>
   <div class="sub">проект «Автоматика ректификационной колонны»</div>
-  <div class="meta">Обновлено: 2026-12-25 (Сессия 34: поз. 26 OLED → TFT-дисплей ST7789 SPI; добавлены корпус DIN-рейки и запчасти дисплея в Гр. 10 — ЕСТЬ) · нумерация позиций сквозная (1–34) ·
+  <div class="meta">Обновлено: 2026-12-24 · нумерация позиций сквозная (1–34) ·
   статусы и комментарии — из заполненного документа заказчика · изменения файла «список-оборудования.md» дублируются на эту страницу (п. 7 правил)</div>
 
     <h2 class="grp">Гр. 1. База</h2>
@@ -93,7 +93,7 @@ tr.row-dev td { background: #fffbeb; }
     <h2 class="grp">Гр. 2. Питание</h2>
     <table>
       <thead><tr><th class="num">Поз.</th><th>Позиция</th><th class="st">Есть / НЕТ</th><th class="cmt">Комментарий</th></tr></thead>
-      <tbody><tr><td class="num">7</td><td>БП 5 В / 2 А</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"><b>Ответ на вопрос «Зачем? Что будем подключать?»:</b> питание всей электроники — ESP32-S3, DS18B20 ×4, YF-S201, EZ31865 ×2, HD-38, OLED, DS3231, MicroSD (распиновка, раздел «Питание»); силовая часть — от 220 В</td></tr>
+      <tbody><tr><td class="num">7</td><td>БП 5 В / 2 А</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt">Импульсный БП 5 В / 2 А / 10 Вт в алюминиевом корпусе, вход 220 В, винтовые клеммы (Ozon). Питает всю электронику: ESP32-S3, DS18B20 ×4, YF-S201, EZ31865 ×2, HD-38, TFT ST7789, DS3231, MicroSD, катушки реле 5 В (распиновка, раздел «Питание»); силовая часть — от 220 В. Бюджет: типовой режим ~0,6 А, абсолютный максимум ~1,3 А (63% от 10 Вт) — запас есть</td></tr>
 <tr><td class="num">8</td><td>Автоматический выключатель + УЗО</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr>
 <tr><td class="num">9</td><td>РМ2м (регулятор мощности, ТЭН до ~3 кВт)</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt"></td></tr></tbody>
     </table>
@@ -152,8 +152,7 @@ tr.row-dev td { background: #fffbeb; }
 <tr><td class="num">31</td><td>Пигтейл XH2.54-2P</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
 <tr><td class="num">32</td><td>Резистор 100 кОм (подтяжка GPIO14 — проливка)</td><td class="st"><span class="badge b-net">НЕТ</span></td><td class="cmt"></td></tr>
 <tr><td class="num">33</td><td>Провода перемычки Dupont, 40 шт., 20 см, мама–мама (Arduino / Raspberry Pi / STM32 / NodeMcu)</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt">для дисплея</td></tr>
-<tr><td class="num">34</td><td>Разъём штыревой PLS-40 (2×20), шаг 2,54 мм, прямой — 2 шт.</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt">для дисплея</td></tr>
-</tbody>
+<tr><td class="num">34</td><td>Разъём штыревой PLS-40 (2×20), шаг 2,54 мм, прямой — 2 шт.</td><td class="st"><span class="badge b-est">ЕСТЬ</span></td><td class="cmt">для дисплея</td></tr></tbody>
     </table>
   <div class="foot">Страница синхронизирована с файлом <b>docs/список-оборудования.md</b>
   (репозиторий EvilAdmins/test, ветка main). Источник истины — файл в репозитории.
