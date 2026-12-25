@@ -419,7 +419,7 @@
         <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-4')">4. Температура (DS18B20 + PT1000)</button>
         <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-5')">5. Поток (YF-S201) и давление</button>
         <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-6')">6. Пролив (KonNaD + HD-38)</button>
-        <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-7')">7. Дисплей OLED и SPI/SD</button>
+        <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-7')">7. Дисплей TFT ST7789 и SPI/SD</button>
     </div>
 
     <!-- TAB 0: ОБЩАЯ РАСПИНОВКА (ALL DATA CONSOLIDATED HERE) -->
@@ -484,15 +484,15 @@
                         </tr>
                         <tr>
                             <td class="pin-cell">GPIO8</td>
-                            <td>Шина I2C — SDA: OLED SSD1306 и DS3231 RTC</td>
+                            <td>Шина I2C — SDA: DS3231 RTC и AT24C32 EEPROM</td>
                             <td>дисплей и часы реального времени</td>
-                            <td><span class="node-tag">OLED/SPI →</span></td>
+                            <td><span class="node-tag">TFT/SPI →</span></td>
                         </tr>
                         <tr>
                             <td class="pin-cell">GPIO9</td>
-                            <td>Шина I2C — SCL: OLED SSD1306 и DS3231 RTC</td>
+                            <td>Шина I2C — SCL: DS3231 RTC и AT24C32 EEPROM</td>
                             <td>дисплей и часы реального времени</td>
-                            <td><span class="node-tag">OLED/SPI →</span></td>
+                            <td><span class="node-tag">TFT/SPI →</span></td>
                         </tr>
                         <tr>
                             <td class="pin-cell">GPIO10</td>
@@ -546,13 +546,13 @@
                             <td class="pin-cell">GPIO38 / 39 / 40</td>
                             <td>Общая шина SPI: SCK (38), MISO (39), MOSI (40)</td>
                             <td>EZ31865 №1/№2 (PT1000) и SD-карта</td>
-                            <td><span class="node-tag">OLED/SPI →</span></td>
+                            <td><span class="node-tag">TFT/SPI →</span></td>
                         </tr>
                         <tr>
                             <td class="pin-cell">GPIO41</td>
                             <td>MicroSD-модуль — CS (<code>SD_CS</code>)</td>
                             <td>выбор карты памяти на шине SPI (журнал, настройки, файлы веб-интерфейса /www/)</td>
-                            <td><span class="node-tag">OLED/SPI →</span></td>
+                            <td><span class="node-tag">TFT/SPI →</span></td>
                         </tr>
                         <tr>
                             <td class="pin-cell">GPIO47</td>
@@ -588,7 +588,7 @@
                         <g font-family="monospace" font-size="9" fill="#334155" text-anchor="start">
                             <text x="252" y="36">5V · БП 5В / PZEM</text>
                             <text x="252" y="52">GPIO1/2 · РМ2м Разг/Пауза</text>
-                            <text x="252" y="68">GPIO8/9 · OLED I2C</text>
+                            <text x="252" y="68">GPIO8/9 · RTC/EEPROM I2C</text>
                             <text x="252" y="84">GPIO10/11 · Клапаны НЗ</text>
                             <text x="252" y="100">GPIO12/13 · CS PT1000</text>
                             <text x="252" y="116">GPIO14 · Пролив HD-38</text>
@@ -682,7 +682,7 @@
                         <tr>
                             <td class="pin-cell">3V3</td>
                             <td>Стабилизатор платы ESP32-S3 (<code>3V3</code>)</td>
-                            <td>DS18B20 (4 шт.), YF-S201, датчик давления, EZ31865 №1 и №2 (<code>VIO</code>), HD-38 (<code>+</code>), OLED SSD1306, DS3231 RTC, MicroSD-модуль (если стабилизатора нет)</td>
+                            <td>DS18B20 (4 шт.), YF-S201, датчик давления, EZ31865 №1 и №2 (<code>VIO</code>), HD-38 (<code>+</code>), TFT ST7789, DS3231 RTC, MicroSD-модуль (если стабилизатора нет)</td>
                             <td>Подтяжка 100 кОм на <code>GPIO14</code> подключается строго к <code>3V3</code>; подтяжка 4,7 кОм распаяна на модуле-адаптере DS18B20 (поз. 19), отдельный резистор не нужен.</td>
                         </tr>
                         <tr>
@@ -1051,33 +1051,53 @@
 
         <!-- 8. Дисплей OLED SSD1306 и общая шина SPI (Раздел 7) -->
         <div class="section-block">
-            <h2>7. Дисплей OLED SSD1306 (I2C) и общая шина SPI (SD + MAX31865)</h2>
+            <h2>7. Дисплей TFT ST7789 (SPI) и общая шина SPI (SD + MAX31865 + TFT)</h2>
 
-            <h3>Дисплей OLED SSD1306 (адрес I2C: <code>0x3C</code>)</h3>
+            <h3>Дисплей TFT ST7789 2.0" 240×320 (SPI) — Сессия 35</h3>
             <div class="table-wrap">
                 <table>
                     <thead>
                         <tr>
-                            <th>Контакт OLED</th>
+                            <th>Контакт дисплея</th>
                             <th>Контакт ESP32-S3</th>
                             <th>Назначение</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td class="pin-cell">SDA</td>
-                            <td class="pin-cell">GPIO8</td>
-                            <td>Линия данных I2C</td>
+                            <td class="pin-cell">SCL</td>
+                            <td class="pin-cell">GPIO38</td>
+                            <td>Тактирование SPI (общая шина с SD и MAX31865)</td>
                         </tr>
                         <tr>
-                            <td class="pin-cell">SCL</td>
-                            <td class="pin-cell">GPIO9</td>
-                            <td>Тактирование I2C</td>
+                            <td class="pin-cell">SDA</td>
+                            <td class="pin-cell">GPIO40</td>
+                            <td>Данные SPI (общая шина); MISO дисплею не нужен</td>
+                        </tr>
+                        <tr>
+                            <td class="pin-cell">RES</td>
+                            <td class="pin-cell">GPIO42</td>
+                            <td>Аппаратный сброс</td>
+                        </tr>
+                        <tr>
+                            <td class="pin-cell">DC</td>
+                            <td class="pin-cell">GPIO21</td>
+                            <td>Команда/данные</td>
+                        </tr>
+                        <tr>
+                            <td class="pin-cell">CS</td>
+                            <td class="pin-cell">GPIO15</td>
+                            <td>Выбор чипа дисплея</td>
+                        </tr>
+                        <tr>
+                            <td class="pin-cell">BLK</td>
+                            <td class="pin-cell">3V3</td>
+                            <td>Подсветка — включена постоянно (ШИМ не используется)</td>
                         </tr>
                         <tr>
                             <td class="pin-cell">VCC</td>
-                            <td class="pin-cell">3V3 (или 5V)</td>
-                            <td>Питание дисплея</td>
+                            <td class="pin-cell">3V3</td>
+                            <td>Питание дисплея (строго 3,3 В)</td>
                         </tr>
                         <tr>
                             <td class="pin-cell">GND</td>
@@ -1759,9 +1779,401 @@
     </div>
     <div id="tab-7" class="tab-panel">
         <div class="empty-state">
-            <h3>7. Дисплей OLED и SPI/SD</h3>
-            <p>Вся информация по дисплею OLED и шине SPI — во вкладке <strong>«Общая распиновка»</strong>.</p>
+            <h3>7. Дисплей TFT ST7789 и SPI/SD</h3>
+            <p>Вся информация по дисплею ST7789 и шине SPI — во вкладке <strong>«Общая распиновка»</strong> и в карточках ниже.</p>
         </div>
+<style>#stwrap *{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+#stwrap body{
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    color: #1e293b;
+    background-color: #f1f5f9;
+    padding: 24px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+#stwrap .page-container{
+    max-width: 1120px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 24px 28px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+#stwrap .header{
+    border-bottom: 2px solid #cbd5e1;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+#stwrap .header h1{
+    font-size: 22px;
+    color: #0f172a;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+#stwrap .header .subtitle{
+    font-size: 12px;
+    color: #475569;
+  }
+#stwrap .grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+#stwrap .card{
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+#stwrap .card-title{
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+#stwrap .card-desc{
+    font-size: 11.5px;
+    color: #334155;
+    margin-bottom: 12px;
+  }
+#stwrap .card-desc code{
+    background: #e2e8f0;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-family: monospace;
+    font-size: 11px;
+  }
+#stwrap .pcb-wrap{
+    text-align: center;
+    margin-bottom: 12px;
+  }
+#stwrap .pcb-board{
+    display: inline-block;
+    background: #1e293b;
+    border: 2px solid #0f172a;
+    border-radius: 6px;
+    padding: 10px 16px 6px 16px;
+    color: #f8fafc;
+    width: 340px;
+  }
+#stwrap .pcb-label{
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 8px;
+    letter-spacing: 0.4px;
+  }
+#stwrap .dip-box{
+    background: #2563eb;
+    border: 1px solid #60a5fa;
+    border-radius: 4px;
+    padding: 6px 10px;
+    display: inline-flex;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+#stwrap .dip-switch{
+    width: 18px;
+    height: 30px;
+    background: #1e3a8a;
+    border: 1px solid #93c5fd;
+    position: relative;
+  }
+#stwrap .dip-knob-off{
+    width: 14px;
+    height: 11px;
+    background: #f8fafc;
+    margin: 15px auto 0 auto;
+  }
+#stwrap .dip-knob-on{
+    width: 14px;
+    height: 11px;
+    background: #facc15;
+    margin: 2px auto 0 auto;
+  }
+#stwrap .dip-note{
+    font-size: 10.5px;
+    color: #e2e8f0;
+    margin-bottom: 8px;
+  }
+#stwrap .gold-fingers-row{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 4px;
+  }
+#stwrap .gold-finger{
+    background: #eab308;
+    height: 9px;
+    border: 1px solid #1e293b;
+  }
+#stwrap .notch-tag{
+    font-size: 10px;
+    color: #facc15;
+    font-weight: 700;
+  }
+#stwrap .chip-row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+#stwrap .jp1-box{
+    background: #0f172a;
+    border: 1px dashed #64748b;
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-size: 10px;
+    color: #e2e8f0;
+    text-align: left;
+    flex: 1;
+    line-height: 1.3;
+  }
+#stwrap .ic-box{
+    background: #090d16;
+    border: 1px solid #475569;
+    width: 78px;
+    height: 56px;
+    color: #e2e8f0;
+    font-size: 10.5px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+#stwrap .pin-table{
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 4px 0;
+    table-layout: fixed;
+  }
+#stwrap .pin-num{
+    text-align: center;
+    font-size: 11px;
+    color: #475569;
+    font-weight: 700;
+    padding-bottom: 3px;
+  }
+#stwrap .pin-cell{
+    background: #0f172a;
+    color: #f8fafc;
+    border-radius: 5px;
+    padding: 6px 3px;
+    text-align: center;
+    vertical-align: top;
+    border: 2px solid #0f172a;
+  }
+#stwrap .pin-used{
+    border: 2px solid #3b82f6;
+    background: #172554;
+  }
+#stwrap .pin-forbidden{
+    border: 2px solid #ef4444;
+    background: #450a0a;
+  }
+#stwrap .pin-muted{
+    background: #334155;
+    border-color: #334155;
+    color: #94a3b8;
+  }
+#stwrap .pin-name{
+    font-size: 10.5px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+  }
+#stwrap .pin-sub{
+    font-size: 9px;
+    color: #cbd5e1;
+    display: block;
+    line-height: 1.15;
+  }
+#stwrap .pin-caption{
+    font-size: 10.5px;
+    color: #475569;
+    margin-top: 6px;
+    text-align: center;
+  }
+#stwrap .wiring-grid{
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 8px;
+  }
+#stwrap .sensor-box{
+    border: 1.5px solid #64748b;
+    border-radius: 6px;
+    background: #ffffff;
+    padding: 14px 8px;
+    text-align: center;
+    width: 24%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+#stwrap .pair-box{
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    padding: 8px 10px;
+    flex: 1;
+  }
+#stwrap .pair-title{
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+  }
+#stwrap .wire-row{
+    font-size: 11px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+#stwrap .wire-row:last-child{
+    margin-bottom: 0;
+  }
+#stwrap .wire-badge{
+    display: inline-block;
+    background: #eff6ff;
+    border: 1px solid #3b82f6;
+    color: #1d4ed8;
+    font-weight: 700;
+    font-size: 10.5px;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+#stwrap .esp-table{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+#stwrap .esp-table td{
+    padding: 5px 6px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+#stwrap .esp-table tr:last-child td{
+    border-bottom: none;
+  }
+#stwrap .esp-sig{
+    font-weight: 700;
+    color: #0f172a;
+  }
+#stwrap .esp-gpio{
+    text-align: right;
+    font-weight: 700;
+    color: #2563eb;
+    font-family: monospace;
+    font-size: 12px;
+  }
+#stwrap .esp-danger td{
+    color: #dc2626;
+    font-weight: 700;
+    background: #fef2f2;
+  }
+#stwrap .esp-danger .esp-gpio{
+    color: #dc2626;
+  }
+#stwrap .footer{
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 1px solid #cbd5e1;
+    font-size: 10.5px;
+    color: #475569;
+    text-align: center;
+  }
+#stwrap .legend-dot{
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    vertical-align: middle;
+    margin-right: 4px;
+  }
+
+/* Ряд из 4 фото-карточек одного размера: EZ31865 DIP / EZ31865 чип / MCP23017 / Переходник */
+#stwrap .grid.grid4{
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+  }
+#stwrap .grid4 > .card{ padding: 10px 12px; display: flex; flex-direction: column; }
+#stwrap .grid4 .card-title{ font-size: 12.5px; line-height: 1.3; margin-bottom: 5px; min-height: 33px; }
+#stwrap .grid4 img.photo-img{
+    display: block; width: 100%; height: 226px; object-fit: contain;
+    background: #fff; border-radius: 8px; border: 1px solid #e2e8f0;
+  }
+@media(max-width: 980px){
+    #stwrap .grid.grid4{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #stwrap .grid4 .card-title{ min-height: 0; }
+  }
+@media(max-width: 600px){
+    #stwrap .grid.grid4{ grid-template-columns: minmax(0, 1fr); }
+  }
+@media print{
+    #stwrap .grid.grid4{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #stwrap .grid4 img.photo-img{ height: 180px; }
+  }
+@media print{#stwrap body{ background: #ffffff; padding: 0; }
+#stwrap .page-container{ box-shadow: none; border: none; max-width: 100%; }}</style>
+<div id="stwrap">
+<div class="grid">
+    <div class="card">
+      <div class="card-title">Дисплей TFT ST7789 2.0" 240×320 — гребёнка (поз. 26)</div>
+      <div class="card-desc">8 контактов, интерфейс SPI. Данные — на общей шине SPI (SCL/SDA общие с SD и EZ31865); управление отдельными CS/DC/RES. Подсветка BLK — на 3,3 В постоянно.</div>
+      <div class="pcb-wrap">
+        <div class="pcb-board">
+          <div class="pcb-label">Модуль ST7789 2.0" IPS с металлической рамкой</div>
+          <table class="pin-table">
+            <tr><td class="pin-cell pin-used"><span class="pin-name">GND</span><span class="pin-sub">общий</span></td>
+                <td class="pin-cell pin-used"><span class="pin-name">VCC</span><span class="pin-sub">3,3 В</span></td>
+                <td class="pin-cell pin-used"><span class="pin-name">SCL</span><span class="pin-sub">GPIO38</span></td>
+                <td class="pin-cell pin-used"><span class="pin-name">SDA</span><span class="pin-sub">GPIO40</span></td></tr>
+            <tr><td class="pin-cell pin-used"><span class="pin-name">RES</span><span class="pin-sub">GPIO42</span></td>
+                <td class="pin-cell pin-used"><span class="pin-name">DC</span><span class="pin-sub">GPIO21</span></td>
+                <td class="pin-cell pin-used"><span class="pin-name">CS</span><span class="pin-sub">GPIO15</span></td>
+                <td class="pin-cell pin-used"><span class="pin-name">BLK</span><span class="pin-sub">3,3 В</span></td></tr>
+          </table>
+          <div class="pin-caption">↑ гребёнка 8 пин — к ESP32-S3 (порядок контактов сверять по шелкографии платы)</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Дисплей → ESP32-S3</div>
+      <div class="card-desc">Подключение по распиновке Сессии 35 (провода Dupont «мама–мама», поз. 29/33):</div>
+      <table class="esp-table">
+        <tr><td class="esp-sig">SCL</td><td class="esp-gpio">GPIO38</td><td>общий SPI с SD и EZ31865</td></tr>
+        <tr><td class="esp-sig">SDA</td><td class="esp-gpio">GPIO40</td><td>общий SPI; MISO дисплею не нужен</td></tr>
+        <tr><td class="esp-sig">RES</td><td class="esp-gpio">GPIO42</td><td>сброс</td></tr>
+        <tr><td class="esp-sig">DC</td><td class="esp-gpio">GPIO21</td><td>команда/данные</td></tr>
+        <tr><td class="esp-sig">CS</td><td class="esp-gpio">GPIO15</td><td>выбор чипа дисплея</td></tr>
+        <tr><td class="esp-sig">BLK</td><td class="esp-gpio">3V3</td><td>подсветка включена постоянно</td></tr>
+        <tr><td class="esp-sig">VCC</td><td class="esp-gpio">3V3</td><td>строго 3,3 В</td></tr>
+        <tr><td class="esp-sig">GND</td><td class="esp-gpio">GND</td><td>общий провод</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">Общая шина SPI — 4 устройства</div>
+      <div class="card-desc">Линии SCK (GPIO38) / MOSI-SDA (GPIO40) / MISO (GPIO39) общие; каждое устройство — на своём CS. Экран добавлен Сессией 35.</div>
+      <table class="esp-table">
+        <tr><td class="esp-sig">MicroSD</td><td class="esp-gpio">CS GPIO41</td><td>журнал, настройки, /www/</td></tr>
+        <tr><td class="esp-sig">EZ31865 №1</td><td class="esp-gpio">CS GPIO12</td><td>PT1000 «Царга 1 (верх)»</td></tr>
+        <tr><td class="esp-sig">EZ31865 №2</td><td class="esp-gpio">CS GPIO13</td><td>PT1000 «Царга 2 (низ)»</td></tr>
+        <tr><td class="esp-sig">TFT ST7789</td><td class="esp-gpio">CS GPIO15</td><td>дисплей 240×320 (без MISO)</td></tr>
+      </table>
+    </div>
+</div>
+<div class="footer">Распиновка дисплея — Сессия 35 (2026-12-25): ST7789 SPI вместо OLED SSD1306 I2C; прошивка и распиновка синхронно</div>
+</div>
+
     </div>
 
     <div id="tab-5" class="tab-panel">
