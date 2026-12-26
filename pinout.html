@@ -417,7 +417,7 @@
     <div class="tabs-bar" role="tablist">
         <button class="tab-btn active" onclick="openTab(event, 'tab-all')">Общая распиновка</button>
         <button class="tab-btn" onclick="openTab(event, 'tab-scheme')">Общая схема</button>
-        <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-1')">1. База</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab-1')">1. База</button>
         <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-2')">2. Питание</button>
         <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-3')">3. Клапаны и управление</button>
         <button class="tab-btn empty-tab" onclick="openTab(event, 'tab-4')">4. Температура (DS18B20 + PT1000)</button>
@@ -883,9 +883,277 @@
 
 
     <div id="tab-1" class="tab-panel">
-        <div class="empty-state">
-            <h3>1. База</h3>
-            <p>Вся информация по шинам питания перенесена во вкладку <strong>«Общая распиновка»</strong>.</p>
+        <div class="section-block">
+            <h2>1. База — модуль реле 8 каналов, 5 В: схема контактов и подключения</h2>
+            <p class="section-desc">Схема — визуальная копия фото модуля реле (8 Relay Module High/Low Level Trigger, реле SONGLE SRD-05VDC-SL-C): восемь групп контактов NO / COM / NC, клеммник DC+ / DC− / IN1…IN8, джамперы выбора уровня S1–S4 и S5–S8, пины ESP32-S3 под клеммами. Шины питания и полная распиновка — вкладка <strong>«Общая распиновка»</strong>; схема силовой части РМ-2м → контактор АКР → ТЭН — вкладка <strong>«Общая схема»</strong>. Состав группы «База» — страница <a href="https://github.com/EvilAdmins/avtomatika-ui/blob/main/oborudovanie.html" style="color:var(--accent-blue);">oborudovanie.html</a> и <a href="https://github.com/EvilAdmins/test/blob/main/test_repo/docs/список-оборудования.md" style="color:var(--accent-blue);">список-оборудования.md</a>.</p>
+            <div class="sch-wrap">
+<svg viewBox="0 0 1169 827" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Модуль реле 8 каналов 5 В — визуальная копия фото модуля: 8 групп контактов NO/COM/NC, реле SONGLE SRD-05VDC-SL-C, клеммник DC+/DC-/IN1…IN8, джамперы High/Low, управление от ESP32-S3">
+<title>Модуль реле 8 каналов, 5 В: контакты реле NO/COM/NC, клеммники, джамперы Low/High — визуальная копия фото модуля проекта</title>
+<rect x="0" y="0" width="1169" height="827" fill="#ffffff"/>
+<text x="50" y="58" font-size="21" fill="#1c1c1c" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">Подключение</text>
+<text x="50" y="88" font-size="21" fill="#1c1c1c" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">модуля реле 8 каналов, 5 В</text>
+<text x="50" y="118" font-size="21" fill="#1c1c1c" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">в составе автоматики</text>
+<text x="50" y="148" font-size="21" fill="#1c1c1c" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">для ректификации</text>
+<rect x="520" y="36" width="460" height="112" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="532" y="58" font-size="13" fill="#1c1c1c" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">Управление — от ESP32-S3 (плата расширения)</text>
+<text x="532" y="78" font-size="11" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">реле активны при НИЗКОМ уровне (активный LOW): GPIO в LOW —</text>
+<text x="532" y="94" font-size="11" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">реле включено; GPIO в HIGH, при загрузке/сбросе — выключено</text>
+<text x="532" y="110" font-size="10.5" fill="#666666" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">уровни триггера: 0–1,5 В — LOW, 3–5 В — HIGH (ток 3–5 мА)</text>
+<text x="532" y="126" font-size="10.5" fill="#666666" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">питание модуля: 5 В — покой 5 мА, максимум 190 мА; каналы 6/7 — сухой контакт</text>
+<text x="585" y="196" font-size="12.5" fill="#1c1c1c" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">Релейные выходы — контакты реле NO / COM / NC · 10 А 250 В AC / 30 В DC</text>
+<rect x="126" y="228" width="917" height="262" fill="#c23a30" rx="12" stroke="#8e231c" stroke-width="1.6"/>
+<text x="203.0" y="212" font-size="8.5" fill="#1c1c1c" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">К1 · клапан НЗ №1</text>
+<text x="203.0" y="224" font-size="8" fill="#666666" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">головы · 220 В</text>
+<text x="170" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NO</text>
+<text x="203" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">COM</text>
+<text x="236" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NC</text>
+<rect x="156" y="246" width="94" height="44" fill="#2e7fe0" rx="3" stroke="#1b5bb0" stroke-width="1.5"/>
+<line x1="189" y1="248" x2="189" y2="288" stroke="#1b5bb0" stroke-width="2"/>
+<line x1="217" y1="248" x2="217" y2="288" stroke="#1b5bb0" stroke-width="2"/>
+<circle cx="170" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="165" y1="273" x2="175" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="165" y1="263" x2="175" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="203" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="198" y1="273" x2="208" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="198" y1="263" x2="208" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="236" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="231" y1="273" x2="241" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="231" y1="263" x2="241" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<rect x="159" y="298" width="88" height="76" fill="#2a6ec4" rx="4" stroke="#173f74" stroke-width="1.5"/>
+<circle cx="183" cy="316" r="8" fill="#1d5aa8" stroke="#143c6e" stroke-width="1.2"/>
+<text x="221" y="319" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">SONGLE</text>
+<text x="203.0" y="335" font-size="7.5" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">SRD-05VDC-SL-C</text>
+<text x="203.0" y="347" font-size="6.3" fill="#e8f0fb" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">10A 250VAC 10A 125VAC</text>
+<text x="203.0" y="357" font-size="6.3" fill="#e8f0fb" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">10A 30VDC 10A 28VDC</text>
+<text x="203.0" y="368" font-size="6.5" fill="#cfe0f5" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">CQC</text>
+<rect x="162" y="382" width="16" height="11" fill="#26262a" stroke="#000000" stroke-width="0.8" rx="1"/>
+<circle cx="190" cy="388" r="3.5" fill="#e03131" stroke="#8f1f1f" stroke-width="1"/>
+<rect x="204" y="384" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
+<rect x="224" y="390" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
+<text x="312.0" y="212" font-size="8.5" fill="#1c1c1c" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">К2 · клапан НЗ №2</text>
+<text x="312.0" y="224" font-size="8" fill="#666666" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">тело · 220 В</text>
+<text x="279" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NO</text>
+<text x="312" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">COM</text>
+<text x="345" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NC</text>
+<rect x="265" y="246" width="94" height="44" fill="#2e7fe0" rx="3" stroke="#1b5bb0" stroke-width="1.5"/>
+<line x1="298" y1="248" x2="298" y2="288" stroke="#1b5bb0" stroke-width="2"/>
+<line x1="326" y1="248" x2="326" y2="288" stroke="#1b5bb0" stroke-width="2"/>
+<circle cx="279" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="274" y1="273" x2="284" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="274" y1="263" x2="284" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="312" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="307" y1="273" x2="317" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="307" y1="263" x2="317" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="345" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="340" y1="273" x2="350" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="340" y1="263" x2="350" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<rect x="268" y="298" width="88" height="76" fill="#2a6ec4" rx="4" stroke="#173f74" stroke-width="1.5"/>
+<circle cx="292" cy="316" r="8" fill="#1d5aa8" stroke="#143c6e" stroke-width="1.2"/>
+<text x="330" y="319" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">SONGLE</text>
+<text x="312.0" y="335" font-size="7.5" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">SRD-05VDC-SL-C</text>
+<text x="312.0" y="347" font-size="6.3" fill="#e8f0fb" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">10A 250VAC 10A 125VAC</text>
+<text x="312.0" y="357" font-size="6.3" fill="#e8f0fb" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">10A 30VDC 10A 28VDC</text>
+<text x="312.0" y="368" font-size="6.5" fill="#cfe0f5" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">CQC</text>
+<rect x="271" y="382" width="16" height="11" fill="#26262a" stroke="#000000" stroke-width="0.8" rx="1"/>
+<circle cx="299" cy="388" r="3.5" fill="#e03131" stroke="#8f1f1f" stroke-width="1"/>
+<rect x="313" y="384" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
+<rect x="333" y="390" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
+<text x="421.0" y="212" font-size="8.5" fill="#1c1c1c" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">К3 · клапан воды</text>
+<text x="421.0" y="224" font-size="8" fill="#666666" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">НО · 220 В</text>
+<text x="388" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NO</text>
+<text x="421" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">COM</text>
+<text x="454" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NC</text>
+<rect x="374" y="246" width="94" height="44" fill="#2e7fe0" rx="3" stroke="#1b5bb0" stroke-width="1.5"/>
+<line x1="407" y1="248" x2="407" y2="288" stroke="#1b5bb0" stroke-width="2"/>
+<line x1="435" y1="248" x2="435" y2="288" stroke="#1b5bb0" stroke-width="2"/>
+<circle cx="388" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="383" y1="273" x2="393" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="383" y1="263" x2="393" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="421" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="416" y1="273" x2="426" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="416" y1="263" x2="426" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="454" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="449" y1="273" x2="459" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="449" y1="263" x2="459" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<rect x="377" y="298" width="88" height="76" fill="#2a6ec4" rx="4" stroke="#173f74" stroke-width="1.5"/>
+<circle cx="401" cy="316" r="8" fill="#1d5aa8" stroke="#143c6e" stroke-width="1.2"/>
+<text x="439" y="319" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">SONGLE</text>
+<text x="421.0" y="335" font-size="7.5" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">SRD-05VDC-SL-C</text>
+<text x="421.0" y="347" font-size="6.3" fill="#e8f0fb" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">10A 250VAC 10A 125VAC</text>
+<text x="421.0" y="357" font-size="6.3" fill="#e8f0fb" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">10A 30VDC 10A 28VDC</text>
+<text x="421.0" y="368" font-size="6.5" fill="#cfe0f5" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">CQC</text>
+<rect x="380" y="382" width="16" height="11" fill="#26262a" stroke="#000000" stroke-width="0.8" rx="1"/>
+<circle cx="408" cy="388" r="3.5" fill="#e03131" stroke="#8f1f1f" stroke-width="1"/>
+<rect x="422" y="384" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
+<rect x="442" y="390" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
+<text x="530.0" y="212" font-size="8.5" fill="#1c1c1c" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">К4 · клапан воды</text>
+<text x="530.0" y="224" font-size="8" fill="#666666" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">№2 · резерв · 220 В</text>
+<text x="497" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NO</text>
+<text x="530" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">COM</text>
+<text x="563" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NC</text>
+<rect x="483" y="246" width="94" height="44" fill="#2e7fe0" rx="3" stroke="#1b5bb0" stroke-width="1.5"/>
+<line x1="516" y1="248" x2="516" y2="288" stroke="#1b5bb0" stroke-width="2"/>
+<line x1="544" y1="248" x2="544" y2="288" stroke="#1b5bb0" stroke-width="2"/>
+<circle cx="497" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="492" y1="273" x2="502" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="492" y1="263" x2="502" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="530" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="525" y1="273" x2="535" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="525" y1="263" x2="535" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="563" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="558" y1="273" x2="568" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="558" y1="263" x2="568" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<rect x="486" y="298" width="88" height="76" fill="#2a6ec4" rx="4" stroke="#173f74" stroke-width="1.5"/>
+<circle cx="510" cy="316" r="8" fill="#1d5aa8" stroke="#143c6e" stroke-width="1.2"/>
+<text x="548" y="319" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">SONGLE</text>
+<text x="530.0" y="335" font-size="7.5" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">SRD-05VDC-SL-C</text>
+<text x="530.0" y="347" font-size="6.3" fill="#e8f0fb" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">10A 250VAC 10A 125VAC</text>
+<text x="530.0" y="357" font-size="6.3" fill="#e8f0fb" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">10A 30VDC 10A 28VDC</text>
+<text x="530.0" y="368" font-size="6.5" fill="#cfe0f5" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">CQC</text>
+<rect x="489" y="382" width="16" height="11" fill="#26262a" stroke="#000000" stroke-width="0.8" rx="1"/>
+<circle cx="517" cy="388" r="3.5" fill="#e03131" stroke="#8f1f1f" stroke-width="1"/>
+<rect x="531" y="384" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
+<rect x="551" y="390" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
+<text x="639.0" y="212" font-size="8.5" fill="#1c1c1c" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">К5 · зуммер</text>
+<text x="639.0" y="224" font-size="8" fill="#666666" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">220 В</text>
+<text x="606" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NO</text>
+<text x="639" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">COM</text>
+<text x="672" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NC</text>
+<rect x="592" y="246" width="94" height="44" fill="#2e7fe0" rx="3" stroke="#1b5bb0" stroke-width="1.5"/>
+<line x1="625" y1="248" x2="625" y2="288" stroke="#1b5bb0" stroke-width="2"/>
+<line x1="653" y1="248" x2="653" y2="288" stroke="#1b5bb0" stroke-width="2"/>
+<circle cx="606" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="601" y1="273" x2="611" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="601" y1="263" x2="611" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="639" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="634" y1="273" x2="644" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="634" y1="263" x2="644" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="672" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="667" y1="273" x2="677" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="667" y1="263" x2="677" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<rect x="595" y="298" width="88" height="76" fill="#2a6ec4" rx="4" stroke="#173f74" stroke-width="1.5"/>
+<circle cx="619" cy="316" r="8" fill="#1d5aa8" stroke="#143c6e" stroke-width="1.2"/>
+<text x="657" y="319" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">SONGLE</text>
+<text x="639.0" y="335" font-size="7.5" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">SRD-05VDC-SL-C</text>
+<text x="639.0" y="347" font-size="6.3" fill="#e8f0fb" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">10A 250VAC 10A 125VAC</text>
+<text x="639.0" y="357" font-size="6.3" fill="#e8f0fb" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">10A 30VDC 10A 28VDC</text>
+<text x="639.0" y="368" font-size="6.5" fill="#cfe0f5" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">CQC</text>
+<rect x="598" y="382" width="16" height="11" fill="#26262a" stroke="#000000" stroke-width="0.8" rx="1"/>
+<circle cx="626" cy="388" r="3.5" fill="#e03131" stroke="#8f1f1f" stroke-width="1"/>
+<rect x="640" y="384" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
+<rect x="660" y="390" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
+<text x="748.0" y="212" font-size="8.5" fill="#1c1c1c" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">К6 · РМ2м «Разгон»</text>
+<text x="748.0" y="224" font-size="8" fill="#666666" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">сухой контакт</text>
+<text x="715" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NO</text>
+<text x="748" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">COM</text>
+<text x="781" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NC</text>
+<rect x="701" y="246" width="94" height="44" fill="#2e7fe0" rx="3" stroke="#1b5bb0" stroke-width="1.5"/>
+<line x1="734" y1="248" x2="734" y2="288" stroke="#1b5bb0" stroke-width="2"/>
+<line x1="762" y1="248" x2="762" y2="288" stroke="#1b5bb0" stroke-width="2"/>
+<circle cx="715" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="710" y1="273" x2="720" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="710" y1="263" x2="720" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="748" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="743" y1="273" x2="753" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="743" y1="263" x2="753" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="781" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="776" y1="273" x2="786" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="776" y1="263" x2="786" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<rect x="704" y="298" width="88" height="76" fill="#2a6ec4" rx="4" stroke="#173f74" stroke-width="1.5"/>
+<circle cx="728" cy="316" r="8" fill="#1d5aa8" stroke="#143c6e" stroke-width="1.2"/>
+<text x="766" y="319" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">SONGLE</text>
+<text x="748.0" y="335" font-size="7.5" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">SRD-05VDC-SL-C</text>
+<text x="748.0" y="347" font-size="6.3" fill="#e8f0fb" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">10A 250VAC 10A 125VAC</text>
+<text x="748.0" y="357" font-size="6.3" fill="#e8f0fb" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">10A 30VDC 10A 28VDC</text>
+<text x="748.0" y="368" font-size="6.5" fill="#cfe0f5" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">CQC</text>
+<rect x="707" y="382" width="16" height="11" fill="#26262a" stroke="#000000" stroke-width="0.8" rx="1"/>
+<circle cx="735" cy="388" r="3.5" fill="#e03131" stroke="#8f1f1f" stroke-width="1"/>
+<rect x="749" y="384" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
+<rect x="769" y="390" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
+<text x="857.0" y="212" font-size="8.5" fill="#1c1c1c" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">К7 · РМ2м «Пауза»</text>
+<text x="857.0" y="224" font-size="8" fill="#666666" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">сухой контакт</text>
+<text x="824" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NO</text>
+<text x="857" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">COM</text>
+<text x="890" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NC</text>
+<rect x="810" y="246" width="94" height="44" fill="#2e7fe0" rx="3" stroke="#1b5bb0" stroke-width="1.5"/>
+<line x1="843" y1="248" x2="843" y2="288" stroke="#1b5bb0" stroke-width="2"/>
+<line x1="871" y1="248" x2="871" y2="288" stroke="#1b5bb0" stroke-width="2"/>
+<circle cx="824" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="819" y1="273" x2="829" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="819" y1="263" x2="829" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="857" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="852" y1="273" x2="862" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="852" y1="263" x2="862" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="890" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="885" y1="273" x2="895" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="885" y1="263" x2="895" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<rect x="813" y="298" width="88" height="76" fill="#2a6ec4" rx="4" stroke="#173f74" stroke-width="1.5"/>
+<circle cx="837" cy="316" r="8" fill="#1d5aa8" stroke="#143c6e" stroke-width="1.2"/>
+<text x="875" y="319" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">SONGLE</text>
+<text x="857.0" y="335" font-size="7.5" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">SRD-05VDC-SL-C</text>
+<text x="857.0" y="347" font-size="6.3" fill="#e8f0fb" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">10A 250VAC 10A 125VAC</text>
+<text x="857.0" y="357" font-size="6.3" fill="#e8f0fb" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">10A 30VDC 10A 28VDC</text>
+<text x="857.0" y="368" font-size="6.5" fill="#cfe0f5" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">CQC</text>
+<rect x="816" y="382" width="16" height="11" fill="#26262a" stroke="#000000" stroke-width="0.8" rx="1"/>
+<circle cx="844" cy="388" r="3.5" fill="#e03131" stroke="#8f1f1f" stroke-width="1"/>
+<rect x="858" y="384" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
+<rect x="878" y="390" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
+<text x="966.0" y="212" font-size="8.5" fill="#1c1c1c" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">К8 · резерв</text>
+<text x="966.0" y="224" font-size="8" fill="#666666" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">—</text>
+<text x="933" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NO</text>
+<text x="966" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">COM</text>
+<text x="999" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NC</text>
+<rect x="919" y="246" width="94" height="44" fill="#2e7fe0" rx="3" stroke="#1b5bb0" stroke-width="1.5"/>
+<line x1="952" y1="248" x2="952" y2="288" stroke="#1b5bb0" stroke-width="2"/>
+<line x1="980" y1="248" x2="980" y2="288" stroke="#1b5bb0" stroke-width="2"/>
+<circle cx="933" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="928" y1="273" x2="938" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="928" y1="263" x2="938" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="966" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="961" y1="273" x2="971" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="961" y1="263" x2="971" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="999" cy="268" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="994" y1="273" x2="1004" y2="263" stroke="#6b7480" stroke-width="1.5"/><line x1="994" y1="263" x2="1004" y2="273" stroke="#6b7480" stroke-width="1.5"/>
+<rect x="922" y="298" width="88" height="76" fill="#2a6ec4" rx="4" stroke="#173f74" stroke-width="1.5"/>
+<circle cx="946" cy="316" r="8" fill="#1d5aa8" stroke="#143c6e" stroke-width="1.2"/>
+<text x="984" y="319" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">SONGLE</text>
+<text x="966.0" y="335" font-size="7.5" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">SRD-05VDC-SL-C</text>
+<text x="966.0" y="347" font-size="6.3" fill="#e8f0fb" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">10A 250VAC 10A 125VAC</text>
+<text x="966.0" y="357" font-size="6.3" fill="#e8f0fb" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">10A 30VDC 10A 28VDC</text>
+<text x="966.0" y="368" font-size="6.5" fill="#cfe0f5" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">CQC</text>
+<rect x="925" y="382" width="16" height="11" fill="#26262a" stroke="#000000" stroke-width="0.8" rx="1"/>
+<circle cx="953" cy="388" r="3.5" fill="#e03131" stroke="#8f1f1f" stroke-width="1"/>
+<rect x="967" y="384" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
+<rect x="987" y="390" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
+<text x="184" y="408" font-size="7.5" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">Low</text><text x="212" y="408" font-size="7.5" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">High</text><rect x="180" y="420" width="38" height="14" fill="#1c1c1c" rx="2"/><rect x="184" y="423" width="6" height="8" fill="#d9b23a"/><rect x="197" y="423" width="6" height="8" fill="#d9b23a"/><rect x="210" y="423" width="6" height="8" fill="#d9b23a"/><rect x="181" y="412" width="26" height="18" fill="#f2c213" rx="3" stroke="#b8930a" stroke-width="1.2"/><text x="199" y="474" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">S1–S4</text>
+<text x="924" y="408" font-size="7.5" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">Low</text><text x="952" y="408" font-size="7.5" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">High</text><rect x="920" y="420" width="38" height="14" fill="#1c1c1c" rx="2"/><rect x="924" y="423" width="6" height="8" fill="#d9b23a"/><rect x="937" y="423" width="6" height="8" fill="#d9b23a"/><rect x="950" y="423" width="6" height="8" fill="#d9b23a"/><rect x="921" y="412" width="26" height="18" fill="#f2c213" rx="3" stroke="#b8930a" stroke-width="1.2"/><text x="939" y="474" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">S5–S8</text>
+<rect x="418" y="416" width="62" height="44" fill="#2e7fe0" rx="3" stroke="#1b5bb0" stroke-width="1.5"/>
+<line x1="449" y1="418" x2="449" y2="458" stroke="#1b5bb0" stroke-width="2"/>
+<circle cx="432" cy="438" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="427" y1="443" x2="437" y2="433" stroke="#6b7480" stroke-width="1.5"/><line x1="427" y1="433" x2="437" y2="443" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="466" cy="438" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="461" y1="443" x2="471" y2="433" stroke="#6b7480" stroke-width="1.5"/><line x1="461" y1="433" x2="471" y2="443" stroke="#6b7480" stroke-width="1.5"/>
+<rect x="488" y="416" width="266" height="44" fill="#2e7fe0" rx="3" stroke="#1b5bb0" stroke-width="1.5"/>
+<line x1="519" y1="418" x2="519" y2="458" stroke="#1b5bb0" stroke-width="2"/>
+<line x1="553" y1="418" x2="553" y2="458" stroke="#1b5bb0" stroke-width="2"/>
+<line x1="587" y1="418" x2="587" y2="458" stroke="#1b5bb0" stroke-width="2"/>
+<line x1="621" y1="418" x2="621" y2="458" stroke="#1b5bb0" stroke-width="2"/>
+<line x1="655" y1="418" x2="655" y2="458" stroke="#1b5bb0" stroke-width="2"/>
+<line x1="689" y1="418" x2="689" y2="458" stroke="#1b5bb0" stroke-width="2"/>
+<line x1="723" y1="418" x2="723" y2="458" stroke="#1b5bb0" stroke-width="2"/>
+<circle cx="502" cy="438" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="497" y1="443" x2="507" y2="433" stroke="#6b7480" stroke-width="1.5"/><line x1="497" y1="433" x2="507" y2="443" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="536" cy="438" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="531" y1="443" x2="541" y2="433" stroke="#6b7480" stroke-width="1.5"/><line x1="531" y1="433" x2="541" y2="443" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="570" cy="438" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="565" y1="443" x2="575" y2="433" stroke="#6b7480" stroke-width="1.5"/><line x1="565" y1="433" x2="575" y2="443" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="604" cy="438" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="599" y1="443" x2="609" y2="433" stroke="#6b7480" stroke-width="1.5"/><line x1="599" y1="433" x2="609" y2="443" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="638" cy="438" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="633" y1="443" x2="643" y2="433" stroke="#6b7480" stroke-width="1.5"/><line x1="633" y1="433" x2="643" y2="443" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="672" cy="438" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="667" y1="443" x2="677" y2="433" stroke="#6b7480" stroke-width="1.5"/><line x1="667" y1="433" x2="677" y2="443" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="706" cy="438" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="701" y1="443" x2="711" y2="433" stroke="#6b7480" stroke-width="1.5"/><line x1="701" y1="433" x2="711" y2="443" stroke="#6b7480" stroke-width="1.5"/>
+<circle cx="740" cy="438" r="9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.4"/><line x1="735" y1="443" x2="745" y2="433" stroke="#6b7480" stroke-width="1.5"/><line x1="735" y1="433" x2="745" y2="443" stroke="#6b7480" stroke-width="1.5"/>
+<text x="432" y="474" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">DC+</text>
+<text x="466" y="474" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">DC−</text>
+<text x="502" y="474" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IN1</text>
+<text x="536" y="474" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IN2</text>
+<text x="570" y="474" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IN3</text>
+<text x="604" y="474" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IN4</text>
+<text x="638" y="474" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IN5</text>
+<text x="672" y="474" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IN6</text>
+<text x="706" y="474" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IN7</text>
+<text x="740" y="474" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IN8</text>
+<text x="158" y="483" font-size="9" fill="#f2ddd8" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">8 Relay Module · High/Low Level Trigger</text>
+<circle cx="146" cy="248" r="7.5" fill="#dedcda" stroke="#8f8d8b" stroke-width="1.4"/>
+<circle cx="146" cy="248" r="3.5" fill="#ffffff" stroke="#a8a8a8" stroke-width="1"/>
+<circle cx="146" cy="470" r="7.5" fill="#dedcda" stroke="#8f8d8b" stroke-width="1.4"/>
+<circle cx="146" cy="470" r="3.5" fill="#ffffff" stroke="#a8a8a8" stroke-width="1"/>
+<circle cx="1026" cy="248" r="7.5" fill="#dedcda" stroke="#8f8d8b" stroke-width="1.4"/>
+<circle cx="1026" cy="248" r="3.5" fill="#ffffff" stroke="#a8a8a8" stroke-width="1"/>
+<circle cx="1026" cy="470" r="7.5" fill="#dedcda" stroke="#8f8d8b" stroke-width="1.4"/>
+<circle cx="1026" cy="470" r="3.5" fill="#ffffff" stroke="#a8a8a8" stroke-width="1"/>
+<text x="395" y="510" font-size="9.5" fill="#444444" text-anchor="end" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IOx = GPIOx платы расширения:</text>
+<text x="432" y="510" font-size="8.5" fill="#bf4d28" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">+5 В</text>
+<text x="466" y="510" font-size="8.5" fill="#2222b8" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">GND</text>
+<text x="502" y="510" font-size="8.5" fill="#1e7a33" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">IO10</text>
+<text x="536" y="510" font-size="8.5" fill="#1e7a33" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">IO11</text>
+<text x="570" y="510" font-size="8.5" fill="#1e7a33" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">IO16</text>
+<text x="604" y="510" font-size="8.5" fill="#1e7a33" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">IO47</text>
+<text x="638" y="510" font-size="8.5" fill="#1e7a33" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">IO7</text>
+<text x="672" y="510" font-size="8.5" fill="#1e7a33" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">IO1</text>
+<text x="706" y="510" font-size="8.5" fill="#1e7a33" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">IO2</text>
+<text x="740" y="510" font-size="8.5" fill="#8a8a8a" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">рез.</text>
+<line x1="188" y1="560" x2="188" y2="432" stroke="#2b2bb8" stroke-width="1.6"/>
+<line x1="585" y1="560" x2="585" y2="462" stroke="#2b2bb8" stroke-width="1.6"/>
+<line x1="950" y1="560" x2="950" y2="432" stroke="#2b2bb8" stroke-width="1.6"/>
+<rect x="60" y="560" width="256" height="96" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="72" y="584" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">Триггер каналов 1–4</text>
+<text x="72" y="604" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">джампер S1–S4 — выбор уровня</text>
+<text x="72" y="620" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">Low / High; в проекте установлен</text>
+<text x="72" y="636" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">LOW — активный низкий уровень</text>
+<rect x="430" y="560" width="310" height="96" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="442" y="584" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">Питание и сигналы</text>
+<text x="442" y="604" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">DC+ ← +5 В (БП 5 В / 2 А), DC− ← GND</text>
+<text x="442" y="620" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IN1…IN8 — входы через оптопары;</text>
+<text x="442" y="636" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">катушки реле — ~70 мА на канал</text>
+<rect x="860" y="560" width="250" height="96" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="872" y="584" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">Триггер каналов 5–8</text>
+<text x="872" y="604" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">джампер S5–S8 — выбор уровня</text>
+<text x="872" y="620" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">Low / High; каналы 6/7 —</text>
+<text x="872" y="636" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">«сухой контакт» COM/NO</text>
+<text x="50" y="755" font-size="11" fill="#8a8a8a" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-style="italic">Стилистика: модуль реле 8 каналов 5 В (High/Low Level Trigger), реле SONGLE SRD-05VDC-SL-C — фото модуля проекта</text>
+</svg>
+            </div>
+            <div class="callout-note">
+                <strong>Каналы модуля (раздел «Модуль реле» в <a href="https://github.com/EvilAdmins/test/blob/main/docs/распиновка.md" style="color:var(--accent-blue);">распиновка.md</a>):</strong> К1 — клапан отбора НЗ №1, головы (IO10); К2 — клапан отбора НЗ №2, тело (IO11); К3 — клапан воды НО (IO16); К4 — клапан воды №2, резерв (IO47); К5 — зуммер 220 В (IO7); К6/К7 — «сухой контакт» COM/NO к клеммам «Разгон»/«Пауза» РМ-2м (IO1/IO2, напряжение от ESP32 не подаётся); К8 — резерв. Реле активны при НИЗКОМ уровне — перемычки S1–S8 установлены на LOW; клапаны и зуммер — 220 В через автоматический выключатель и УЗО.
+            </div>
         </div>
     </div>
 
