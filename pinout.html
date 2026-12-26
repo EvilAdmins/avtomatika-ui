@@ -1155,6 +1155,344 @@
                 <strong>Каналы модуля (раздел «Модуль реле» в <a href="https://github.com/EvilAdmins/test/blob/main/docs/распиновка.md" style="color:var(--accent-blue);">распиновка.md</a>):</strong> К1 — клапан отбора НЗ №1, головы (IO10); К2 — клапан отбора НЗ №2, тело (IO11); К3 — клапан воды НО (IO16); К4 — клапан воды №2, резерв (IO47); К5 — зуммер 220 В (IO7); К6/К7 — «сухой контакт» COM/NO к клеммам «Разгон»/«Пауза» РМ-2м (IO1/IO2, напряжение от ESP32 не подаётся); К8 — резерв. Реле активны при НИЗКОМ уровне — перемычки S1–S8 установлены на LOW; клапаны и зуммер — 220 В через автоматический выключатель и УЗО.
             </div>
         </div>
+
+        <div class="section-block">
+            <h2>1. База — плата расширения ESP32-S3-DevKitC-1: что куда подключается</h2>
+            <p class="section-desc">Схема — визуальная копия рисунка платы расширения с установленным ESP32-S3-DevKitC-1: чёрная плата, два клеммника по 22 контакта, модуль ESP32-S3-WROOM-1 (Wi-Fi + BLE 5.0), кнопки RST и BOOT, стабилизатор LDO, два USB-C, монтажные отверстия. Занятые пины соединены выносками с назначением: датчики DS18B20 / YF-S201 / давления, шины I2C и SPI, UART1 PZEM-004T, каналы модуля реле, РМ2м, резервы. Полная таблица пинов — вкладка <strong>«Общая распиновка»</strong> и <a href="https://github.com/EvilAdmins/test/blob/main/docs/распиновка.md" style="color:var(--accent-blue);">распиновка.md</a>; силовая часть — вкладка <strong>«Общая схема»</strong>.</p>
+            <div class="sch-wrap">
+<svg viewBox="0 0 1169 827" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Плата расширения с ESP32-S3-DevKitC-1 — визуальная копия рисунка платы: 22+22 контакта, модуль ESP32-S3-WROOM-1, кнопки RST/BOOT, два USB-C; занятые пины подписаны устройствами: DS18B20, YF-S201, давление, I2C, SPI, PZEM-004T, модуль реле, РМ2м, резервы">
+<title>Плата расширения ESP32-S3-DevKitC-1: занятые пины и подключения проекта</title>
+<rect x="0" y="0" width="1169" height="827" fill="#ffffff"/>
+<defs><linearGradient id="g42shield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d0d8de"/><stop offset="1" stop-color="#a3aeb8"/></linearGradient><linearGradient id="g42usb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset="1" stop-color="#b6c0c7"/></linearGradient><linearGradient id="g42hole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8ebee"/><stop offset="1" stop-color="#b9c2c9"/></linearGradient></defs>
+<text x="50" y="58" font-size="21" fill="#1c1c1c" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">Подключение</text>
+<text x="50" y="88" font-size="21" fill="#1c1c1c" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">платы расширения ESP32-S3-DevKitC-1</text>
+<text x="50" y="118" font-size="21" fill="#1c1c1c" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">в составе автоматики</text>
+<text x="50" y="148" font-size="21" fill="#1c1c1c" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">для ректификации</text>
+<rect x="380.0" y="165.0" width="479" height="612" rx="26" fill="#17181a" stroke="#0e0f11" stroke-width="2"/>
+<circle cx="392.5" cy="182.2" r="5.5" fill="url(#g42hole)" stroke="#3a3f44" stroke-width="1.4"/>
+<line x1="389.9" y1="180.7" x2="395.1" y2="183.7" stroke="#5f6a76" stroke-width="1.2"/>
+<circle cx="845.7" cy="182.2" r="5.5" fill="url(#g42hole)" stroke="#3a3f44" stroke-width="1.4"/>
+<line x1="843.1" y1="180.7" x2="848.3" y2="183.7" stroke="#5f6a76" stroke-width="1.2"/>
+<circle cx="392.5" cy="759.4" r="5.5" fill="url(#g42hole)" stroke="#3a3f44" stroke-width="1.4"/>
+<line x1="389.9" y1="757.9" x2="395.1" y2="760.9" stroke="#5f6a76" stroke-width="1.2"/>
+<circle cx="845.7" cy="759.4" r="5.5" fill="url(#g42hole)" stroke="#3a3f44" stroke-width="1.4"/>
+<line x1="843.1" y1="757.9" x2="848.3" y2="760.9" stroke="#5f6a76" stroke-width="1.2"/>
+<rect x="474.4" y="267.2" width="10.9" height="431.3" rx="2" fill="#080808"/>
+<rect x="750.5" y="267.2" width="10.9" height="431.3" rx="2" fill="#080808"/>
+<rect x="498.6" y="280.4" width="6.2" height="418.1" rx="2" fill="#cfa213"/>
+<rect x="732.6" y="280.4" width="7.8" height="418.1" rx="2" fill="#cfa213"/>
+<rect x="505.6" y="211.0" width="227.7" height="518.7" rx="8" fill="#1e2023" stroke="#2f3237" stroke-width="1.2"/>
+<rect x="526.6" y="181.4" width="184.9" height="32.7" rx="3" fill="#060c08"/>
+<path d="M534.4,204.2 h14.1 v-13 h14.1 v13 h14.1 v-13 h14.1 v13 h14.1 v-13 h14.1 v13 h14.1 v-13 h14.1 v13 h14.1 v-13 h14.1 v13 h14.1 v-13 h14.1 v13" fill="none" stroke="#c9a227" stroke-width="2.2"/>
+<rect x="522.0" y="225.1" width="194.2" height="124.8" rx="6" fill="url(#g42shield)" stroke="#7d8994" stroke-width="1.2"/>
+<text x="619.1" y="289.8" font-size="12.5" fill="#2a2f34" text-anchor="middle" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">ESP32-S3-WROOM-1</text>
+<text x="619.1" y="307.7" font-size="8.5" fill="#5a646e" text-anchor="middle" letter-spacing="1.5" font-family="Arial, 'Segoe UI', system-ui, sans-serif">Wi-Fi + BLE 5.0</text>
+<rect x="520.4" y="385.7" width="25.7" height="18" rx="3" fill="#232529" stroke="#8a8f94" stroke-width="1"/>
+<text x="533.1999999999999" y="398.0" font-size="6.5" fill="#cfd4d8" text-anchor="middle" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">LDO</text>
+<text x="638.4" y="398.4" font-size="7" fill="#f4f4f4" text-anchor="middle" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">RST</text>
+<rect x="628.0" y="404.5" width="17.9" height="18.7" rx="3" fill="#cfd8dd" stroke="#8d99a3" stroke-width="1.2"/>
+<text x="638.4" y="435.0" font-size="7" fill="#f4f4f4" text-anchor="middle" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">BOOT</text>
+<rect x="628.0" y="442.7" width="17.9" height="18.7" rx="3" fill="#cfd8dd" stroke="#8d99a3" stroke-width="1.2"/>
+<rect x="532.1" y="677.5" width="67.1" height="43.3" rx="5" fill="url(#g42usb)" stroke="#6a757f" stroke-width="1.2"/>
+<rect x="545.6" y="692.4" width="40" height="14" rx="2.5" fill="#232a30"/>
+<rect x="641.3" y="677.5" width="67.1" height="43.3" rx="5" fill="url(#g42usb)" stroke="#6a757f" stroke-width="1.2"/>
+<rect x="654.8" y="692.4" width="40" height="14" rx="2.5" fill="#232a30"/>
+<rect x="386.2" y="190.7" width="31.2" height="557.8" rx="3" fill="#4aa950" stroke="#33803a" stroke-width="1.5"/>
+<rect x="833.6" y="190.7" width="31.2" height="557.8" rx="3" fill="#4aa950" stroke="#33803a" stroke-width="1.5"/>
+<circle cx="401.8" cy="203.4" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="397.4" y1="202.0" x2="406.2" y2="204.8" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="203.4" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="844.8" y1="202.0" x2="853.6" y2="204.8" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="206.6" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">3.3V</text>
+<text x="820" y="206.6" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">GND</text>
+<circle cx="401.8" cy="228.7" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="399.9" y1="224.5" x2="403.7" y2="232.9" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="228.7" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="847.3" y1="224.5" x2="851.1" y2="232.9" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="231.9" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">3.3V</text>
+<text x="820" y="231.9" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">TX</text>
+<circle cx="401.8" cy="254.1" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="404.1" y1="250.1" x2="399.5" y2="258.1" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="254.1" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="851.5" y1="250.1" x2="846.9" y2="258.1" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="257.3" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">RST</text>
+<text x="820" y="257.3" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">RX</text>
+<circle cx="401.8" cy="279.4" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="398.3" y1="276.4" x2="405.3" y2="282.4" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="279.4" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="845.7" y1="276.4" x2="852.7" y2="282.4" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="282.6" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO4</text>
+<text x="820" y="282.6" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO1</text>
+<circle cx="401.8" cy="304.8" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="401.6" y1="300.2" x2="402.0" y2="309.4" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="304.8" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="849.0" y1="300.2" x2="849.4" y2="309.4" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="308.0" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO5</text>
+<text x="820" y="308.0" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO2</text>
+<circle cx="401.8" cy="330.1" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="405.8" y1="327.8" x2="397.8" y2="332.4" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="330.1" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="853.2" y1="327.8" x2="845.2" y2="332.4" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="333.3" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO6</text>
+<text x="820" y="333.3" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO42</text>
+<circle cx="401.8" cy="355.5" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="397.8" y1="353.2" x2="405.8" y2="357.8" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="355.5" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="845.2" y1="353.2" x2="853.2" y2="357.8" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="358.7" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO7</text>
+<text x="820" y="358.7" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO41</text>
+<circle cx="401.8" cy="380.9" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="402.6" y1="376.4" x2="401.0" y2="385.4" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="380.9" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="850.0" y1="376.4" x2="848.4" y2="385.4" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="384.1" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO15</text>
+<text x="820" y="384.1" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO40</text>
+<circle cx="401.8" cy="406.2" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="399.2" y1="402.4" x2="404.4" y2="410.0" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="406.2" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="846.6" y1="402.4" x2="851.8" y2="410.0" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="409.4" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO16</text>
+<text x="820" y="409.4" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO39</text>
+<circle cx="401.8" cy="431.6" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="397.2" y1="431.0" x2="406.4" y2="432.2" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="431.6" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="844.6" y1="431.0" x2="853.8" y2="432.2" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="434.8" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO17</text>
+<text x="820" y="434.8" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO38</text>
+<circle cx="401.8" cy="456.9" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="405.1" y1="453.6" x2="398.5" y2="460.2" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="456.9" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="852.5" y1="453.6" x2="845.9" y2="460.2" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="460.1" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO18</text>
+<text x="820" y="460.1" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO37</text>
+<circle cx="401.8" cy="482.3" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="400.6" y1="477.9" x2="403.0" y2="486.7" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="482.3" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="848.0" y1="477.9" x2="850.4" y2="486.7" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="485.5" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO8</text>
+<text x="820" y="485.5" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO36</text>
+<circle cx="401.8" cy="507.6" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="397.6" y1="505.7" x2="406.0" y2="509.5" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="507.6" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="845.0" y1="505.7" x2="853.4" y2="509.5" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="510.8" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO3</text>
+<text x="820" y="510.8" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO35</text>
+<circle cx="401.8" cy="533.0" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="403.0" y1="528.6" x2="400.6" y2="537.4" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="533.0" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="850.4" y1="528.6" x2="848.0" y2="537.4" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="536.2" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO46</text>
+<text x="820" y="536.2" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO0</text>
+<circle cx="401.8" cy="558.3" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="399.5" y1="554.3" x2="404.1" y2="562.3" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="558.3" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="846.9" y1="554.3" x2="851.5" y2="562.3" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="561.5" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO9</text>
+<text x="820" y="561.5" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO45</text>
+<circle cx="401.8" cy="583.7" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="397.4" y1="582.5" x2="406.2" y2="584.9" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="583.7" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="844.8" y1="582.5" x2="853.6" y2="584.9" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="586.9" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO10</text>
+<text x="820" y="586.9" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO48</text>
+<circle cx="401.8" cy="609.0" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="402.2" y1="604.4" x2="401.4" y2="613.6" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="609.0" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="849.6" y1="604.4" x2="848.8" y2="613.6" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="612.2" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO11</text>
+<text x="820" y="612.2" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO47</text>
+<circle cx="401.8" cy="634.4" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="398.5" y1="631.1" x2="405.1" y2="637.7" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="634.4" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="845.9" y1="631.1" x2="852.5" y2="637.7" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="637.6" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO12</text>
+<text x="820" y="637.6" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO21</text>
+<circle cx="401.8" cy="659.8" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="404.8" y1="656.3" x2="398.8" y2="663.3" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="659.8" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="852.2" y1="656.3" x2="846.2" y2="663.3" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="663.0" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO13</text>
+<text x="820" y="663.0" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO20</text>
+<circle cx="401.8" cy="685.1" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="400.2" y1="680.8" x2="403.4" y2="689.4" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="685.1" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="847.6" y1="680.8" x2="850.8" y2="689.4" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="688.3" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO14</text>
+<text x="820" y="688.3" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">IO19</text>
+<circle cx="401.8" cy="710.5" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="397.5" y1="708.9" x2="406.1" y2="712.1" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="710.5" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="844.9" y1="708.9" x2="853.5" y2="712.1" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="713.7" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">5V</text>
+<text x="820" y="713.7" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">GND</text>
+<circle cx="401.8" cy="735.8" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="401.4" y1="731.2" x2="402.2" y2="740.4" stroke="#6b7480" stroke-width="1.4"/>
+<circle cx="849.2" cy="735.8" r="6.9" fill="#d7dbdf" stroke="#5f6a76" stroke-width="1.2"/>
+<line x1="848.8" y1="731.2" x2="849.6" y2="740.4" stroke="#6b7480" stroke-width="1.4"/>
+<text x="424" y="739.0" font-size="9" fill="#f4f4f4" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">GND</text>
+<text x="820" y="739.0" font-size="9" fill="#f4f4f4" text-anchor="end" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">GND</text>
+<circle cx="386.2" cy="203.4" r="2.4" fill="#2b2bb8"/>
+<line x1="386.2" y1="203.4" x2="358" y2="203.4" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="358" y1="203.4" x2="358" y2="228" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="358" y1="228" x2="345" y2="228" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="386.2" cy="228.7" r="2.4" fill="#2b2bb8"/>
+<line x1="386.2" y1="228.7" x2="345" y2="228.7" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="386.2" cy="279.4" r="2.4" fill="#2b2bb8"/>
+<line x1="386.2" y1="279.4" x2="362" y2="279.4" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="362" y1="279.4" x2="362" y2="250" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="362" y1="250" x2="345" y2="250" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="386.2" cy="304.8" r="2.4" fill="#2b2bb8"/>
+<line x1="386.2" y1="304.8" x2="366" y2="304.8" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="366" y1="304.8" x2="366" y2="272" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="366" y1="272" x2="345" y2="272" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="386.2" cy="330.1" r="2.4" fill="#2b2bb8"/>
+<line x1="386.2" y1="330.1" x2="370" y2="330.1" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="370" y1="330.1" x2="370" y2="294" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="370" y1="294" x2="345" y2="294" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="386.2" cy="355.5" r="2.4" fill="#2b2bb8"/>
+<line x1="386.2" y1="355.5" x2="345" y2="355.5" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="386.2" cy="406.2" r="2.4" fill="#2b2bb8"/>
+<line x1="386.2" y1="406.2" x2="378" y2="406.2" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="378" y1="406.2" x2="378" y2="378" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="378" y1="378" x2="345" y2="378" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="386.2" cy="583.7" r="2.4" fill="#2b2bb8"/>
+<line x1="386.2" y1="583.7" x2="382" y2="583.7" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="382" y1="583.7" x2="382" y2="400" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="382" y1="400" x2="345" y2="400" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="386.2" cy="609.0" r="2.4" fill="#2b2bb8"/>
+<line x1="386.2" y1="609.0" x2="384" y2="609.0" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="384" y1="609.0" x2="384" y2="422" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="384" y1="422" x2="345" y2="422" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="386.2" cy="431.6" r="2.4" fill="#2b2bb8"/>
+<line x1="386.2" y1="431.6" x2="356" y2="431.6" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="356" y1="431.6" x2="356" y2="500" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="356" y1="500" x2="345" y2="500" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="386.2" cy="456.9" r="2.4" fill="#2b2bb8"/>
+<line x1="386.2" y1="456.9" x2="360" y2="456.9" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="360" y1="456.9" x2="360" y2="522" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="360" y1="522" x2="345" y2="522" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="386.2" cy="482.3" r="2.4" fill="#2b2bb8"/>
+<line x1="386.2" y1="482.3" x2="364" y2="482.3" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="364" y1="482.3" x2="364" y2="582" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="364" y1="582" x2="345" y2="582" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="386.2" cy="558.3" r="2.4" fill="#2b2bb8"/>
+<line x1="386.2" y1="558.3" x2="368" y2="558.3" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="368" y1="558.3" x2="368" y2="604" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="368" y1="604" x2="345" y2="604" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="386.2" cy="634.4" r="2.4" fill="#2b2bb8"/>
+<line x1="386.2" y1="634.4" x2="372" y2="634.4" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="372" y1="634.4" x2="372" y2="664" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="372" y1="664" x2="345" y2="664" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="386.2" cy="659.8" r="2.4" fill="#2b2bb8"/>
+<line x1="386.2" y1="659.8" x2="376" y2="659.8" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="376" y1="659.8" x2="376" y2="686" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="376" y1="686" x2="345" y2="686" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="386.2" cy="685.1" r="2.4" fill="#2b2bb8"/>
+<line x1="386.2" y1="685.1" x2="380" y2="685.1" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="380" y1="685.1" x2="380" y2="708" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="380" y1="708" x2="345" y2="708" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="386.2" cy="710.5" r="2.4" fill="#2b2bb8"/>
+<line x1="386.2" y1="710.5" x2="384" y2="710.5" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="384" y1="710.5" x2="384" y2="770" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="384" y1="770" x2="345" y2="770" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="386.2" cy="735.8" r="2.4" fill="#2b2bb8"/>
+<line x1="386.2" y1="735.8" x2="380" y2="735.8" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="380" y1="735.8" x2="380" y2="792" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="380" y1="792" x2="345" y2="792" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="864.8" cy="279.4" r="2.4" fill="#2b2bb8"/>
+<line x1="864.8" y1="279.4" x2="872" y2="279.4" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="872" y1="279.4" x2="872" y2="308" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="872" y1="308" x2="905" y2="308" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="864.8" cy="304.8" r="2.4" fill="#2b2bb8"/>
+<line x1="864.8" y1="304.8" x2="876" y2="304.8" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="876" y1="304.8" x2="876" y2="330" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="876" y1="330" x2="905" y2="330" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="864.8" cy="355.5" r="2.4" fill="#2b2bb8"/>
+<line x1="864.8" y1="355.5" x2="880" y2="355.5" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="880" y1="355.5" x2="880" y2="422" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="880" y1="422" x2="905" y2="422" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="864.8" cy="380.9" r="2.4" fill="#2b2bb8"/>
+<line x1="864.8" y1="380.9" x2="884" y2="380.9" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="884" y1="380.9" x2="884" y2="444" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="884" y1="444" x2="905" y2="444" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="864.8" cy="406.2" r="2.4" fill="#2b2bb8"/>
+<line x1="864.8" y1="406.2" x2="872" y2="406.2" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="872" y1="406.2" x2="872" y2="466" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="872" y1="466" x2="905" y2="466" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="864.8" cy="431.6" r="2.4" fill="#2b2bb8"/>
+<line x1="864.8" y1="431.6" x2="876" y2="431.6" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="876" y1="431.6" x2="876" y2="488" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="876" y1="488" x2="905" y2="488" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="864.8" cy="583.7" r="2.4" fill="#2b2bb8"/>
+<line x1="864.8" y1="583.7" x2="880" y2="583.7" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="880" y1="583.7" x2="880" y2="566" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="880" y1="566" x2="905" y2="566" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="864.8" cy="609.0" r="2.4" fill="#2b2bb8"/>
+<line x1="864.8" y1="609.0" x2="884" y2="609.0" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="884" y1="609.0" x2="884" y2="602" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="884" y1="602" x2="905" y2="602" stroke="#2b2bb8" stroke-width="1.4" stroke-dasharray="4,3"/>
+<rect x="25" y="190" width="320" height="118" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="37" y="208" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">Датчики и измерения</text>
+<text x="37" y="228" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">3.3V ×2</tspan> — питание датчиков 3,3 В</text>
+<text x="37" y="250" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO4</tspan> — DS18B20 ×4 (ТСА, куб, вода №1/№2)</text>
+<text x="37" y="272" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO5</tspan> — YF-S201: импульсы расхода воды</text>
+<text x="37" y="294" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO6</tspan> — датчик давления 0–3,3 В (куб)</text>
+<rect x="25" y="318" width="320" height="134" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="37" y="336" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">Модуль реле — силовые каналы</text>
+<text x="37" y="356" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO7</tspan> — К5: зуммер 220 В</text>
+<text x="37" y="378" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO16</tspan> — К3: клапан воды НО</text>
+<text x="37" y="400" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO10</tspan> — К1: клапан НЗ №1 «Головы»</text>
+<text x="37" y="422" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO11</tspan> — К2: клапан НЗ №2 «Тело»</text>
+<text x="37" y="440" font-size="9" fill="#666666" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">активный LOW · катушки 220 В — автомат + УЗО</text>
+<rect x="25" y="462" width="320" height="72" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="37" y="480" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">PZEM-004T — UART1 (мощность)</text>
+<text x="37" y="500" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO17</tspan> — RX ESP32 ← TX PZEM</text>
+<text x="37" y="522" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO18</tspan> — TX ESP32 → RX PZEM</text>
+<rect x="25" y="544" width="320" height="72" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="37" y="562" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">I2C — DS3231 RTC + AT24C32</text>
+<text x="37" y="582" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO8</tspan> — SDA (данные)</text>
+<text x="37" y="604" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO9</tspan> — SCL (тактирование)</text>
+<rect x="25" y="626" width="320" height="96" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="37" y="644" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">PT1000 и протечка</text>
+<text x="37" y="664" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO12</tspan> — CS EZ31865 №1 «Царга 1 (верх)»</text>
+<text x="37" y="686" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO13</tspan> — CS EZ31865 №2 «Царга 2 (низ)»</text>
+<text x="37" y="708" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO14</tspan> — протечка HD-38, зона 1</text>
+<rect x="25" y="732" width="320" height="74" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="37" y="750" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">Питание модулей</text>
+<text x="37" y="770" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">5V</tspan> — +5 В: реле DC+, PZEM, датчики</text>
+<text x="37" y="792" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">GND</tspan> — общий минус: реле DC−, GND общий</text>
+<rect x="905" y="270" width="240" height="104" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="917" y="288" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">РМ2м — режимы (сухой контакт)</text>
+<text x="917" y="308" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO1</tspan> — К6: «Разгон»</text>
+<text x="917" y="330" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO2</tspan> — К7: «Пауза»</text>
+<text x="917" y="350" font-size="9" fill="#666666" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">напряжение от ESP32 не подаётся;</text>
+<text x="917" y="362" font-size="9" fill="#666666" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">реле замыкает клеммы «+»/«Р», «+»/«В»</text>
+<rect x="905" y="384" width="240" height="134" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="917" y="402" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">SPI — общая шина (SD + PT1000)</text>
+<text x="917" y="422" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO41</tspan> — CS: MicroSD-карта</text>
+<text x="917" y="444" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO40</tspan> — MOSI: запись</text>
+<text x="917" y="466" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO39</tspan> — MISO: чтение</text>
+<text x="917" y="488" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO38</tspan> — SCK: тактирование</text>
+<text x="917" y="506" font-size="9" fill="#666666" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">та же шина — EZ31865 №1/№2 (PT1000)</text>
+<rect x="905" y="528" width="240" height="102" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="917" y="546" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">Резерв — в разработке</text>
+<text x="917" y="566" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO48</tspan> — «нюхач»: пары спирта (DO),</text>
+<text x="917" y="580" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">в разработке, дорого</text>
+<text x="917" y="602" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO47</tspan> — К4: клапан воды №2,</text>
+<text x="917" y="616" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">резерв — будущий проект</text>
+<rect x="640" y="36" width="505" height="110" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="652" y="54" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">Плата расширения — контроллер автоматики</text>
+<text x="652" y="80" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">ESP32-S3-DevKitC-1: Wi-Fi + BLE 5.0, два USB-C</text>
+<text x="652" y="98" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">вся электроника — БП 5 В / 2 А (или USB), GND общий</text>
+<text x="652" y="116" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">силовая часть 220 В — через модуль реле (К1…К7)</text>
+<text x="652" y="134" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">клапаны и зуммер — через автоматический выключатель + УЗО</text>
+<text x="50" y="818" font-size="11" fill="#8a8a8a" text-anchor="start" font-style="italic" font-family="Arial, 'Segoe UI', system-ui, sans-serif">Стилистика: плата расширения с установленным ESP32-S3-DevKitC-1 — рисунок платы проекта (22 + 22 контакта)</text>
+</svg>
+            </div>
+            <div class="callout-note">
+                <strong>Назначение занятых пинов (раздел «Силовые пины ESP32-S3» в <a href="https://github.com/EvilAdmins/test/blob/main/docs/распиновка.md" style="color:var(--accent-blue);">распиновка.md</a>):</strong> IO4 — шина DS18B20 (4 датчика: ТСА, куб, вода вых. №1/№2; подтяжка 4,7 кОм на адаптере); IO5 — YF-S201, импульсы расхода воды; IO6 — датчик давления 0–3,3 В (куб); IO7 — зуммер 220 В (К5); IO8/IO9 — I2C SDA/SCL: DS3231 RTC + AT24C32; IO10/IO11 — клапаны НЗ №1/№2 «Головы»/«Тело» (К1/К2); IO12/IO13 — CS EZ31865 №1/№2 (PT1000, «Царга 1 (верх)»/«Царга 2 (низ)», общая SPI); IO14 — лента протечки KonNaD → HD-38, зона 1 (внешняя подтяжка 100 кОм); IO16 — клапан воды НО (К3); IO17/IO18 — PZEM-004T, UART1 (RX/TX); IO1/IO2 — РМ2м «Разгон»/«Пауза» (К6/К7, сухой контакт COM/NO — напряжение от ESP32 не подаётся); IO41 — CS MicroSD; IO40/IO39/IO38 — SPI MOSI/MISO/SCK (общая шина с EZ31865); IO47 — резерв: клапан воды №2 (К4, в разработке); IO48 — резерв: «нюхач» паров спирта (в разработке); 3.3V ×2 — питание датчиков; 5V/GND — питание модулей (модуль реле DC+/DC−; БП 5 В / 2 А, GND общий).
+            </div>
+        </div>
     </div>
 
     <div id="tab-2" class="tab-panel">
