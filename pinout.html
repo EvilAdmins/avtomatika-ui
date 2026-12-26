@@ -561,8 +561,8 @@
                         </tr>
                         <tr>
                             <td class="pin-cell">GPIO47</td>
-                            <td>Резерв: клапан воды НО (второй) — будущий проект, в разработке (через модуль реле, канал 4)</td>
-                            <td>контакт зарезервирован за данной разработкой; прошивкой пока не используется</td>
+                            <td>Клапан воды НО (второй) — приобретён заказчиком (через модуль реле, канал 4)</td>
+                            <td>оборудование есть; прошивкой пока не используется</td>
                             <td><span class="node-tag">Клапаны/Упр. →</span></td>
                         </tr>
                         <tr>
@@ -818,9 +818,9 @@
                         </tr>
                         <tr>
                             <td><strong>Клапан воды НО (второй)</strong></td>
-                            <td class="pin-cell">GPIO47 (зарезервирован)</td>
+                            <td class="pin-cell">GPIO47</td>
                             <td>Модуль реле, канал 4</td>
-                            <td>Будущий проект, в разработке. Контакт зарезервирован за этой разработкой и для другого оборудования не используется; в прошивке (<code>config.h</code>) пока не описан.</td>
+                            <td>Оборудование приобретено заказчиком (Сессия 44, 2026-12-26). В прошивке (<code>config.h</code>) пока не описан.</td>
                         </tr>
                         <tr>
                             <td><strong>Зуммер</strong></td>
@@ -1425,7 +1425,7 @@
 <rect x="422" y="384" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
 <rect x="442" y="390" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
 <text x="530.0" y="212" font-size="8.5" fill="#1c1c1c" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">К4 · клапан воды</text>
-<text x="530.0" y="224" font-size="8" fill="#666666" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">№2 · резерв · 220 В</text>
+<text x="530.0" y="224" font-size="8" fill="#666666" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">№2 · 220 В</text>
 <text x="497" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NO</text>
 <text x="530" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">COM</text>
 <text x="563" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NC</text>
@@ -1608,7 +1608,7 @@
 </svg>
             </div>
             <div class="callout-note">
-                <strong>Как читать схему (Сессия 41, 2026-12-26):</strong> <span style="color:#1e7a33;font-weight:700;">Входы IN1…IN8</span> — сигналы от ESP32-S3 через оптопары (подписи IO1…IO47 под клеммами); реле включается при НИЗКОМ уровне — перемычки S1–S4 и S5–S8 установлены на LOW. <span style="color:#b5442b;font-weight:700;">Контакты реле</span> (NO / COM / NC): К1 — клапан отбора НЗ №1, головы (IO10); К2 — клапан №2, тело (IO11); К3 — клапан воды НО (IO16); К4 — клапан воды №2, резерв (IO47); К5 — зуммер 220 В (IO7); К6/К7 — «сухой контакт» COM/NO к клеммам «Разгон»/«Пауза» РМ-2м (IO1/IO2, напряжение от ESP32 не подаётся); К8 — резерв. Клапаны и зуммер — 220 В через автоматический выключатель и УЗО; на катушки клапанов предусмотрены RC-снабберы/варисторы. Питание модуля: DC+ = +5 В (БП 5 В / 2 А), DC− = GND; каналы 1–7 заняты, 8 — резерв.
+                <strong>Как читать схему (Сессия 41, 2026-12-26):</strong> <span style="color:#1e7a33;font-weight:700;">Входы IN1…IN8</span> — сигналы от ESP32-S3 через оптопары (подписи IO1…IO47 под клеммами); реле включается при НИЗКОМ уровне — перемычки S1–S4 и S5–S8 установлены на LOW. <span style="color:#b5442b;font-weight:700;">Контакты реле</span> (NO / COM / NC): К1 — клапан отбора НЗ №1, головы (IO10); К2 — клапан №2, тело (IO11); К3 — клапан воды НО (IO16); К4 — клапан воды №2 (IO47); К5 — зуммер 220 В (IO7); К6/К7 — «сухой контакт» COM/NO к клеммам «Разгон»/«Пауза» РМ-2м (IO1/IO2, напряжение от ESP32 не подаётся); К8 — резерв. Клапаны и зуммер — 220 В через автоматический выключатель и УЗО; на катушки клапанов предусмотрены RC-снабберы/варисторы. Питание модуля: DC+ = +5 В (БП 5 В / 2 А), DC− = GND; каналы 1–7 заняты, 8 — резерв.
             </div>
         </div>
     </div>
@@ -1701,7 +1701,7 @@
 <rect x="422" y="384" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
 <rect x="442" y="390" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
 <text x="530.0" y="212" font-size="8.5" fill="#1c1c1c" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">К4 · клапан воды</text>
-<text x="530.0" y="224" font-size="8" fill="#666666" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">№2 · резерв · 220 В</text>
+<text x="530.0" y="224" font-size="8" fill="#666666" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">№2 · 220 В</text>
 <text x="497" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NO</text>
 <text x="530" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">COM</text>
 <text x="563" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NC</text>
@@ -1884,7 +1884,7 @@
 </svg>
             </div>
             <div class="callout-note">
-                <strong>Каналы модуля (раздел «Модуль реле» в <a href="https://github.com/EvilAdmins/test/blob/main/docs/распиновка.md" style="color:var(--accent-blue);">распиновка.md</a>):</strong> К1 — клапан отбора НЗ №1, головы (IO10); К2 — клапан отбора НЗ №2, тело (IO11); К3 — клапан воды НО (IO16); К4 — клапан воды №2, резерв (IO47); К5 — зуммер 220 В (IO7); К6/К7 — «сухой контакт» COM/NO к клеммам «Разгон»/«Пауза» РМ-2м (IO1/IO2, напряжение от ESP32 не подаётся); К8 — резерв. Реле активны при НИЗКОМ уровне — перемычки S1–S8 установлены на LOW; клапаны и зуммер — 220 В через автоматический выключатель и УЗО.
+                <strong>Каналы модуля (раздел «Модуль реле» в <a href="https://github.com/EvilAdmins/test/blob/main/docs/распиновка.md" style="color:var(--accent-blue);">распиновка.md</a>):</strong> К1 — клапан отбора НЗ №1, головы (IO10); К2 — клапан отбора НЗ №2, тело (IO11); К3 — клапан воды НО (IO16); К4 — клапан воды №2 (IO47); К5 — зуммер 220 В (IO7); К6/К7 — «сухой контакт» COM/NO к клеммам «Разгон»/«Пауза» РМ-2м (IO1/IO2, напряжение от ESP32 не подаётся); К8 — резерв. Реле активны при НИЗКОМ уровне — перемычки S1–S8 установлены на LOW; клапаны и зуммер — 220 В через автоматический выключатель и УЗО.
             </div>
         </div>
 
@@ -2207,11 +2207,11 @@
 <text x="917" y="488" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO38</tspan> — SCK: тактирование</text>
 <text x="917" y="506" font-size="9" fill="#666666" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">та же шина — EZ31865 №1/№2 (PT1000)</text>
 <rect x="905" y="528" width="240" height="102" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
-<text x="917" y="546" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">Резерв — в разработке</text>
+<text x="917" y="546" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">Не задействовано в прошивке</text>
 <text x="917" y="566" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO48</tspan> — «нюхач»: пары спирта (DO),</text>
 <text x="917" y="580" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">в разработке, дорого</text>
 <text x="917" y="602" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO47</tspan> — К4: клапан воды №2,</text>
-<text x="917" y="616" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">резерв — будущий проект</text>
+<text x="917" y="616" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">оборудование есть (Сессия 44)</text>
 <rect x="640" y="36" width="505" height="110" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
 <text x="652" y="54" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">Плата расширения — контроллер автоматики</text>
 <text x="652" y="80" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">ESP32-S3-DevKitC-1: Wi-Fi + BLE 5.0, два USB-C</text>
@@ -2222,7 +2222,7 @@
 </svg>
             </div>
             <div class="callout-note">
-                <strong>Назначение занятых пинов (раздел «Силовые пины ESP32-S3» в <a href="https://github.com/EvilAdmins/test/blob/main/docs/распиновка.md" style="color:var(--accent-blue);">распиновка.md</a>):</strong> IO4 — шина DS18B20 (4 датчика: ТСА, куб, вода вых. №1/№2; подтяжка 4,7 кОм на адаптере); IO5 — YF-S201, импульсы расхода воды; IO6 — датчик давления 0–3,3 В (куб); IO7 — зуммер 220 В (К5); IO8/IO9 — I2C SDA/SCL: DS3231 RTC + AT24C32; IO10/IO11 — клапаны НЗ №1/№2 «Головы»/«Тело» (К1/К2); IO12/IO13 — CS EZ31865 №1/№2 (PT1000, «Царга 1 (верх)»/«Царга 2 (низ)», общая SPI); IO14 — лента протечки KonNaD → HD-38, зона 1 (внешняя подтяжка 100 кОм); IO16 — клапан воды НО (К3); IO17/IO18 — PZEM-004T, UART1 (RX/TX); IO1/IO2 — РМ2м «Разгон»/«Пауза» (К6/К7, сухой контакт COM/NO — напряжение от ESP32 не подаётся); IO41 — CS MicroSD; IO40/IO39/IO38 — SPI MOSI/MISO/SCK (общая шина с EZ31865); IO47 — резерв: клапан воды №2 (К4, в разработке); IO48 — резерв: «нюхач» паров спирта (в разработке); 3.3V ×2 — питание датчиков; 5V/GND — питание модулей (модуль реле DC+/DC−; БП 5 В / 2 А, GND общий).
+                <strong>Назначение занятых пинов (раздел «Силовые пины ESP32-S3» в <a href="https://github.com/EvilAdmins/test/blob/main/docs/распиновка.md" style="color:var(--accent-blue);">распиновка.md</a>):</strong> IO4 — шина DS18B20 (4 датчика: ТСА, куб, вода вых. №1/№2; подтяжка 4,7 кОм на адаптере); IO5 — YF-S201, импульсы расхода воды; IO6 — датчик давления 0–3,3 В (куб); IO7 — зуммер 220 В (К5); IO8/IO9 — I2C SDA/SCL: DS3231 RTC + AT24C32; IO10/IO11 — клапаны НЗ №1/№2 «Головы»/«Тело» (К1/К2); IO12/IO13 — CS EZ31865 №1/№2 (PT1000, «Царга 1 (верх)»/«Царга 2 (низ)», общая SPI); IO14 — лента протечки KonNaD → HD-38, зона 1 (внешняя подтяжка 100 кОм); IO16 — клапан воды НО (К3); IO17/IO18 — PZEM-004T, UART1 (RX/TX); IO1/IO2 — РМ2м «Разгон»/«Пауза» (К6/К7, сухой контакт COM/NO — напряжение от ESP32 не подаётся); IO41 — CS MicroSD; IO40/IO39/IO38 — SPI MOSI/MISO/SCK (общая шина с EZ31865); IO47 — клапан воды №2 (К4, оборудование есть, прошивкой пока не используется); IO48 — резерв: «нюхач» паров спирта (в разработке); 3.3V ×2 — питание датчиков; 5V/GND — питание модулей (модуль реле DC+/DC−; БП 5 В / 2 А, GND общий).
             </div>
         </div>
     </div>
