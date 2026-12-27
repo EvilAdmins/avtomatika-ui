@@ -2235,10 +2235,36 @@
     </div>
 
     <div id="tab-3" class="tab-panel">
-        <div class="empty-state">
-            <h3>3. Клапаны и управление</h3>
-            <p>Вся информация по клапанам и зуммеру перенесена во вкладку <strong>«Общая распиновка»</strong>.</p>
-        </div>
+<style>#clvwrap{--bg:#f2f5f9;--card:#ffffff;--fg:#1e2a3a;--muted:#5b6b7d;--brd:#d7dfe8;--used:#2563eb;--gold:#d99a06;--panel:#1c2735}
+#clvwrap *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Segoe UI,Arial,sans-serif}
+#clvwrap{background:var(--bg);color:var(--fg);padding:24px;max-width:1150px;margin:0 auto;font-size:15px;line-height:1.45}
+#clvwrap h1{font-size:1.4rem}
+#clvwrap .sub{color:var(--muted);font-size:.85rem;margin:4px 0 18px}
+#clvwrap .card{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:16px;margin-bottom:16px}
+#clvwrap .card h2{font-size:1.02rem;margin-bottom:4px}
+#clvwrap .note{font-size:.8rem;color:var(--muted);margin-top:8px}
+#clvwrap .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--brd);border-radius:10px;margin:6px 0;background:#fbfcfe}
+#clvwrap .row b{min-width:150px;display:inline-block}
+#clvwrap .row .gpio{color:var(--used);font-weight:700}
+#clvwrap .nz{color:#1d4ed8;font-weight:700}
+#clvwrap .no{color:#15803d;font-weight:700}
+#clvwrap .footer{font-size:.78rem;color:var(--muted);margin-top:8px}</style>
+<div id="clvwrap">
+<h1>Клапаны и управление — уровни и типы клапанов</h1>
+<div class="sub">Модуль реле 8 каналов, катушки 220 В · триггер модуля — «высокий уровень» (активный HIGH) · Сессия 40, 2026-12-27</div>
+
+<div class="card"><h2>Типы клапанов и безопасное состояние</h2>
+<div class="note">Решение заказчика 2026-12-27: перемычка триггера модуля реле — «высокий уровень» (активный HIGH): GPIO в HIGH — реле включено, GPIO в LOW — выключено. При загрузке/сбросе ESP32 пины в LOW — все реле обесточены, состояние безопасно.</div>
+  <div class="row"><b>Клапан отбора №1</b><span class="gpio">кан.1 · GPIO10</span><span class="nz">НЗ — без питания ЗАКРЫТ</span></div>
+  <div class="row"><b>Клапан отбора №2</b><span class="gpio">кан.2 · GPIO11</span><span class="nz">НЗ — без питания ЗАКРЫТ</span></div>
+  <div class="row"><b>Клапан воды</b><span class="gpio">кан.3 · GPIO16</span><span class="no">НО — без питания ОТКРЫТ</span></div>
+  <div class="row"><b>Клапан воды №2</b><span class="gpio">кан.4 · GPIO47</span><span class="no">НО — резерв (в разработке)</span></div>
+  <div class="row"><b>Зуммер 220 В</b><span class="gpio">кан.5 · GPIO7</span><span>без питания молчит</span></div>
+<div class="note">Отбор — нормально закрытые клапаны (авария/перезагрузка → отбор закрыт); вода — нормально открытый (авария → вода охлаждает колонну). В прошивке (config.h): VALVE_OPEN_STATE = HIGH (НЗ), WATER_VALVE_POWER_STATE = HIGH (НО); команды РМ2м — HIGH = контакт замкнут (кан.6/7, GPIO1/2).</div>
+</div>
+
+<div class="footer">Сессия 40 (2026-12-27): триггер модуля реле — HIGH (перемычка физически в «высоком уровне»); пометка НЗ/НО по решению заказчика</div>
+</div>
     </div>
 
     <div id="tab-4" class="tab-panel">
