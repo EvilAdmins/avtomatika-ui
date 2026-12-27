@@ -526,13 +526,13 @@
                         <tr>
                             <td class="pin-cell">GPIO14</td>
                             <td>Лента протечки KonNaD → HD-38 (DO) — зона 1 (внешняя подтяжка 100 кОм к 3,3 В)</td>
-                            <td>периметр основания колонны: вода — аварийный стоп</td>
+                            <td>периметр основания колонны: вода → перекрытие клапаном воды №2 (GPIO47) до «Снять аварию»</td>
                             <td><span class="node-tag">Пролив →</span></td>
                         </tr>
                         <tr>
                             <td class="pin-cell">GPIO16</td>
-                            <td>Клапан воды НО (через модуль реле, канал 3)</td>
-                            <td>перекрытие воды по аварии</td>
+                            <td>Клапан воды №1 НО (через модуль реле, канал 3)</td>
+                            <td>регулировка температуры воды на выходе (термостат/ручной); при проливе НЕ затрагивается</td>
                             <td><span class="node-tag">Клапаны/Упр. →</span></td>
                         </tr>
                         <tr>
@@ -561,8 +561,8 @@
                         </tr>
                         <tr>
                             <td class="pin-cell">GPIO47</td>
-                            <td>Клапан воды НО (второй) — приобретён заказчиком (через модуль реле, канал 4)</td>
-                            <td>оборудование есть; прошивкой пока не используется</td>
+                            <td>Клапан воды №2 НО (через модуль реле, канал 4)</td>
+                            <td>перекрытие подачи воды при проливе (GPIO14) и по «Аварийному стопу»; держит до «Снять аварию»</td>
                             <td><span class="node-tag">Клапаны/Упр. →</span></td>
                         </tr>
                         <tr>
@@ -592,7 +592,7 @@
                             <text x="108" y="84">GPIO6 · Давление</text>
                             <text x="108" y="100">GPIO7 · Зуммер</text>
                             <text x="108" y="116">GPIO15 · свободен</text>
-                            <text x="108" y="132">GPIO16 · Клапан воды</text>
+                            <text x="108" y="132">GPIO16 · Клапан воды №1</text>
                             <text x="108" y="148">GPIO17/18 · PZEM UART</text>
                         </g>
                         <!-- Right pins -->
@@ -740,7 +740,7 @@
                 </table>
             </div>
             <div class="callout-note">
-                <strong>Важно:</strong> плавную стабилизацию/регулировку мощности выполняет сам РМ2м (ручная уставка или его штатная автоматика). Нагрузку (ТЭН до ~3 кВт) коммутировать только через силовые клеммы РМ2м; питание сети подавать через автоматический выключатель и УЗО. РМ2м принимает команды сухим контактом: к клеммам подключаются контакты реле COM/NO — как обычное замыкание контактов; напряжение от ESP32 на клеммы РМ2м НЕ подаётся (ESP32 отделён встроенными оптопарами входов модуля реле; триггер — «низкий уровень»: команда = LOW на вход IN6/IN7). Питание РМ2м — от сети 220 В, отдельный блок питания не нужен (решение заказчика 2026-12-24).
+                <strong>Важно:</strong> плавную стабилизацию/регулировку мощности выполняет сам РМ2м (ручная уставка или его штатная автоматика). Нагрузку (ТЭН до ~3 кВт) коммутировать только через силовые клеммы РМ2м; питание сети подавать через автоматический выключатель и УЗО. РМ2м принимает команды сухим контактом: к клеммам подключаются контакты реле COM/NO — как обычное замыкание контактов; напряжение от ESP32 на клеммы РМ2м НЕ подаётся (ESP32 отделён встроенными оптопарами входов модуля реле; триггер — «высокий уровень», перемычки на H: команда = HIGH на вход IN6/IN7). Питание РМ2м — от сети 220 В, отдельный блок питания не нужен (решение заказчика 2026-12-24).
             </div>
 
             <h3>Модуль PZEM-004T v3 → ESP32-S3 (UART1)</h3>
@@ -802,25 +802,25 @@
                             <td><strong>Клапан отбора №1 (головы)</strong></td>
                             <td class="pin-cell">GPIO10</td>
                             <td>Модуль реле, канал 1 (катушка 220 В)</td>
-                            <td>Нормально закрытый (НЗ). Узел на царге пастеризации. <code>LOW</code> = катушка под напряжением, клапан открыт (триггер «низкий уровень»).</td>
+                            <td>Нормально закрытый (НЗ). Узел на царге пастеризации. <code>HIGH</code> = катушка под напряжением, клапан открыт (триггер «высокий уровень», перемычки на H).</td>
                         </tr>
                         <tr>
                             <td><strong>Клапан отбора №2 (тело)</strong></td>
                             <td class="pin-cell">GPIO11</td>
                             <td>Модуль реле, канал 2 (катушка 220 В)</td>
-                            <td>Нормально закрытый (НЗ). Узел над основной царгой. <code>LOW</code> = катушка под напряжением, клапан открыт (триггер «низкий уровень»).</td>
+                            <td>Нормально закрытый (НЗ). Узел над основной царгой. <code>HIGH</code> = катушка под напряжением, клапан открыт (триггер «высокий уровень», перемычки на H).</td>
                         </tr>
                         <tr>
                             <td><strong>Клапан воды охлаждения (НО)</strong></td>
                             <td class="pin-cell">GPIO16</td>
                             <td>Модуль реле, канал 3 (катушка 220 В)</td>
-                            <td>Нормально открытый (НО): без питания клапан ОТКРЫТ; при аварии питание катушки снимается — вода открыта (защита охлаждения).</td>
+                            <td>Нормально открытый (НО): без питания клапан ОТКРЫТ; регулирует температуру воды на выходе (термостат/ручной). При аварии (кроме пролива) питание катушки снимается — вода открыта (защита охлаждения); при проливе НЕ затрагивается.</td>
                         </tr>
                         <tr>
-                            <td><strong>Клапан воды НО (второй)</strong></td>
+                            <td><strong>Клапан воды №2 НО</strong></td>
                             <td class="pin-cell">GPIO47</td>
                             <td>Модуль реле, канал 4</td>
-                            <td>Оборудование приобретено заказчиком (Сессия 44, 2026-12-26). В прошивке (<code>config.h</code>) пока не описан.</td>
+                            <td>Перекрывает подачу воды при проливе (GPIO14) и по «Аварийному стопу»; перекрытие держится до «Снять аварию» (прошивка Сессии 45, <code>config.h</code>: <code>PIN_WATER_VALVE_2</code>; оборудование приобретено заказчиком, Сессия 44).</td>
                         </tr>
                         <tr>
                             <td><strong>Зуммер</strong></td>
@@ -832,7 +832,7 @@
                 </table>
             </div>
             <div class="callout-note">
-                <strong>Безопасность НЗ-логики клапанов:</strong> нет питания на катушке (авария, перезагрузка контроллера, пропадание воды или электричества) = нормально закрытые клапаны автоматически перекрывают отбор. На каждый клапан предусмотрен RC-снаббер или варистор (защита от импульсных помех при коммутации катушки). Уровень триггера модуля — «низкий» (активный LOW): GPIO в LOW — реле включено; при загрузке/сбросе ESP32 каналы выключены — НЗ-клапаны закрыты (безопасно). В прошивке (<code>config.h</code>) активный уровень каналов — LOW.
+                <strong>Безопасность НЗ-логики клапанов:</strong> нет питания на катушке (авария, перезагрузка контроллера, пропадание воды или электричества) = нормально закрытые клапаны автоматически перекрывают отбор. На каждый клапан предусмотрен RC-снаббер или варистор (защита от импульсных помех при коммутации катушки). Уровень триггера модуля — «высокий» (активный HIGH, перемычки S1–S8 переставить на H — исправление ошибки Сессии 30, подтверждено заказчиком 2026-12-27): GPIO в HIGH — реле включено; при загрузке/сбросе ESP32 пины высокоимпедансны, каналы выключены — НЗ-клапаны закрыты (безопасно). В прошивке (<code>config.h</code>) активный уровень каналов — HIGH. До подачи 220 В прокликать все каналы через веб-морду (проверка перемычек H).
             </div>
         </div>
 
@@ -1056,7 +1056,7 @@
                 <li>Подключить проводами Dupont «мама–мама» HD-38 к плате расширения: «+» → <code>3V3</code>, «−» → <code>GND</code>, «DO» → <code>GPIO14</code>, «AO» → <strong>не подключать</strong>.</li>
             </ol>
             <div class="callout-note">
-                <strong>Стендовая проверка:</strong> 1) Сухая лента → плитка «сухо»; 2) Капля воды на ленту → через ~0,5 с «ВОДА!» и аварийный стоп; 3) Подстроить чувствительность синим подстроечником на HD-38; 4) Просушить ленту → нажать кнопку «Стоп» → флаг тревоги <code>leak1</code> сброшен.
+                <strong>Стендовая проверка:</strong> 1) Сухая лента → плитка «сухо»; 2) Капля воды на ленту → через ~0,5 с «ВОДА!», клапан воды №2 (GPIO47) перекрывает подачу воды; 3) Подстроить чувствительность синим подстроечником на HD-38; 4) Просушить ленту → нажать «Снять аварию» → тревога снята, процесс перезапускается (разгон → стабилизация → доаварийная фаза отбора).
             </div>
         </div>
 
@@ -1352,8 +1352,8 @@
 <text x="50" y="148" font-size="21" fill="#1c1c1c" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">для ректификации</text>
 <rect x="520" y="36" width="460" height="112" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
 <text x="532" y="58" font-size="13" fill="#1c1c1c" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">Управление — от ESP32-S3 (плата расширения)</text>
-<text x="532" y="78" font-size="11" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">реле активны при НИЗКОМ уровне (активный LOW): GPIO в LOW —</text>
-<text x="532" y="94" font-size="11" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">реле включено; GPIO в HIGH, при загрузке/сбросе — выключено</text>
+<text x="532" y="78" font-size="11" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">реле активны при ВЫСОКОМ уровне (перемычки на H): GPIO в HIGH —</text>
+<text x="532" y="94" font-size="11" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">реле включено; GPIO в LOW, при загрузке/сбросе (Hi-Z) — выключено</text>
 <text x="532" y="110" font-size="10.5" fill="#666666" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">уровни триггера: 0–1,5 В — LOW, 3–5 В — HIGH (ток 3–5 мА)</text>
 <text x="532" y="126" font-size="10.5" fill="#666666" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">питание модуля: 5 В — покой 5 мА, максимум 190 мА; каналы 6/7 — сухой контакт</text>
 <text x="585" y="196" font-size="12.5" fill="#1c1c1c" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">Релейные выходы — контакты реле NO / COM / NC · 10 А 250 В AC / 30 В DC</text>
@@ -1402,7 +1402,7 @@
 <circle cx="299" cy="388" r="3.5" fill="#e03131" stroke="#8f1f1f" stroke-width="1"/>
 <rect x="313" y="384" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
 <rect x="333" y="390" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
-<text x="421.0" y="212" font-size="8.5" fill="#1c1c1c" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">К3 · клапан воды</text>
+<text x="421.0" y="212" font-size="8.5" fill="#1c1c1c" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">К3 · клапан воды №1</text>
 <text x="421.0" y="224" font-size="8" fill="#666666" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">НО · 220 В</text>
 <text x="388" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NO</text>
 <text x="421" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">COM</text>
@@ -1424,7 +1424,7 @@
 <circle cx="408" cy="388" r="3.5" fill="#e03131" stroke="#8f1f1f" stroke-width="1"/>
 <rect x="422" y="384" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
 <rect x="442" y="390" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
-<text x="530.0" y="212" font-size="8.5" fill="#1c1c1c" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">К4 · клапан воды</text>
+<text x="530.0" y="212" font-size="8.5" fill="#1c1c1c" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">К4 · клапан воды №2</text>
 <text x="530.0" y="224" font-size="8" fill="#666666" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">№2 · 220 В</text>
 <text x="497" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NO</text>
 <text x="530" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">COM</text>
@@ -1593,7 +1593,7 @@
 <text x="72" y="584" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">Триггер каналов 1–4</text>
 <text x="72" y="604" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">джампер S1–S4 — выбор уровня</text>
 <text x="72" y="620" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">Low / High; в проекте установлен</text>
-<text x="72" y="636" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">LOW — активный низкий уровень</text>
+<text x="72" y="636" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">HIGH — активный высокий уровень (на H)</text>
 <rect x="430" y="560" width="310" height="96" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
 <text x="442" y="584" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">Питание и сигналы</text>
 <text x="442" y="604" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">DC+ ← +5 В (БП 5 В / 2 А), DC− ← GND</text>
@@ -1628,8 +1628,8 @@
 <text x="50" y="148" font-size="21" fill="#1c1c1c" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">для ректификации</text>
 <rect x="520" y="36" width="460" height="112" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
 <text x="532" y="58" font-size="13" fill="#1c1c1c" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">Управление — от ESP32-S3 (плата расширения)</text>
-<text x="532" y="78" font-size="11" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">реле активны при НИЗКОМ уровне (активный LOW): GPIO в LOW —</text>
-<text x="532" y="94" font-size="11" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">реле включено; GPIO в HIGH, при загрузке/сбросе — выключено</text>
+<text x="532" y="78" font-size="11" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">реле активны при ВЫСОКОМ уровне (перемычки на H): GPIO в HIGH —</text>
+<text x="532" y="94" font-size="11" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">реле включено; GPIO в LOW, при загрузке/сбросе (Hi-Z) — выключено</text>
 <text x="532" y="110" font-size="10.5" fill="#666666" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">уровни триггера: 0–1,5 В — LOW, 3–5 В — HIGH (ток 3–5 мА)</text>
 <text x="532" y="126" font-size="10.5" fill="#666666" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">питание модуля: 5 В — покой 5 мА, максимум 190 мА; каналы 6/7 — сухой контакт</text>
 <text x="585" y="196" font-size="12.5" fill="#1c1c1c" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">Релейные выходы — контакты реле NO / COM / NC · 10 А 250 В AC / 30 В DC</text>
@@ -1678,7 +1678,7 @@
 <circle cx="299" cy="388" r="3.5" fill="#e03131" stroke="#8f1f1f" stroke-width="1"/>
 <rect x="313" y="384" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
 <rect x="333" y="390" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
-<text x="421.0" y="212" font-size="8.5" fill="#1c1c1c" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">К3 · клапан воды</text>
+<text x="421.0" y="212" font-size="8.5" fill="#1c1c1c" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">К3 · клапан воды №1</text>
 <text x="421.0" y="224" font-size="8" fill="#666666" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">НО · 220 В</text>
 <text x="388" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NO</text>
 <text x="421" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">COM</text>
@@ -1700,7 +1700,7 @@
 <circle cx="408" cy="388" r="3.5" fill="#e03131" stroke="#8f1f1f" stroke-width="1"/>
 <rect x="422" y="384" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
 <rect x="442" y="390" width="13" height="7" fill="#d8d3c8" stroke="#9a938a" stroke-width="0.8"/>
-<text x="530.0" y="212" font-size="8.5" fill="#1c1c1c" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">К4 · клапан воды</text>
+<text x="530.0" y="212" font-size="8.5" fill="#1c1c1c" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">К4 · клапан воды №2</text>
 <text x="530.0" y="224" font-size="8" fill="#666666" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">№2 · 220 В</text>
 <text x="497" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">NO</text>
 <text x="530" y="242" font-size="8" fill="#f4f4f4" text-anchor="middle" font-family="Arial, 'Segoe UI', system-ui, sans-serif">COM</text>
@@ -1869,7 +1869,7 @@
 <text x="72" y="584" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">Триггер каналов 1–4</text>
 <text x="72" y="604" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">джампер S1–S4 — выбор уровня</text>
 <text x="72" y="620" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">Low / High; в проекте установлен</text>
-<text x="72" y="636" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">LOW — активный низкий уровень</text>
+<text x="72" y="636" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">HIGH — активный высокий уровень (на H)</text>
 <rect x="430" y="560" width="310" height="96" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
 <text x="442" y="584" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif" font-weight="700">Питание и сигналы</text>
 <text x="442" y="604" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">DC+ ← +5 В (БП 5 В / 2 А), DC− ← GND</text>
@@ -2172,10 +2172,10 @@
 <rect x="25" y="318" width="320" height="134" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
 <text x="37" y="336" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">Модуль реле — силовые каналы</text>
 <text x="37" y="356" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO7</tspan> — К5: зуммер 220 В</text>
-<text x="37" y="378" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO16</tspan> — К3: клапан воды НО</text>
+<text x="37" y="378" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO16</tspan> — К3: клапан воды №1 НО</text>
 <text x="37" y="400" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO10</tspan> — К1: клапан НЗ №1 «Головы»</text>
 <text x="37" y="422" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO11</tspan> — К2: клапан НЗ №2 «Тело»</text>
-<text x="37" y="440" font-size="9" fill="#666666" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">активный LOW · катушки 220 В — автомат + УЗО</text>
+<text x="37" y="440" font-size="9" fill="#666666" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif">активный HIGH (перемычки на H) · катушки 220 В — автомат + УЗО</text>
 <rect x="25" y="462" width="320" height="72" fill="#ffffff" rx="6" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,4"/>
 <text x="37" y="480" font-size="12.5" fill="#1c1c1c" text-anchor="start" font-weight="700" font-family="Arial, 'Segoe UI', system-ui, sans-serif">PZEM-004T — UART1 (мощность)</text>
 <text x="37" y="500" font-size="10.5" fill="#333333" text-anchor="start" font-family="Arial, 'Segoe UI', system-ui, sans-serif"><tspan font-weight="700" fill="#1c1c1c">IO17</tspan> — RX ESP32 ← TX PZEM</text>
@@ -2222,7 +2222,7 @@
 </svg>
             </div>
             <div class="callout-note">
-                <strong>Назначение занятых пинов (раздел «Силовые пины ESP32-S3» в <a href="https://github.com/EvilAdmins/test/blob/main/docs/распиновка.md" style="color:var(--accent-blue);">распиновка.md</a>):</strong> IO4 — шина DS18B20 (4 датчика: ТСА, куб, вода вых. №1/№2; подтяжка 4,7 кОм на адаптере); IO5 — YF-S201, импульсы расхода воды; IO6 — датчик давления 0–3,3 В (куб); IO7 — зуммер 220 В (К5); IO8/IO9 — I2C SDA/SCL: DS3231 RTC + AT24C32; IO10/IO11 — клапаны НЗ №1/№2 «Головы»/«Тело» (К1/К2); IO12/IO13 — CS EZ31865 №1/№2 (PT1000, «Царга 1 (верх)»/«Царга 2 (низ)», общая SPI); IO14 — лента протечки KonNaD → HD-38, зона 1 (внешняя подтяжка 100 кОм); IO16 — клапан воды НО (К3); IO17/IO18 — PZEM-004T, UART1 (RX/TX); IO1/IO2 — РМ2м «Разгон»/«Пауза» (К6/К7, сухой контакт COM/NO — напряжение от ESP32 не подаётся); IO41 — CS MicroSD; IO40/IO39/IO38 — SPI MOSI/MISO/SCK (общая шина с EZ31865); IO47 — клапан воды №2 (К4, оборудование есть, прошивкой пока не используется); IO48 — резерв: «нюхач» паров спирта (в разработке); 3.3V ×2 — питание датчиков; 5V/GND — питание модулей (модуль реле DC+/DC−; БП 5 В / 2 А, GND общий).
+                <strong>Назначение занятых пинов (раздел «Силовые пины ESP32-S3» в <a href="https://github.com/EvilAdmins/test/blob/main/docs/распиновка.md" style="color:var(--accent-blue);">распиновка.md</a>):</strong> IO4 — шина DS18B20 (4 датчика: ТСА, куб, вода вых. №1/№2; подтяжка 4,7 кОм на адаптере); IO5 — YF-S201, импульсы расхода воды; IO6 — датчик давления 0–3,3 В (куб); IO7 — зуммер 220 В (К5); IO8/IO9 — I2C SDA/SCL: DS3231 RTC + AT24C32; IO10/IO11 — клапаны НЗ №1/№2 «Головы»/«Тело» (К1/К2); IO12/IO13 — CS EZ31865 №1/№2 (PT1000, «Царга 1 (верх)»/«Царга 2 (низ)», общая SPI); IO14 — лента протечки KonNaD → HD-38, зона 1 (внешняя подтяжка 100 кОм); IO16 — клапан воды №1 НО (К3, регулировка Т воды на выходе; при проливе не затрагивается); IO17/IO18 — PZEM-004T, UART1 (RX/TX); IO1/IO2 — РМ2м «Разгон»/«Пауза» (К6/К7, сухой контакт COM/NO — напряжение от ESP32 не подаётся); IO41 — CS MicroSD; IO40/IO39/IO38 — SPI MOSI/MISO/SCK (общая шина с EZ31865); IO47 — клапан воды №2 (К4, перекрытие подачи воды при проливе и по «Аварийному стопу» до «Снять аварию»); IO48 — резерв: «нюхач» паров спирта (в разработке); 3.3V ×2 — питание датчиков; 5V/GND — питание модулей (модуль реле DC+/DC−; БП 5 В / 2 А, GND общий).
             </div>
         </div>
     </div>
@@ -3105,8 +3105,8 @@
 (подтяжка уже в проекте, СОХРАНЯЕТСЯ)</pre>
 <div class="note">
 <b>Сухо:</b> контакт «DO» не тянет пин → GPIO14 = HIGH → плитка «Протечка (периметр)» показывает «сухо».<br>
-<b>Мокро:</b> вода замкнула электроды ленты → «DO» тянет GPIO14 к GND → LOW дольше 0,5 с → «ВОДА!» и аварийный стоп: клапаны отбора закрыть, воду открыть, РМ-2м пауза, зуммер.<br>
-<b>Снятие тревоги:</b> кнопка «Стоп» ПОСЛЕ просушки ленты.<br>
+<b>Мокро:</b> вода замкнула электроды ленты → «DO» тянет GPIO14 к GND → LOW дольше 0,5 с → «ВОДА!»: клапаны отбора закрыть, клапан воды №2 (GPIO47) перекрывает подачу (держит до «Снять аварию»), РМ-2м пауза, зуммер; клапан воды №1 не трогается — термостат продолжает регулировать Т воды на выходе; пока вода перекрыта №2, проверка «Нет воды охлаждения» отключена.<br>
+<b>Снятие тревоги:</b> кнопка «Снять аварию» ПОСЛЕ просушки ленты (если лента ещё мокрая — авария вернётся через 0,5 с): процесс перезапускается (разгон → стабилизация → доаварийная фаза отбора), клапан №2 открывается.<br>
 <b>Подстройка порога:</b> подстроечником на плате: сухо — светодиод «DO» погашен, мокро — горит. Если у вашей ревизии полярность обратная (мокро = HIGH) — правка А: одна строка config.h <code>LEAK_WET_STATE</code> LOW → HIGH, только по команде заказчика.
 </div>
 </div>
@@ -3143,7 +3143,7 @@
  <span><span class="sw" style="background:var(--forb)"></span>не подключать</span>
  <span><span class="sw" style="background:var(--gold)"></span>контакты / разъёмы</span>
 </div>
-<div class="footer">Стендовая проверка: 1) сухая лента → «сухо»; 2) капля воды → «ВОДА!», аварийный стоп; 3) подстройка подстроечником; 4) просушка → кнопка «Стоп» → тревога снята.<br>
+<div class="footer">Стендовая проверка: 1) сухая лента → «сухо»; 2) капля воды → «ВОДА!», клапан воды №2 перекрыл подачу; 3) подстройка подстроечником; 4) просушка → «Снять аварию» → тревога снята, процесс перезапущен.<br>
 Покупка: лента KonNaD 3 м (AliExpress 1005009503451073, «3meter fixed clip», 569 ₽) + модуль HD-38 (вариант с РАСПАЯННОЙ гребёнкой 4 пина) + пигтейл XH2.54-2P + WAGO 221 ×2 + Dupont «мама–мама» ×4. Итого ~900–1000 ₽.<br>
 Версия 2026-12-22 · полные детали: Проект\техрешение-пролив-зона1.md · зоны 2–3, MCP23017, импульсное питание — исключены (зона одна)</div>
 </div>
