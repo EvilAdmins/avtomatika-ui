@@ -592,13 +592,23 @@ $("calStore").onclick=()=>{
 $("alSave").onclick=()=>{localStorage.setItem("alarms",JSON.stringify({c:$("alC").value,t:$("alT").value,w:$("alW").value,p:$("alP").value,f:$("alF").value}));logAdd("Пороги аварий сохранены");};
 
 // ---------- Источник управления: локально / облако ----------
+// Куб хранит источник сам (поле "ctl" в телеметрии, сохраняется в NVS): страница при
+// переключении публикует команду ctl_cloud/ctl_local в топик cmd/..., а при получении
+// телеметрии сверяется с кубом (решение заказчика 2026-12-30). Из интернета источник
+// может переключить любой, у кого есть доступ к брокеру.
+let lastCtlSend=0;                    // время последней ручной смены: 3 с не даём телеметрии «откатить» селектор
 function applySrc(){
  document.body.dataset.src=localStorage.getItem("src")||"local";
  document.querySelectorAll('input[name="src"]').forEach(x=>x.checked=(x.value===document.body.dataset.src));
 }
 document.querySelectorAll('input[name="src"]').forEach(x=>x.onchange=()=>{
  localStorage.setItem("src",x.value);applySrc();
- if(x.value==="cloud")logAdd("Режим «Облако»: активны только аварийный стоп и клапан воды");
+ lastCtlSend=Date.now();
+ if(mqClient&&mqClient.connected){                 // брокер на связи — сообщаем кубу выбор
+  mqClient.publish((MQ.user||"user")+"/avtomatika/"+MQ.dev+"/cmd/"+(x.value==="cloud"?"ctl_cloud":"ctl_local"),"1");
+  logAdd("Облако: источник управления → "+(x.value==="cloud"?"Облако":"Локально"));
+ } else logAdd("Облако не подключено (страница «Сеть») — источник не передан кубу");
+ if(x.value==="cloud")logAdd("Режим «Облако»: активны аварийный стоп, клапан воды и переключение источника управления");
 });
 applySrc();
 
@@ -638,6 +648,11 @@ function mqConnect(){
    $("vPress").textContent=isFinite(t.press)?t.press.toFixed(1):"—";
    mqTele++;
    if(t.alarm)logAdd("ОБЛАКО: ТРЕВОГА — "+(t.alarmMsg||""));
+   // куб — источник истины по режиму управления: если селектор разошёлся с кубом
+   // (например, авария по связи вернула куб в «Локально»), селектор подтягивается
+   if(t.ctl&&t.ctl!==document.body.dataset.src&&Date.now()-lastCtlSend>3000){
+    localStorage.setItem("src",t.ctl);applySrc();
+    logAdd("Куб сообщил источник управления: "+(t.ctl==="cloud"?"Облако":"Локально"));}
   }});
 }
 function mqSend(cmd){                  // true — команда ушла в облако (облако активно)
