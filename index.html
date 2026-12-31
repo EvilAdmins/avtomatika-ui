@@ -395,14 +395,24 @@ function bindView(dsSt,rtdSt){
 // Живая привязка выполняется ТОЛЬКО в локальной морде куба (решение заказчика, Сессия 53) —
 // здесь, на демо-странице, таблица показывается с демонстрационными датчиками. Роли меняются
 // селекторами без всплывающих подтверждений; выбранные привязки применяются кнопкой
-// «Сохранить». Когда куб выйдет на связь и придёт телеметрия с полями dsSt/rtdSt, блок
-// снова станет «просмотром» статусов (bindView выше).
-const DSDEMO={ // демо-состояние: 4 DS18B20 на шине (как в реальном кубе), 3 роли привязаны
+// «Сохранить» и запоминаются в localStorage (ключ "dsbind") — как прочие параметры
+// страницы: при следующем открытии демо-блок показывает сохранённые привязки. Когда
+// куб выйдет на связь и придёт телеметрия с полями dsSt/rtdSt, блок снова станет
+// «просмотром» статусов (bindView выше).
+const DSDEMO={ // демо-состояние: 4 DS18B20 на шине (как в реальном кубе), все 4 роли привязаны
  found:[{a:"28FF641E31B4A5C0",t:23.6},{a:"28FFA1B2C3D4E5F6",t:22.9},
         {a:"28FF01020304050607",t:35.8},{a:"28FF9876543210AB",t:21.4}],
  bind:[{a:"28FF641E31B4A5C0",st:1},{a:"28FFA1B2C3D4E5F6",st:1},
-       {a:"28FF01020304050607",st:1},{a:"",st:0}], // Вода вых.2 — не привязана (для примера)
+       {a:"28FF01020304050607",st:1},{a:"28FF9876543210AB",st:1}], // ТСА, Куб, Вода вых.1, Вода вых.2 — все привязаны
  rtd:[{gpio:12,t:64.3},{gpio:13,t:63.8}],rtdBind:[0,1]}; // Царга 1 → GPIO12, Царга 2 → GPIO13
+// сохранённые привязки демо-блока: если в localStorage есть состояние — берём его
+// (иначе работают значения по умолчанию выше — все роли привязаны)
+try{const SB=JSON.parse(localStorage.getItem("dsbind")||"null");
+ if(SB&&Array.isArray(SB.bind)&&SB.bind.length===4)
+  DSDEMO.bind=SB.bind.map(b=>({a:(b&&b.a)?String(b.a):"",st:(b&&b.st===1)?1:0}));
+ if(SB&&Array.isArray(SB.rtdBind)&&SB.rtdBind.length===2)
+  DSDEMO.rtdBind=SB.rtdBind.map(v=>(v===0||v===1)?v:0);
+}catch(e){}
 // короткая запись серийника: начало + конец (как в локальной морде)
 function dsShort(a){return a&&a.length>12?a.slice(0,6)+"…"+a.slice(-3):a;}
 function bindDemoView(){
@@ -418,9 +428,6 @@ function bindDemoView(){
   h+="<div class='row' style='gap:8px'><span style='flex:1 1 150px;font-size:.85rem'>"+dsShort(f.a)+"</span>"+
      "<span class='bdT' data-a='"+f.a+"' style='width:52px'>"+f.t.toFixed(1)+"</span>"+sel+"</div>";
  });
- // роли без датчика — читаются по порядку шины (так же сообщает локальная морда)
- const un=[];DSDEMO.bind.forEach((b,i)=>{if(b.st===0)un.push(DSN[i]);});
- if(un.length)h+="<p style='font-size:.8rem;opacity:.7;padding:4px 0'>Не привязаны: "+un.join(", ")+" — читаются по порядку шины.</p>";
  // таблица PT1000: канал CS (GPIO12/13) | живая температура | выбор роли
  DSDEMO.rtd.forEach((c,i)=>{
   const cr=DSDEMO.rtdBind.indexOf(i);
@@ -457,6 +464,9 @@ function bindDemoSave(){
   DSDEMO.rtdBind[role]=ch;
   if(prevCh!==ch&&DSDEMO.rtdBind[1-role]===ch)DSDEMO.rtdBind[1-role]=prevCh;
  });
+ // привязки запоминаются в localStorage (как прочие параметры страницы) —
+ // при следующем открытии демо-блок показывает сохранённые привязки
+ localStorage.setItem("dsbind",JSON.stringify({bind:DSDEMO.bind,rtdBind:DSDEMO.rtdBind}));
  logAdd("Привязки датчиков сохранены.");
  bindDemoView();
  const m=$("bindMsg");if(m)m.textContent="Сохранено ✓";
