@@ -207,7 +207,7 @@ td:last-child,th:last-child{text-align:right}
 
 <!-- ===== КАЛИБРОВКА ===== -->
 <section id="t-cal" hidden>
- <div class="panel"><h2>Привязка датчиков (просмотр)</h2>
+ <div class="panel"><h2 id="bindTitle">Привязка датчиков (просмотр)</h2>
   <p style="font-size:.8rem;opacity:.7;margin-top:6px">Привязка выполняется в локальной морде куба (вкладка «Калибровка» → «Привязка датчиков» при прямом подключении к автоматике) и хранится в кубе (NVS).
   До привязки роли DS18B20 читаются по порядку шины. ТСА и Царга 1/2 участвуют в аварийном стопе: потеря привязанного датчика при запущенном процессе — авария.</p>
   <div id="bindView"></div>
@@ -379,8 +379,10 @@ RTDN.forEach((n,i)=>{const l=document.createElement("label");l.innerHTML=n+
 
 // ---------- T-007: привязка датчиков — статусы ролей из телеметрии (просмотр) ----------
 // 0 = не привязана (DS18B20), 1 = привязан/ок, 2 = привязан, но датчик НЕ НАЙДЕН.
+let cloudBind=false; // живая телеметрия с dsSt/rtdSt пришла — демо-таблицу привязки больше не рисуем
 function bindView(dsSt,rtdSt){
  const el=$("bindView");if(!el)return;
+ const bt=$("bindTitle");if(bt)bt.textContent="Привязка датчиков (просмотр)";
  const names=["не привязана","привязан","НЕ НАЙДЕН"],cls=["","ok","al"];
  let h="";
  DSN.forEach((n,i)=>{const s=dsSt[i]||0;
@@ -390,6 +392,79 @@ function bindView(dsSt,rtdSt){
   h+="<div style='display:flex;justify-content:space-between;gap:8px;padding:2px 0'><span>PT1000 "+n+"</span>"+
      "<span class='badge "+cls[s]+"'>"+names[s]+"</span></div>";});
  el.innerHTML=h;}
+
+// ---------- T-007 (демо): имитация блока «Привязка датчиков» из локальной морды ----------
+// Живая привязка выполняется ТОЛЬКО в локальной морде куба (решение заказчика, Сессия 53) —
+// здесь, на демо-странице, таблица показывается с демонстрационными датчиками, чтобы было
+// видно, как блок выглядит и работает в готовом виде. Когда куб выйдет на связь и придёт
+// телеметрия с полями dsSt/rtdSt, блок снова станет «просмотром» статусов (bindView выше).
+const DSDEMO={ // демо-состояние: 4 DS18B20 на шине (как в реальном кубе), 3 роли привязаны
+ found:[{a:"28FF641E31B4A5C0",t:23.6},{a:"28FFA1B2C3D4E5F6",t:22.9},
+        {a:"28FF01020304050607",t:35.8},{a:"28FF9876543210AB",t:21.4}],
+ bind:[{a:"28FF641E31B4A5C0",st:1},{a:"28FFA1B2C3D4E5F6",st:1},
+       {a:"28FF01020304050607",st:1},{a:"",st:0}], // Вода вых.2 — не привязана (для примера)
+ rtd:[{gpio:12,t:64.3},{gpio:13,t:63.8}],rtdBind:[0,1]}; // Царга 1 → GPIO12, Царга 2 → GPIO13
+// короткая запись серийника: начало + конец (как в локальной морде)
+function dsShort(a){return a&&a.length>12?a.slice(0,6)+"…"+a.slice(-3):a;}
+function bindDemoView(){
+ const el=$("bindView");if(!el)return;
+ const bt=$("bindTitle");if(bt)bt.textContent="Привязка датчиков (демо-имитация)";
+ let h="";
+ // селектор не пересоздаём, пока он в фокусе (иначе браузер сбросит открытый выбор)
+ const busy=el.querySelector("select")==document.activeElement;
+ // таблица DS18B20: серийник | живая температура | выбор роли
+ DSDEMO.found.forEach(f=>{
+  const r=DSDEMO.bind.findIndex(b=>b.a===f.a);
+  let sel="<select data-a='"+f.a+"'><option value=''>— не привязан</option>";
+  DSN.forEach((n,i)=>{sel+="<option value='"+i+"'"+(r===i?" selected":"")+">"+n+"</option>";});
+  sel+="</select>";
+  h+="<div class='row' style='gap:8px'><span style='flex:1 1 150px;font-size:.85rem'>"+dsShort(f.a)+"</span>"+
+     "<span style='width:52px'>"+f.t.toFixed(1)+"</span>"+sel+"</div>";
+ });
+ // роли без датчика — читаются по порядку шины (так же сообщает локальная морда)
+ const un=[];DSDEMO.bind.forEach((b,i)=>{if(b.st===0)un.push(DSN[i]);});
+ if(un.length)h+="<p style='font-size:.8rem;opacity:.7;padding:4px 0'>Не привязаны: "+un.join(", ")+" — читаются по порядку шины.</p>";
+ // таблица PT1000: канал CS (GPIO12/13) | живая температура | выбор роли
+ DSDEMO.rtd.forEach((c,i)=>{
+  const cr=DSDEMO.rtdBind.indexOf(i);
+  let sel="<select data-ch='"+i+"'>";
+  RTDN.forEach((n,ri)=>{sel+="<option value='"+ri+"'"+(cr===ri?" selected":"")+">"+n+"</option>";});
+  sel+="</select>";
+  h+="<div class='row' style='gap:8px;margin-top:6px'><span style='flex:1 1 150px;font-size:.85rem'>PT1000 · GPIO"+c.gpio+"</span>"+
+     "<span style='width:52px'>"+c.t.toFixed(1)+"</span>"+sel+"</div>";
+ });
+ if(!busy)el.innerHTML=h;
+ // изменения в селекторах — та же логика подтверждений, что и в локальной морде куба
+ el.querySelectorAll("select").forEach(s=>s.onchange=()=>{
+  if(s.dataset.a!==undefined){ // DS18B20: привязка/отвязка роли
+   const a=s.dataset.a,v=s.value,prev=DSDEMO.bind.findIndex(b=>b.a===a);
+   if(v===""){ // отвязка: роль остаётся пустой, читается по порядку шины
+    if(prev<0)return;
+    DSDEMO.bind[prev]={a:"",st:0};
+    logAdd("(демо) Роль «"+DSN[prev]+"» отвязана — читается по порядку шины.");
+    bindDemoView();return;}
+   const rn=DSN[+v];
+   const warn=(v==="0")?" РОЛЬ ТСА УЧАСТВУЕТ В АВАРИЙНОМ СТОПЕ — после привязки проверьте её прогревом!":"";
+   if(!confirm("Привязать "+dsShort(a)+" к «"+rn+"»?"+warn))return;
+   // «один адрес — одна роль»: если адрес уже привязан к другой роли — снимаем с неё
+   let from="";
+   DSDEMO.bind.forEach((b,i)=>{if(i!==+v&&b.a===a){DSDEMO.bind[i]={a:"",st:0};from=" (адрес снят с роли «"+DSN[i]+"»)";}});
+   DSDEMO.bind[+v]={a:a,st:1};
+   logAdd("(демо) Привязано: "+rn+" ← "+dsShort(a)+from);
+   bindDemoView();return;}
+  // PT1000: роль = канал CS; занятый канал переставляется на другую роль (как в кубе)
+  const ch=+s.dataset.ch,role=+s.value,gpio=DSDEMO.rtd[ch].gpio;
+  if(!confirm("Канал GPIO"+gpio+" → «"+RTDN[role]+"»? Второй канал получит другую роль."))return;
+  const prevCh=DSDEMO.rtdBind[role];
+  DSDEMO.rtdBind[role]=ch;
+  if(prevCh!==ch&&DSDEMO.rtdBind[1-role]===ch)DSDEMO.rtdBind[1-role]=prevCh;
+  logAdd("(демо) Привязано: "+RTDN[role]+" ← GPIO"+gpio);
+  bindDemoView();
+ });
+}
+// «живые» показания демо-датчиков: лёгкий дрейф каждую секунду (как у настоящих датчиков)
+setInterval(()=>{DSDEMO.found.forEach(f=>{f.t+=(Math.random()-.5)*.08;});
+                 DSDEMO.rtd.forEach(c=>{c.t+=(Math.random()-.5)*.05;});},1000);
 
 // ---------- Симуляция ----------
 let rectPhase=0,stabT=0,run=false,procSec=0;
@@ -498,6 +573,8 @@ function render(){
  $("hState").textContent=run?(rectPhase==3&&S.past&&S.v1?"Тело + пастеризация (узлы №2 и №1)":names[rectPhase]):"Ожидание";
  $("hMode").textContent=S.sel=="HEADS"?"Головы":S.sel=="BODY"?"Тело":"—";
  $("logBox").textContent=LOG.join("\n");
+ // T-007 (демо): пока живая телеметрия с привязками не пришла — показываем демо-таблицу привязки
+ if(!cloudBind)bindDemoView();
 }
 function logAdd(s){const t=new Date().toLocaleTimeString();LOG.unshift(t+"  "+s);if(LOG.length>50)LOG.pop();}
 const LOG=["— тестовая страница, данные демонстрационные —"];
@@ -673,7 +750,7 @@ function mqConnect(){
     localStorage.setItem("src",t.ctl);applySrc();
     logAdd("Куб сообщил источник управления: "+(t.ctl==="cloud"?"Облако":"Локально"));}
    // T-007: привязка датчиков — статусы ролей из телеметрии (просмотр; привязка — в локальной морде)
-   if(t.dsSt&&t.rtdSt)bindView(t.dsSt,t.rtdSt);
+   if(t.dsSt&&t.rtdSt){cloudBind=true;bindView(t.dsSt,t.rtdSt);}
   }});
 }
 function mqSend(cmd){                  // true — команда ушла в облако (облако активно)
