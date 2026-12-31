@@ -410,8 +410,6 @@ function bindDemoView(){
  const el=$("bindView");if(!el)return;
  const bt=$("bindTitle");if(bt)bt.textContent="Привязка датчиков (демо-имитация)";
  let h="";
- // селектор не пересоздаём, пока он в фокусе (иначе браузер сбросит открытый выбор)
- const busy=el.querySelector("select")==document.activeElement;
  // таблица DS18B20: серийник | живая температура | выбор роли
  DSDEMO.found.forEach(f=>{
   const r=DSDEMO.bind.findIndex(b=>b.a===f.a);
@@ -419,7 +417,7 @@ function bindDemoView(){
   DSN.forEach((n,i)=>{sel+="<option value='"+i+"'"+(r===i?" selected":"")+">"+n+"</option>";});
   sel+="</select>";
   h+="<div class='row' style='gap:8px'><span style='flex:1 1 150px;font-size:.85rem'>"+dsShort(f.a)+"</span>"+
-     "<span style='width:52px'>"+f.t.toFixed(1)+"</span>"+sel+"</div>";
+     "<span class='bdT' data-a='"+f.a+"' style='width:52px'>"+f.t.toFixed(1)+"</span>"+sel+"</div>";
  });
  // роли без датчика — читаются по порядку шины (так же сообщает локальная морда)
  const un=[];DSDEMO.bind.forEach((b,i)=>{if(b.st===0)un.push(DSN[i]);});
@@ -431,9 +429,9 @@ function bindDemoView(){
   RTDN.forEach((n,ri)=>{sel+="<option value='"+ri+"'"+(cr===ri?" selected":"")+">"+n+"</option>";});
   sel+="</select>";
   h+="<div class='row' style='gap:8px;margin-top:6px'><span style='flex:1 1 150px;font-size:.85rem'>PT1000 · GPIO"+c.gpio+"</span>"+
-     "<span style='width:52px'>"+c.t.toFixed(1)+"</span>"+sel+"</div>";
+     "<span class='bdT' data-ch='"+i+"' style='width:52px'>"+c.t.toFixed(1)+"</span>"+sel+"</div>";
  });
- if(!busy)el.innerHTML=h;
+ el.innerHTML=h;
  // изменения в селекторах — та же логика подтверждений, что и в локальной морде куба
  el.querySelectorAll("select").forEach(s=>s.onchange=()=>{
   if(s.dataset.a!==undefined){ // DS18B20: привязка/отвязка роли
@@ -465,6 +463,18 @@ function bindDemoView(){
 // «живые» показания демо-датчиков: лёгкий дрейф каждую секунду (как у настоящих датчиков)
 setInterval(()=>{DSDEMO.found.forEach(f=>{f.t+=(Math.random()-.5)*.08;});
                  DSDEMO.rtd.forEach(c=>{c.t+=(Math.random()-.5)*.05;});},1000);
+// Фикс UX: температуры обновляем ТОЛЬКО текстом (без пересборки таблицы) —
+// пересборка DOM со сменой innerHTML схлопывала раскрытый список ролей каждую
+// секунду, и выбрать роль было почти невозможно. Пересборка таблицы происходит
+// только при реальном изменении привязок (в обработчиках onchange выше).
+function bindDemoTemps(){
+ const el=$("bindView");if(!el)return;
+ el.querySelectorAll(".bdT").forEach(sp=>{
+  if(sp.dataset.a!==undefined){const f=DSDEMO.found.find(x=>x.a===sp.dataset.a);if(f)sp.textContent=f.t.toFixed(1);}
+  else{const c=DSDEMO.rtd[+sp.dataset.ch];if(c)sp.textContent=c.t.toFixed(1);}
+ });
+}
+bindDemoView(); // первичная отрисовка таблицы (скрипт в конце body — DOM уже готов)
 
 // ---------- Симуляция ----------
 let rectPhase=0,stabT=0,run=false,procSec=0;
@@ -573,8 +583,9 @@ function render(){
  $("hState").textContent=run?(rectPhase==3&&S.past&&S.v1?"Тело + пастеризация (узлы №2 и №1)":names[rectPhase]):"Ожидание";
  $("hMode").textContent=S.sel=="HEADS"?"Головы":S.sel=="BODY"?"Тело":"—";
  $("logBox").textContent=LOG.join("\n");
- // T-007 (демо): пока живая телеметрия с привязками не пришла — показываем демо-таблицу привязки
- if(!cloudBind)bindDemoView();
+ // T-007 (демо): пока живая телеметрия с привязками не пришла — обновляем ТОЛЬКО температуры
+ // демо-таблицы (текстом, без пересборки DOM: пересборка схлопывала открытый список ролей)
+ if(!cloudBind)bindDemoTemps();
 }
 function logAdd(s){const t=new Date().toLocaleTimeString();LOG.unshift(t+"  "+s);if(LOG.length>50)LOG.pop();}
 const LOG=["— тестовая страница, данные демонстрационные —"];
