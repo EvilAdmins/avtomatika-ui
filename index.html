@@ -208,8 +208,6 @@ td:last-child,th:last-child{text-align:right}
 <!-- ===== КАЛИБРОВКА ===== -->
 <section id="t-cal" hidden>
  <div class="panel"><h2 id="bindTitle">Привязка датчиков (просмотр)</h2>
-  <p style="font-size:.8rem;opacity:.7;margin-top:6px">Привязка выполняется в локальной морде куба (вкладка «Калибровка» → «Привязка датчиков» при прямом подключении к автоматике) и хранится в кубе (NVS).
-  До привязки роли DS18B20 читаются по порядку шины. ТСА и Царга 1/2 участвуют в аварийном стопе: потеря привязанного датчика при запущенном процессе — авария.</p>
   <div id="bindView"></div>
  </div>
  <div class="panel"><h2>Смещения DS18B20, °C</h2>
@@ -395,9 +393,10 @@ function bindView(dsSt,rtdSt){
 
 // ---------- T-007 (демо): имитация блока «Привязка датчиков» из локальной морды ----------
 // Живая привязка выполняется ТОЛЬКО в локальной морде куба (решение заказчика, Сессия 53) —
-// здесь, на демо-странице, таблица показывается с демонстрационными датчиками, чтобы было
-// видно, как блок выглядит и работает в готовом виде. Когда куб выйдет на связь и придёт
-// телеметрия с полями dsSt/rtdSt, блок снова станет «просмотром» статусов (bindView выше).
+// здесь, на демо-странице, таблица показывается с демонстрационными датчиками. Роли меняются
+// селекторами без всплывающих подтверждений; выбранные привязки применяются кнопкой
+// «Сохранить». Когда куб выйдет на связь и придёт телеметрия с полями dsSt/rtdSt, блок
+// снова станет «просмотром» статусов (bindView выше).
 const DSDEMO={ // демо-состояние: 4 DS18B20 на шине (как в реальном кубе), 3 роли привязаны
  found:[{a:"28FF641E31B4A5C0",t:23.6},{a:"28FFA1B2C3D4E5F6",t:22.9},
         {a:"28FF01020304050607",t:35.8},{a:"28FF9876543210AB",t:21.4}],
@@ -408,7 +407,7 @@ const DSDEMO={ // демо-состояние: 4 DS18B20 на шине (как �
 function dsShort(a){return a&&a.length>12?a.slice(0,6)+"…"+a.slice(-3):a;}
 function bindDemoView(){
  const el=$("bindView");if(!el)return;
- const bt=$("bindTitle");if(bt)bt.textContent="Привязка датчиков (демо-имитация)";
+ const bt=$("bindTitle");if(bt)bt.textContent="Привязка датчиков";
  let h="";
  // таблица DS18B20: серийник | живая температура | выбор роли
  DSDEMO.found.forEach(f=>{
@@ -431,34 +430,36 @@ function bindDemoView(){
   h+="<div class='row' style='gap:8px;margin-top:6px'><span style='flex:1 1 150px;font-size:.85rem'>PT1000 · GPIO"+c.gpio+"</span>"+
      "<span class='bdT' data-ch='"+i+"' style='width:52px'>"+c.t.toFixed(1)+"</span>"+sel+"</div>";
  });
+ // кнопка «Сохранить»: выбранные роли применяются разом, без всплывающих окон
+ h+="<div class='row' style='margin-top:10px'><button class='cmd' id='bindSave'>Сохранить</button>"+
+    "<span id='bindMsg' style='font-size:.85rem;color:var(--ok)'></span></div>";
  el.innerHTML=h;
- // изменения в селекторах — та же логика подтверждений, что и в локальной морде куба
- el.querySelectorAll("select").forEach(s=>s.onchange=()=>{
-  if(s.dataset.a!==undefined){ // DS18B20: привязка/отвязка роли
-   const a=s.dataset.a,v=s.value,prev=DSDEMO.bind.findIndex(b=>b.a===a);
-   if(v===""){ // отвязка: роль остаётся пустой, читается по порядку шины
-    if(prev<0)return;
-    DSDEMO.bind[prev]={a:"",st:0};
-    logAdd("(демо) Роль «"+DSN[prev]+"» отвязана — читается по порядку шины.");
-    bindDemoView();return;}
-   const rn=DSN[+v];
-   const warn=(v==="0")?" РОЛЬ ТСА УЧАСТВУЕТ В АВАРИЙНОМ СТОПЕ — после привязки проверьте её прогревом!":"";
-   if(!confirm("Привязать "+dsShort(a)+" к «"+rn+"»?"+warn))return;
-   // «один адрес — одна роль»: если адрес уже привязан к другой роли — снимаем с неё
-   let from="";
-   DSDEMO.bind.forEach((b,i)=>{if(i!==+v&&b.a===a){DSDEMO.bind[i]={a:"",st:0};from=" (адрес снят с роли «"+DSN[i]+"»)";}});
-   DSDEMO.bind[+v]={a:a,st:1};
-   logAdd("(демо) Привязано: "+rn+" ← "+dsShort(a)+from);
-   bindDemoView();return;}
-  // PT1000: роль = канал CS; занятый канал переставляется на другую роль (как в кубе)
-  const ch=+s.dataset.ch,role=+s.value,gpio=DSDEMO.rtd[ch].gpio;
-  if(!confirm("Канал GPIO"+gpio+" → «"+RTDN[role]+"»? Второй канал получит другую роль."))return;
+ $("bindSave").onclick=bindDemoSave;
+}
+// применение выбранных привязок по кнопке «Сохранить» (без всплывающих подтверждений)
+function bindDemoSave(){
+ const el=$("bindView");if(!el)return;
+ // DS18B20: «один адрес — одна роль»; при споре двух адресов за роль побеждает нижняя строка
+ el.querySelectorAll("select[data-a]").forEach(s=>{
+  const a=s.dataset.a,v=s.value;
+  if(v===""){ // отвязка: роль остаётся пустой, читается по порядку шины
+   const prev=DSDEMO.bind.findIndex(b=>b.a===a);
+   if(prev>=0)DSDEMO.bind[prev]={a:"",st:0};
+   return;}
+  // если адрес уже привязан к другой роли — снимаем с неё
+  DSDEMO.bind.forEach((b,i)=>{if(i!==+v&&b.a===a)DSDEMO.bind[i]={a:"",st:0};});
+  DSDEMO.bind[+v]={a:a,st:1};
+ });
+ // PT1000: роль = канал CS; занятый канал переставляется на другую роль (как в кубе)
+ el.querySelectorAll("select[data-ch]").forEach(s=>{
+  const ch=+s.dataset.ch,role=+s.value;
   const prevCh=DSDEMO.rtdBind[role];
   DSDEMO.rtdBind[role]=ch;
   if(prevCh!==ch&&DSDEMO.rtdBind[1-role]===ch)DSDEMO.rtdBind[1-role]=prevCh;
-  logAdd("(демо) Привязано: "+RTDN[role]+" ← GPIO"+gpio);
-  bindDemoView();
  });
+ logAdd("Привязки датчиков сохранены.");
+ bindDemoView();
+ const m=$("bindMsg");if(m)m.textContent="Сохранено ✓";
 }
 // «живые» показания демо-датчиков: лёгкий дрейф каждую секунду (как у настоящих датчиков)
 setInterval(()=>{DSDEMO.found.forEach(f=>{f.t+=(Math.random()-.5)*.08;});
@@ -466,7 +467,7 @@ setInterval(()=>{DSDEMO.found.forEach(f=>{f.t+=(Math.random()-.5)*.08;});
 // Фикс UX: температуры обновляем ТОЛЬКО текстом (без пересборки таблицы) —
 // пересборка DOM со сменой innerHTML схлопывала раскрытый список ролей каждую
 // секунду, и выбрать роль было почти невозможно. Пересборка таблицы происходит
-// только при реальном изменении привязок (в обработчиках onchange выше).
+// только по кнопке «Сохранить» (bindDemoSave выше).
 function bindDemoTemps(){
  const el=$("bindView");if(!el)return;
  el.querySelectorAll(".bdT").forEach(sp=>{
