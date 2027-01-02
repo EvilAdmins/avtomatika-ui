@@ -29,9 +29,10 @@ nav button.act{background:var(--acc);color:#04202e;border-color:var(--acc);font-
 .seg button+button{border-left:1px solid var(--brd)}
 .seg button:hover{filter:brightness(1.15)}
 .seg button[aria-checked="true"]{font-weight:700}
-.seg button[aria-checked="true"][data-w="auto"]{background:var(--acc);color:#04202e}
-.seg button[aria-checked="true"][data-w="off"]{background:var(--warn);color:#fff}
-.seg button[aria-checked="true"][data-w="on"]{background:var(--ok);color:#06220a}
+/* единый образец подсветки всех seg-переключателей (T-017 визуал): АВТО — синий, ВКЛ — зелёный, ВЫКЛ — красный */
+.seg button[aria-checked="true"][data-w="auto"],.seg button[aria-checked="true"][data-m="auto"]{background:var(--acc);color:#04202e}
+.seg button[aria-checked="true"][data-w="off"],.seg button[aria-checked="true"][data-m="off"]{background:var(--warn);color:#fff}
+.seg button[aria-checked="true"][data-w="on"],.seg button[aria-checked="true"][data-m="on"]{background:var(--ok);color:#06220a}
 .seg button[aria-checked="true"][data-p="on"]{background:var(--ok);color:#06220a}
 .seg button[aria-checked="true"][data-p="off"]{background:var(--warn);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
