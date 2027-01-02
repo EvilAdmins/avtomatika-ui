@@ -140,13 +140,15 @@ td:last-child,th:last-child{text-align:right}
   <table>
    <tr><th>Клапан</th><th>Пин</th><th>Состояние</th><th>Доля открытия</th><th>Ручной режим</th></tr>
    <tr><td>Узел №1 — головы</td><td>GPIO10</td><td id="cl1">закрыт</td><td id="cd1">0%</td>
-    <td><button class="cmd" id="m1">Вкл вручную</button></td></tr>
+    <td><span class="seg" id="sel1Seg" role="radiogroup" aria-label="Узел №1: АВТО / ВЫКЛ / ВКЛ"><button data-m="auto" aria-checked="true">АВТО</button><button data-m="off" aria-checked="false">ВЫКЛ</button><button data-m="on" aria-checked="false">ВКЛ</button></span></td></tr>
    <tr><td>Узел №2 — тело</td><td>GPIO11</td><td id="cl2">закрыт</td><td id="cd2">0%</td>
-    <td><button class="cmd" id="m2">Вкл вручную</button></td></tr>
-   <tr><td>Вода охлаждения</td><td>GPIO16</td><td id="clW">открыт (авто)</td><td>—</td><td><button class="cmd" id="mW">Вернуть в АВТО</button></td></tr>
+    <td><span class="seg" id="sel2Seg" role="radiogroup" aria-label="Узел №2: АВТО / ВЫКЛ / ВКЛ"><button data-m="auto" aria-checked="true">АВТО</button><button data-m="off" aria-checked="false">ВЫКЛ</button><button data-m="on" aria-checked="false">ВКЛ</button></span></td></tr>
+   <tr><td>Вода охлаждения (НО)</td><td>GPIO16</td><td id="clW">открыт (авто)</td><td>—</td>
+    <td><span class="seg" id="w1Seg" role="radiogroup" aria-label="Вода охлаждения: АВТО / ВЫКЛ / ВКЛ"><button data-w="auto" aria-checked="true">АВТО</button><button data-w="off" aria-checked="false">ВЫКЛ</button><button data-w="on" aria-checked="false">ВКЛ</button></span></td></tr>
    <tr><td>Вода №2 (перекрытие при проливе, НО)</td><td>GPIO47</td><td id="clW2">открыт</td><td>—</td>
-    <td><button class="cmd" id="mW2" title="Снимает все ограничения, наложенные аварией (открывает клапан воды №2, снимает РМ-2м с паузы), и запускает процесс заново: разгон → стабилизация → возврат в доаварийную фазу отбора">Снять аварию</button></td></tr>
+    <td><span class="seg" id="w2Seg" role="radiogroup" aria-label="Вода №2: АВТО / ВЫКЛ / ВКЛ"><button data-m="auto" aria-checked="true">АВТО</button><button data-m="off" aria-checked="false">ВЫКЛ</button><button data-m="on" aria-checked="false">ВКЛ</button></span></td></tr>
   </table>
+  <p style="font-size:.8rem;opacity:.7;margin-top:6px">Ручной режим: АВТО — управляет автоматика; ВКЛ/ВЫКЛ — принудительно, до смены режима (после перезагрузки куба — АВТО). Вода — НО: ВКЛ = питание → ЗАКРЫТ, ВЫКЛ = без питания → ОТКРЫТ. Пролив и «Аварийный стоп» перекрывают Воду №2 при любом ручном режиме.</p>
  </div>
  <div class="panel"><h2>Старт-стоп (отбор тела)</h2>
   <div class="row">
@@ -352,7 +354,7 @@ td:last-child,th:last-child{text-align:right}
 // ---------- Демо-данные (имитация опроса датчиков) ----------
 const S={cube:23.5,tsarga:22.8,tca:21.5,steam:22.0,w1:19.5,w2:19.8,flow:2.4,press:0,
  pow:0,en:0,phase:-1,raz:false,pause:false,sel:"OFF",v1:false,v2:false,leak1:false,
- hRate:250,hpRate:50,past:false,bRate:2500,maxRate:6000,hMaxRate:6000,bMaxRate:6000,volH:0,volHP:0,volB:0,volW:0,duty1:0,duty2:0,manual1:false,manual2:false,wMode:"auto",wMax:26,wMin:24,wAutoOn:true,
+ hRate:250,hpRate:50,past:false,bRate:2500,maxRate:6000,hMaxRate:6000,bMaxRate:6000,volH:0,volHP:0,volB:0,volW:0,duty1:0,duty2:0,m1:"auto",m2:"auto",w2Mode:"auto",wMode:"auto",wMax:26,wMin:24,wAutoOn:true,
  w2Power:false,w2Latched:false,prePhase:0,emgRun:false}; // клапан воды №2 (GPIO47) и доаварийная фаза
 // старт-стоп отбора тела
 const SSMODES={off:"Выключен",delta:"По дельте",jump:"По залёту"};
@@ -531,8 +533,8 @@ setInterval(()=>{
  const duty1c=r=>Math.min(1,r/S.hMaxRate); // доля открытия клапана голов (узел №1) от его пропускной способности
  const duty2c=r=>Math.min(1,r/S.bMaxRate); // доля открытия клапана тела (узел №2)
  S.duty1=S.sel=="HEADS"?duty1c(S.hRate):(S.sel=="BODY"&&S.past?duty1c(S.hpRate):0);S.duty2=S.sel=="BODY"?duty2c(S.bRate):0;
- S.v1=S.manual1||!!S.duty1;S.v2=S.manual2||!!S.duty2;
- if(S.manual1)S.volH+=S.hRate/3600;if(S.manual2)S.volB+=S.bRate/3600;
+ S.v1=S.m1=="on"||(S.m1=="auto"&&!!S.duty1);S.v2=S.m2=="on"||(S.m2=="auto"&&!!S.duty2);
+ if(S.m1=="on")S.volH+=S.hRate/3600;if(S.m2=="on")S.volB+=S.bRate/3600;
  // старт-стоп отбора тела
  if(S.ssMode=="delta"){
   const d=S.tsarga-S.steam;
@@ -580,9 +582,13 @@ function render(){
  $("rpVol").textContent=S.past?Math.round(S.volHP)+" мл (паст.)":"—";
  $("rbVol").textContent=Math.round(S.volB)+" / "+S.bTarget+" мл";
  // клапаны
- $("cl1").textContent=S.v1?"ОТКРЫТ":"закрыт";$("cl2").textContent=S.v2?"ОТКРЫТ":"закрыт";
+ $("cl1").textContent=S.v1?"ОТКРЫТ"+(S.m1!="auto"?" (вручную)":""):"закрыт"+(S.m1=="off"?" (вручную)":"");
+ $("cl2").textContent=S.v2?"ОТКРЫТ"+(S.m2!="auto"?" (вручную)":""):"закрыт"+(S.m2=="off"?" (вручную)":"");
  $("cd1").textContent=Math.round(S.duty1*100)+"%";$("cd2").textContent=Math.round(S.duty2*100)+"%";
- $("m1").className="cmd"+(S.manual1?" on":"");$("m2").className="cmd"+(S.manual2?" on":"");
+ // T-017: ручные режимы клапанов — seg-переключатели таблицы (синхронизация)
+ [["sel1Seg",S.m1],["sel2Seg",S.m2],["w2Seg",S.w2Mode]].forEach(([id,v])=>
+  document.querySelectorAll("#"+id+" button").forEach(b=>
+   b.setAttribute("aria-checked",b.dataset.m===v?"true":"false")));
  // вода: тройной переключатель АВТО/ВЫКЛ/ВКЛ (НО-клапан): положение = питание, ВКЛ = ЗАКРЫТ, ВЫКЛ = ОТКРЫТ
  const wAuto=S.wMode=="auto";
  const wPower=S.wMode=="on"||(wAuto&&S.wAutoOn); // питание подано → клапан закрыт
@@ -591,11 +597,10 @@ function render(){
  $("wCtlT").textContent=f1(Math.max(S.w1,S.w2));
  $("wCtlState").textContent=wPower?"ВКЛ — клапан ЗАКРЫТ":"ВЫКЛ — клапан ОТКРЫТ";
  $("wCtlState").style.color=wPower?"var(--warn)":"var(--ok)";
- document.querySelectorAll("#waterSeg button").forEach(b=>{
+ document.querySelectorAll("#waterSeg button, #w1Seg button").forEach(b=>{
   b.setAttribute("aria-checked",b.dataset.w===S.wMode?"true":"false");});
- $("mW").className="cmd"+(wAuto?"":" on");
  // клапан воды №2 (НО, GPIO47): перекрытие при проливе/«Аварийном стопе» до «Снять аварию»
- $("clW2").textContent=S.w2Power?"ЗАКРЫТ (вода перекрыта)":"ОТКРЫТ (вода идёт)";
+ $("clW2").textContent=S.w2Mode=="on"?"ЗАКРЫТ (вручную, питание)":S.w2Mode=="off"?"ОТКРЫТ (вручную, без питания)":(S.w2Power?"ЗАКРЫТ (авария — вода перекрыта)":"ОТКРЫТ (авто, вода идёт)");
  $("clW2").style.color=S.w2Power?"var(--warn)":"var(--ok)";
  // калибровка — живые значения
  $("calFlowV").textContent=f1(S.flow);$("calPv").textContent=f1(S.press);
@@ -614,7 +619,10 @@ logAdd("Страница загружена");
 
 // ---------- Управление ----------
 const cmdLog=c=>{logAdd("Команда: "+c);};
-$("qStart").onclick=()=>{if(!run){S.en=0;S.volW=0;procSec=0;}run=true;cmdLog("Старт — счётчики обнулены");};
+$("qStart").onclick=()=>{if(!run){S.en=0;S.volW=0;procSec=0;}
+ // T-017: запуск открывает Воду №2 (ручной режим → АВТО) — как в прошивке
+ S.w2Mode="auto";S.w2Latched=false;S.w2Power=false;
+ run=true;cmdLog("Старт — счётчики обнулены");};
 $("qRaz").onclick=()=>{if(!run){S.en=0;S.volW=0;procSec=0;}run=true;rectPhase=0;cmdLog("Разгон — счётчики обнулены");};
 $("qPause").onclick=()=>cmdLog("Пауза отбора");
 $("qHeads").onclick=()=>{rectPhase=2;run=true;cmdLog("Головы (узел №1)");};
@@ -629,7 +637,7 @@ $("qStop").onclick=()=>{
   const tm=h+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
   logAdd("Процесс остановлен. Время работы: "+tm+", израсходовано: "+S.en.toFixed(3)+" кВт, воды: "+S.volW.toFixed(1)+" л");
  }
- run=false;S.v1=S.v2=false;S.manual1=S.manual2=false;cmdLog("АВАРИЙНЫЙ СТОП");};
+ run=false;S.v1=S.v2=false;cmdLog("АВАРИЙНЫЙ СТОП");};
 // «Снять аварию»: снимает ВСЕ ограничения, наложенные аварией (открывает клапан воды №2,
 // снимает РМ-2м с паузы), и запускает процесс заново: разгон → стабилизация → возврат в
 // фазу, которая была до аварии (был отбор голов — отбор голов, был отбор тела — отбор тела).
@@ -637,20 +645,35 @@ $("qStop").onclick=()=>{
 function emgClearLocal(){
  S.w2Latched=false;S.w2Power=false;
  logAdd("Клапан воды №2 (GPIO47): ОТКРЫТ — вода снова идёт");
+ S.w2Mode="auto";              // T-017: ручной режим Воды №2 → АВТО (вода под аварийной логикой)
  S.wMode="auto";               // клапан воды №1 — обратно под термостат (АВТО)
  run=true;rectPhase=0;stabT=0;S.emgRun=true; // СТАРТ → разгон → стабилизация
  logAdd("Снять аварию: разгон → стабилизация, затем "+(S.prePhase==3?"возврат в отбор тела":"отбор голов"));
  cmdLog("СНЯТЬ АВАРИЮ");}
-$("qClear").onclick=emgClearLocal;$("mW2").onclick=emgClearLocal;
-$("m1").onclick=()=>{S.manual1=!S.manual1;cmdLog("Клапан №1 вручную: "+(S.manual1?"ВКЛ":"ВЫКЛ"));};
-$("m2").onclick=()=>{S.manual2=!S.manual2;cmdLog("Клапан №2 вручную: "+(S.manual2?"ВКЛ":"ВЫКЛ"));};
+$("qClear").onclick=emgClearLocal;
+// T-017 (Сессия 61): ручные режимы клапанов (АВТО/ВЫКЛ/ВКЛ) — как у «Клапана воды» в «Этапах».
+// Демо-режим: команды никуда не уходят (только журнал страницы); при живой телеметрии mqSend.
+const MNAMES={auto:"АВТО",off:"ВЫКЛ",on:"ВКЛ"};
+document.querySelectorAll("#sel1Seg button").forEach(b=>b.onclick=()=>{
+ if(mqSend("sel1_"+b.dataset.m))return;
+ if(S.m1!==b.dataset.m){S.m1=b.dataset.m;
+  cmdLog("Узел №1: "+MNAMES[S.m1]+(S.m1=="auto"?" (дозирование)":S.m1=="on"?" (открыт вручную)":" (закрыт вручную)"));}});
+document.querySelectorAll("#sel2Seg button").forEach(b=>b.onclick=()=>{
+ if(mqSend("sel2_"+b.dataset.m))return;
+ if(S.m2!==b.dataset.m){S.m2=b.dataset.m;
+  cmdLog("Узел №2: "+MNAMES[S.m2]+(S.m2=="auto"?" (дозирование)":S.m2=="on"?" (открыт вручную)":" (закрыт вручную)"));}});
+document.querySelectorAll("#w2Seg button").forEach(b=>b.onclick=()=>{
+ if(mqSend("w2_"+b.dataset.m))return;
+ if(S.w2Mode!==b.dataset.m){S.w2Mode=b.dataset.m;
+  cmdLog("Вода №2: "+MNAMES[S.w2Mode]+(S.w2Mode=="auto"?" (аварийная логика)":S.w2Mode=="on"?" (питание — ЗАКРЫТ)":" (без питания — ОТКРЫТ)"));}});
 // вода: тройной переключатель АВТО/ВЫКЛ/ВКЛ (ручной режим имеет приоритет над автоматикой)
+// — и в «Этапах» (waterSeg), и в таблице «Клапаны отбора» (w1Seg): общий стейт S.wMode
 const WNAMES={auto:"АВТО",off:"ВЫКЛ",on:"ВКЛ"};
-document.querySelectorAll("#waterSeg button").forEach(b=>b.onclick=()=>{
+document.querySelectorAll("#waterSeg button, #w1Seg button").forEach(b=>b.onclick=()=>{
  if(mqSend("water_"+b.dataset.w))return;
  if(S.wMode!==b.dataset.w){S.wMode=b.dataset.w;
   cmdLog("Клапан воды: "+WNAMES[S.wMode]+(S.wMode=="auto"?" (управление автоматикой)":" (ручной приоритет)"));}});
-$("mW").onclick=()=>{if(S.wMode!="auto"){S.wMode="auto";cmdLog("Клапан воды: возврат в АВТО");}};
+// Вода №2 (НО): ВКЛ = питание → ЗАКРЫТ; ВЫКЛ = без питания → ОТКРЫТ
 // П-5 (решение заказчика, Сессия 58): предупреждение, если введённая скорость
 // выше калибровки клапана («Поток клапана 100%») — значение сохраняется, оператор
 // проверяет всё перед запуском. Синхронно с локальной мордой (раздел 13 правил).
