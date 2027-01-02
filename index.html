@@ -192,6 +192,7 @@ td:last-child,th:last-child{text-align:right}
    <label>Объём тела, мл <input id="dVB" type="number" value="5000" min="0" style="width:80px"></label>
    <button class="cmd" id="dSave">Сохранить</button>
   </div>
+  <div id="dWarn" style="display:none;margin-top:6px;font-size:.85rem;color:var(--warn)"></div>
   <p style="font-size:.8rem;opacity:.7;margin-top:8px">Доля открытия = скорость ÷ поток при 100% («Счетчик расхода воды» и «Счетчик отбора» на вкладке «Калибровка»). Внутри периода клапан открыт эту долю времени. Аварии и «стоп» закрывают все НЗ-клапаны принудительно. При достижении целевого объёма голов происходит переход к телу; при достижении целевого объёма тела процесс завершается.</p>
  </div>
  <div class="panel"><h2>Вода</h2>
@@ -637,11 +638,22 @@ document.querySelectorAll("#waterSeg button").forEach(b=>b.onclick=()=>{
  if(S.wMode!==b.dataset.w){S.wMode=b.dataset.w;
   cmdLog("Клапан воды: "+WNAMES[S.wMode]+(S.wMode=="auto"?" (управление автоматикой)":" (ручной приоритет)"));}});
 $("mW").onclick=()=>{if(S.wMode!="auto"){S.wMode="auto";cmdLog("Клапан воды: возврат в АВТО");}};
+// П-5 (решение заказчика, Сессия 58): предупреждение, если введённая скорость
+// выше калибровки клапана («Поток клапана 100%») — значение сохраняется, оператор
+// проверяет всё перед запуском. Синхронно с локальной мордой (раздел 13 правил).
 $("dSave").onclick=()=>{S.hRate=+$("dH").value;S.bRate=+$("dB").value;
  S.hTarget=Math.max(0,+$("dVH").value);S.bTarget=Math.max(0,+$("dVB").value);
  S.hpRate=Math.max(0,+$("dHP").value);
  localStorage.setItem("dosing",JSON.stringify({hTarget:S.hTarget,bTarget:S.bTarget,hpRate:S.hpRate,past:S.past}));
- cmdLog("Дозирование сохранено (головы: "+S.hTarget+" мл, тело: "+S.bTarget+" мл, пастеризация: "+S.hpRate+" мл/ч"+(S.past?", вкл":", выкл")+")");};
+ cmdLog("Дозирование сохранено (головы: "+S.hTarget+" мл, тело: "+S.bTarget+" мл, пастеризация: "+S.hpRate+" мл/ч"+(S.past?", вкл":", выкл")+")");
+ const hMax=S.hMaxRate||0,bMax=S.bMaxRate||0,w=[];
+ if(hMax>0&&S.hRate>hMax) w.push("скорость голов ("+S.hRate+" мл/ч) выше пропускной способности узла №1 ("+hMax+" мл/ч)");
+ if(hMax>0&&S.hpRate>hMax) w.push("скорость голов в пастеризации ("+S.hpRate+" мл/ч) выше пропускной способности узла №1 ("+hMax+" мл/ч)");
+ if(bMax>0&&S.bRate>bMax) w.push("скорость тела ("+S.bRate+" мл/ч) выше пропускной способности узла №2 ("+bMax+" мл/ч)");
+ const el=$("dWarn");
+ if(el){el.textContent=w.length?"⚠️ "+w.join("; ")+" — проверь всё перед запуском":"";
+        el.style.display=w.length?"block":"none";}
+};
 // отбор голов в пастеризации: явное включение/выключение оператором
 const pasVis=()=>document.querySelectorAll("#pasSeg button").forEach(b=>b.setAttribute("aria-checked",b.dataset.p===(S.past?"on":"off")?"true":"false"));
 document.querySelectorAll("#pasSeg button").forEach(b=>b.onclick=()=>{
