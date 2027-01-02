@@ -62,6 +62,7 @@ td:last-child,th:last-child{text-align:right}
 .log{font-size:.75rem;white-space:pre-wrap;max-height:160px;overflow-y:auto}
 @media(max-width:480px){.card .v{font-size:1.1rem} h1{font-size:1rem}}
 </style></head><body>
+<div id="connWarn" hidden style="position:fixed;top:0;left:0;right:0;z-index:999;background:#b3261e;color:#fff;padding:10px 14px;font-weight:600;text-align:center">⚠️ ОБРЫВ СВЯЗИ С АВТОМАТИКОЙ — данные не обновляются более 30 секунд</div>
 <header>
  <h1>⚗️ Автоматика — ректификация</h1>
  <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -743,7 +744,7 @@ const MQDEF={host:"srv2.clusterfly.ru",port:9994,user:"user_22167709",pass:"",de
 const MQ=Object.assign({},MQDEF,JSON.parse(localStorage.getItem("mq")||"{}"));
 $("mqHost").value=MQ.host;$("mqPort").value=MQ.port||9994;
 $("mqUser").value=MQ.user;$("mqPass").value=MQ.pass;$("mqDev").value=MQ.dev;
-let mqClient=null,mqTele=0;
+let mqClient=null,mqTele=0,lastTelTs=0; // lastTelTs — время последнего пакета телеметрии куба
 function mqSave(){Object.assign(MQ,{host:$("mqHost").value.trim(),port:+$("mqPort").value||9994,
  user:$("mqUser").value,pass:$("mqPass").value,dev:$("mqDev").value.trim()||"kolonna1"});
  localStorage.setItem("mq",JSON.stringify(MQ));}
@@ -772,7 +773,7 @@ function mqConnect(){
    $("vSteam").textContent=isFinite(t.steam)?t.steam.toFixed(2):"—";
    $("vCube").textContent=isFinite(t.cube)?t.cube.toFixed(1):"—";
    $("vPress").textContent=isFinite(t.press)?t.press.toFixed(1):"—";
-   mqTele++;
+   mqTele++;lastTelTs=Date.now(); // телеметрия пришла — куб на связи
    if(t.alarm)logAdd("ОБЛАКО: ТРЕВОГА — "+(t.alarmMsg||""));
    // куб — источник истины по режиму управления: если селектор разошёлся с кубом
    // (например, авария по связи вернула куб в «Локально»), селектор подтягивается
@@ -783,6 +784,25 @@ function mqConnect(){
    if(t.dsSt&&t.rtdSt){cloudBind=true;bindView(t.dsSt,t.rtdSt);}
   }});
 }
+// Слежение за связью с кубом (решение заказчика): если телеметрия куба не поступает
+// дольше 30 секунд — красная плашка поверх страницы и звуковой сигнал; при
+// возобновлении телеметрии плашка гаснет и звук прекращается. Контроль включается
+// только после первого пакета телеметрии — в демо-режиме ложных тревог нет.
+let connLost=false,connBeep=null,connActx=null;
+document.addEventListener("pointerdown",()=>{try{connActx=connActx||new (window.AudioContext||window.webkitAudioContext)();}catch(e){}},{once:true});
+function connBeepOnce(){ // короткий гудок; звук открывается после первого касания страницы (политика браузеров)
+ if(!connActx)return;try{const o=connActx.createOscillator(),g=connActx.createGain();
+  o.type="sine";o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(connActx.destination);
+  o.start();o.stop(connActx.currentTime+.4);}catch(e){}}
+function connClear(){connLost=false;const w=$("connWarn");if(w)w.hidden=true;
+ if(connBeep){clearInterval(connBeep);connBeep=null;}}
+setInterval(()=>{ // проверка каждую секунду
+ if(!(mqTele>0)){connClear();return;} // телеметрии ещё не было — контроль не вооружён
+ const lost=Date.now()-lastTelTs>30000; // 30 секунд без данных
+ if(lost&&!connLost){connLost=true;const w=$("connWarn");if(w)w.hidden=false;
+  logAdd("ОБРЫВ СВЯЗИ С АВТОМАТИКОЙ — телеметрия не поступает более 30 с");
+  connBeepOnce();connBeep=setInterval(connBeepOnce,3000);} // гудок раз в 3 секунды, пока тишина
+ if(!lost&&connLost)connClear();},1000);
 function mqSend(cmd){                  // true — команда ушла в облако (облако активно)
  if(document.body.dataset.src==="cloud"&&mqClient&&mqClient.connected){
   mqClient.publish((MQ.user||"user")+"/avtomatika/"+MQ.dev+"/cmd/"+cmd,"1");logAdd("Облако: команда "+cmd);return true;}
