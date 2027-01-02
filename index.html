@@ -602,7 +602,6 @@ function render(){
   b.setAttribute("aria-checked",b.dataset.w===S.wMode?"true":"false");});
  // клапан воды №2 (НО, GPIO47): перекрытие при проливе/«Аварийном стопе» до «Снять аварию»
  $("clW2").textContent=S.w2Mode=="on"?"ЗАКРЫТ (вручную, питание)":S.w2Mode=="off"?"ОТКРЫТ (вручную, без питания)":(S.w2Power?"ЗАКРЫТ (авария — вода перекрыта)":"ОТКРЫТ (авто, вода идёт)");
- $("clW2").style.color=S.w2Power?"var(--warn)":"var(--ok)";
  // калибровка — живые значения
  $("calFlowV").textContent=f1(S.flow);$("calPv").textContent=f1(S.press);
  $("calPwV").textContent=Math.round(S.pow);$("calEnV").textContent=S.en.toFixed(2);
